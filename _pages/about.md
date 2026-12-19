@@ -88,6 +88,11 @@ would like to collaborate, feel free to email me.
   </div>
 </section>
 
+<p class="link-cluster">
+  <a class="link-chip" href="/bluelens/">BlueLens · Security investigations</a>
+  <a class="link-chip" href="/minerva-tmlr/">Minerva · Threat intelligence</a>
+</p>
+
 ## Research Interests
 
 <div class="focus-grid">

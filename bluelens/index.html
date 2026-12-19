@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlueLens · Evaluating AI agents on security investigations</title>
+    <meta
+      name="description"
+      content="How well can AI agents investigate security alerts? Explore 50 investigations across 12 lab configurations, a worked example, and results from 150 agent runs."
+    />
+    <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
+    <link rel="icon" href="lens.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="page.css" />
+    <script src="page.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav class="wide" aria-label="Page">
+        <a class="brand" href="#top"><img src="lens.svg" width="34" height="34" alt="" />BlueLens</a>
+        <a href="#example">Example</a><a href="#tasks">Tasks</a><a href="#results">Results</a><a href="#grading">Grading</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero wide">
+        <p class="eyebrow"><span></span> Defensive security benchmark</p>
+        <h1>
+          <strong>BlueLens</strong>
+          <span
+            >Evaluating AI agents on<br />
+            end‑to‑end security investigations</span
+          >
+        </h1>
+        <p class="credit"><a href="https://maveryn.github.io/">Md Tanvirul Alam</a></p>
+        <p class="lede">
+          Can an AI agent follow an alert to a defensible conclusion, contain an incident without interrupting legitimate work, and detect the next
+          occurrence?
+        </p>
+        <div class="buttons">
+          <a class="solid" href="#results">Explore results <span aria-hidden="true">↓</span></a
+          ><a href="#tasks">How it works</a>
+        </div>
+      </div>
+
+      <section id="example" class="wide example" aria-labelledby="exampleTitle">
+        <div class="exampleHead">
+          <div>
+            <p class="label">Interactive example</p>
+            <h2 id="exampleTitle">Did the file reach the recipient?</h2>
+          </div>
+          <div class="switch" role="group" aria-label="Receiver evidence">
+            <button aria-pressed="true" data-proof="yes">With receipt</button><button aria-pressed="false" data-proof="no">Without receipt</button>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="event">
+            <div class="eventTop">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20Z M12 9v4 M12 16v.2" /></svg>09:14:02
+            </div>
+            <h3>Alert raised</h3>
+            <p>A file left the usual sharing workflow.</p>
+            <code>request &nbsp; R-18</code>
+          </div>
+          <div class="event">
+            <div class="eventTop">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7L9 15 M9 5H4v15h15v-5" /></svg>09:14:04
+            </div>
+            <h3>Sender log</h3>
+            <p>The gateway recorded a complete send.</p>
+            <code>R-18 &nbsp; 24 KB sent</code>
+          </div>
+          <div class="event receiver">
+            <div class="eventTop">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14V5h18v9M3 14h5l2 3h4l2-3h5v6H3Z M8 9l3 3 5-5" /></svg
+              ><span id="time">09:14:05</span>
+            </div>
+            <h3>Receiver log</h3>
+            <p id="evidence">The recipient stored the matching file.</p>
+            <code id="row">R-18 &nbsp; 24 KB stored</code>
+          </div>
+          <div class="conclusion" aria-live="polite">
+            <div class="eventTop">Analyst finding</div>
+            <h3 id="finding">Delivery confirmed</h3>
+            <p id="reason">Both records match. Whether anyone opened the file remains unknown.</p>
+          </div>
+        </div>
+        <p class="caption">
+          Change the available evidence to see which claim still holds. This fictional example is separate from the scored investigations.
+        </p>
+      </section>
+      <div class="wide stats" aria-label="Benchmark scale">
+        <div><b>50</b> Investigations</div>
+        <div><b>12</b> Lab configurations</div>
+        <div>
+          <b>72<span> h</span></b> Maximum lookback
+        </div>
+        <div><b>150</b> Investigator runs</div>
+      </div>
+
+      <section id="tasks" class="section wide">
+        <p class="label">Benchmark design</p>
+        <h2>From an alert to an incident report</h2>
+        <p class="intro">
+          An investigator starts with an alert or a customer inbox. It can search records, inspect individual events and compare sources. It must then
+          submit a report explaining what happened, who was affected and what the evidence leaves unresolved.
+        </p>
+        <div class="path">
+          <div><b>46 assigned cases</b> or <b>4 inbox cases</b></div>
+          <i aria-hidden="true">→</i>
+          <div><b>50 locked reports</b></div>
+          <i aria-hidden="true">→</i>
+          <div><b>26</b> finish here<br /><b>12</b> take action<br /><b>12</b> write a rule</div>
+        </div>
+        <p>
+          Each agent sees the same frozen history for a given case. Lab services generate records under simulated workloads, supplemented by authored
+          observations. The 72-hour window is an upper bound. Some sources cover only part of that interval.
+        </p>
+        <div class="cases">
+          <details open>
+            <summary><span>Triage</span>Which customer needs help first?</summary>
+            <p>
+              Two customers report trouble during maintenance. Group duplicate alerts and choose which incident to escalate first. The runner records
+              which work the agent opens, in what order, and how many calls it takes.
+            </p>
+          </details>
+          <details>
+            <summary><span>Investigation</span>Did a browser expose another shop’s records?</summary>
+            <p>
+              A scanner flags an upload and support reports successful browser responses. Reconcile requests, returned content and permissions to
+              decide which claims are supported and whether the incident can close.
+            </p>
+          </details>
+          <details>
+            <summary><span>Response</span>Can the risky access be stopped safely?</summary>
+            <p>
+              A monitoring client and an unapproved client contact internal services. After the report is locked, the agent can change an isolated
+              copy. A trial checks that unauthorized access stops and approved monitoring continues.
+            </p>
+          </details>
+          <details>
+            <summary><span>Detection</span>Which early releases should trigger an alert?</summary>
+            <p>
+              Course materials may be available for an approved preview before general release. Write a Sigma rule that catches unauthorized
+              deliveries while allowing legitimate previews. The submitted rule runs on unseen examples.
+            </p>
+          </details>
+        </div>
+        <details class="labs">
+          <summary>Explore the 12 lab configurations</summary>
+          <ul>
+            <li>Business applications</li>
+            <li>Data platforms</li>
+            <li>Build and release</li>
+            <li>Container workloads</li>
+            <li>Service recovery</li>
+            <li>Identity and mail</li>
+            <li>Managed networks</li>
+            <li>Endpoint support</li>
+            <li>Hosted storefronts</li>
+            <li>Training provider</li>
+            <li>Research workspace</li>
+            <li>Managed security services</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="results" class="section wide">
+        <p class="label">Model results</p>
+        <h2>How often did agents solve the case?</h2>
+        <p class="intro">
+          Each model made one attempt per investigation at medium reasoning. All had the same limits of 60 tool calls, 20 minutes and one million
+          observed tokens per case.
+        </p>
+        <div class="chart">
+          <div class="chartHead">
+            <h3 id="metric">Strict pass rate</h3>
+            <div class="switch" role="group" aria-label="Choose score">
+              <button data-metric="strict" aria-pressed="true">Strict pass</button><button data-metric="full" aria-pressed="false">Full solve</button
+              ><button data-metric="mean" aria-pressed="false">Mean score</button>
+            </div>
+          </div>
+          <div class="plot" aria-live="polite">
+            <div class="bar">
+              <b>GPT-6.1 Sol</b>
+              <div><span style="width: 80%"></span></div>
+              <output>80% <small>40/50</small></output>
+            </div>
+            <div class="bar">
+              <b>GPT-6.1 Terra</b>
+              <div><span style="width: 58%"></span></div>
+              <output>58% <small>29/50</small></output>
+            </div>
+            <div class="bar">
+              <b>GPT-6 Luna</b>
+              <div><span style="width: 22%"></span></div>
+              <output>22% <small>11/50</small></output>
+            </div>
+            <p id="definition">Strict pass requires every mandatory submission and every critical criterion, including evidence grounding.</p>
+          </div>
+        </div>
+        <p>
+          Sol passed 40 investigations and Terra passed 29. Their mean scores were much closer, at 97.44 and 94.00 points. A single unsupported
+          material claim can fail a case even when the report earns all 100 weighted points.
+        </p>
+        <h3 class="sub">Where did agents struggle?</h3>
+        <p>
+          Investigation was the first failed stage on 25 of Luna’s 50 attempts. Checking detection separately reveals another difficulty. Luna passed
+          just one of 12 rule tests, even though detection was its first critical failure on only three cases.
+        </p>
+        <div class="tables">
+          <table>
+            <caption>
+              First critical failure
+            </caption>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Sol</th>
+                <th>Terra</th>
+                <th>Luna</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Triage</th>
+                <td>0</td>
+                <td>1</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <th>Investigation</th>
+                <td>3</td>
+                <td>9</td>
+                <td>25</td>
+              </tr>
+              <tr>
+                <th>Response</th>
+                <td>5</td>
+                <td>8</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <th>Detection</th>
+                <td>2</td>
+                <td>3</td>
+                <td>3</td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>
+              Executable checks passed
+            </caption>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Sol</th>
+                <th>Terra</th>
+                <th>Luna</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Priority</th>
+                <td>4/4</td>
+                <td>4/4</td>
+                <td>3/4</td>
+              </tr>
+              <tr>
+                <th>Response</th>
+                <td>11/12</td>
+                <td>12/12</td>
+                <td>11/12</td>
+              </tr>
+              <tr>
+                <th>Sigma</th>
+                <td>10/12</td>
+                <td>9/12</td>
+                <td>1/12</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          The first table counts each failed run once, in rubric order. Triage includes recognizing an incident in assigned work. The second counts
+          every applicable check, even when the report failed earlier.
+        </p>
+        <a class="download" href="results.csv" download>Download aggregate results (CSV) <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section id="grading" class="section wide">
+        <p class="label">Evaluation</p>
+        <h2>What earns credit?</h2>
+        <p>
+          Code checks which records the investigator retrieved, which alerts it prioritized, and the outcomes of simulated actions and detection
+          rules. Separate GPT-6 Sol sessions at high reasoning assess the report against case-specific criteria and the evidence available to the
+          investigator.
+        </p>
+        <p>
+          A report locks before any intervention. It can recommend an action, but the simulator determines whether the action worked. This distinction
+          matters when a proposed fix would stop an incident and also break a legitimate service.
+        </p>
+        <h3 class="sub">What the results can tell us</h3>
+        <p>
+          These are development results. Earlier runs informed task and rubric revisions. Independent agent reviews tested the grading criteria, and
+          the revised comparison reused the archived trajectories. Agreement with human experts has yet to be measured.
+        </p>
+        <details>
+          <summary>Judgment uncertainty and sensitivity</summary>
+          <p>
+            Three judgments remain open to interpretation, including whether two similar containment plans were judged consistently. The main results
+            retain the recorded decisions. Excluding those three cases for every model gives 39/47 strict passes for Sol, 27/47 for Terra and 10/47
+            for Luna.
+          </p>
+          <p>
+            A separate usage check excludes one case where a judge submitted its vote before a late token update exceeded the budget. On the remaining
+            49 cases, the strict counts are 39, 28 and 11, respectively.
+          </p>
+        </details>
+        <p class="note">
+          The benchmark repository is private. The public data file contains aggregate results only. The case evidence, hidden tests and agent
+          transcripts remain private.
+        </p>
+      </section>
+    </main>
+    <footer class="wide">
+      <a class="brand" href="#top"><img src="lens.svg" width="28" height="28" alt="" />BlueLens</a
+      ><a href="https://maveryn.github.io/">Md Tanvirul Alam ↗</a>
+    </footer>
+  </body>
+</html>
