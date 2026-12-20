@@ -72,6 +72,7 @@ const exclusions = {
   all: [],
   public: ["I30", "I37", "I43", "I44", "I49"],
   audit: ["I01", "I14", "I44", "I45", "I48"],
+  owner: ["I20", "I36", "I44"],
   budget: ["I33"],
 };
 let sample,
@@ -560,7 +561,7 @@ function citations(r, c) {
   const idsInReport = new Set();
   r.steps.forEach((s, i) => {
     const ids = records(s)
-      .filter((x) => x.id && (route.has(x.id) || cited({ report: c.reason || "" }, x.id)))
+      .filter((x) => x.id && (route.has(x.id) || cited({ report: [c.reason, c.original_judge?.reason].join(" ") }, x.id)))
       .map((x) => x.id);
     for (const id of ids) if (cited(r, id)) idsInReport.add(id);
     if (ids.length)
@@ -569,6 +570,13 @@ function citations(r, c) {
   const passage = idsInReport.size && r.report.split(/\n/).find((line) => [...idsInReport].some((id) => cited({ report: line }, id)));
   const excerpt = passage ? `<h4>Report line citing the same record</h4><blockquote>${esc(passage)}</blockquote>` : "";
   return hits.length ? `${excerpt}<h4>Matching record IDs in tool results</h4><div class="labels">${hits.join("")}</div>` : "";
+}
+function decision(c) {
+  const label = c.id === "observed_evidence_grounding" ? "Grounding judge" : names[c.kind] || c.kind;
+  const original = c.original_judge;
+  if (!original) return `<div class="reason"><small>${esc(label)} · Recorded decision</small><p>${esc(c.reason)}</p></div>`;
+  return `<div class="reason"><small>Owner review · Final decision</small><p>${esc(c.reason)}</p></div>
+    <div class="reason"><small>${esc(label)} · Original decision · ${original.passed ? "Pass" : "Fail"}</small><p>${esc(original.reason)}</p></div>`;
 }
 function evaluation(r) {
   const failed = r.checks.filter((c) => !c.passed),
@@ -589,7 +597,7 @@ function evaluation(r) {
            (
              c
            ) => `<details class="criterion" data-check="${esc(c.id)}" ${focus === c ? "open" : ""}><summary>${flag(c.passed)} <b>${esc(pretty(c.id))}</b><small>${c.critical ? "Critical" : "Supporting"}</small></summary>
- <p>${esc(c.requirement)}</p><div class="reason"><small>${c.id === "observed_evidence_grounding" ? "Grounding judge" : names[c.kind] || esc(c.kind)} · Recorded decision</small><p>${esc(c.reason)}</p></div>${citations(r, c)}</details>`
+ <p>${esc(c.requirement)}</p>${decision(c)}${citations(r, c)}</details>`
          )
          .join("")
      );

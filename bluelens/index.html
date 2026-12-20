@@ -11,8 +11,8 @@
     <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="page.css" />
-    <script defer src="release.js"></script>
-    <script defer src="page.js"></script>
+    <script defer src="release.js?v=4.1"></script>
+    <script defer src="page.js?v=4.1"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -96,7 +96,7 @@
                 prioritize competing alerts, modify an isolated system or implement a detection rule.
               </p>
               <p>
-                Strict pass rates range from 20% to 86%. Successful interventions alone explain only part of this variation. GPT-6 Luna passed 11 of
+                Strict pass rates range from 22% to 86%. Successful interventions alone explain only part of this variation. GPT-6 Luna passed 11 of
                 12 simulated response tests, yet failed nine of those 11 investigations overall. Joint evaluation reveals errors in incident scope,
                 evidence interpretation and recovery planning that an action-only evaluation would overlook.
               </p>
@@ -226,8 +226,9 @@
             <div class="label">04 &nbsp; / &nbsp; Experimental results</div>
             <h2>End-to-end investigation performance</h2>
             <p>
-              GPT-6.1 Sol achieved the highest strict pass rate at 86% (43/50), followed by GPT-6.1 Terra and GPT-6 Sol at 62% (31/50 each) and GPT-6
-              Luna at 20% (10/50). Requiring all supporting criteria reduced the number of successful investigations by one to four cases per model.
+              After <a href="#audit">owner review</a>, GPT-6.1 Sol achieved the highest strict pass rate at 86% (43/50), followed by GPT-6 Sol at 64%
+              (32/50), GPT-6.1 Terra at 62% (31/50) and GPT-6 Luna at 22% (11/50). Requiring all supporting criteria reduced the number of successful
+              investigations by one to four cases per model.
             </p>
             <figure class="resultFigure">
               <figcaption>
@@ -243,6 +244,7 @@
                   <option value="all">All 50 investigations</option>
                   <option value="public">Exclude 5 public examples</option>
                   <option value="audit">Exclude 5 regraded cases</option>
+                  <option value="owner">Exclude 3 owner-reviewed cases</option>
                   <option value="budget">Exclude the I33 budget exception</option>
                 </select></label
               >
@@ -282,11 +284,11 @@
                 <a href="#case/I49/luna/checks/plan">Examine the recovery plan and state checks →</a>
               </div>
               <div>
-                <h3>Equal pass rates, different failure patterns</h3>
+                <h3>Similar pass rates, different failure patterns</h3>
                 <p>
-                  GPT-6 Sol and GPT-6.1 Terra each failed 19 cases. Response was the first failed stage in 12 of GPT-6 Sol’s failures and eight of
-                  Terra’s. This category includes recommendations and recovery plans. In the 12 cases that required an intervention, the two models
-                  passed 11 and 12 execution tests, respectively.
+                  Response was the first failed stage in 12 of GPT-6 Sol’s 18 unsuccessful investigations and eight of GPT-6.1 Terra’s 19. This
+                  category includes recommendations and recovery plans. In the 12 cases that required an intervention, the two models passed 11 and 12
+                  execution tests, respectively.
                 </p>
                 <a href="#results" id="seeFirst">Compare first failures by stage →</a>
               </div>
@@ -331,10 +333,18 @@
                 separately using the revised criteria. The targeted audit cannot estimate the overall rate of grading errors.
               </p>
               <p>
-                <strong>Judgment sensitivity.</strong> Three decisions depend on the interpretation of a report. In I20, the issue is whether the
-                agent asserted that an owner had already been contacted. In I36, the question is whether an observer’s authorized inspection exceeded
-                policy because the same delegation also enabled editing. In <a href="#case/I44/luna/checks/observed_evidence_grounding">I44</a>, the
-                judge treated an unsupported claim that two approvals were signed as material. We retain the recorded decisions.
+                <strong>Owner review (v4.1).</strong> After seeing the scores, the benchmark owner reviewed three grounding failures. In I20, GPT-6
+                Sol recommended escalation. The owner interpreted its wording as a summary of the policy for unanswered requests and accepted the
+                report. In I36, the failure stands. GPT-6 Sol incorrectly classified an authorized inspection as misconduct because the same grant
+                also allowed an unauthorized edit.
+              </p>
+              <p>
+                In <a href="#case/I44/luna/checks/observed_evidence_grounding">I44</a>, GPT-6 Luna described the approvals as signed without evidence
+                of signatures. The approvals independently established the scope of maintenance, so the owner accepted the finding. The original judge
+                rationale remains visible. These decisions added one strict pass and one full solve each for GPT-6 Sol and GPT-6 Luna relative to the
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7c080b5d966b94370b9b7eae82785ec53378eea9/v1"
+                  >original v4 results</a
+                >. Figure 3 also reports results excluding the three reviewed cases.
               </p>
               <p>
                 <strong>Protocol exceptions.</strong> In I25, an infrastructure error prevented GPT-6 Sol from receiving three tool responses. We
@@ -344,7 +354,7 @@
               </p>
               <p>
                 <strong>Data availability.</strong> The
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7c080b5d966b94370b9b7eae82785ec53378eea9/v1"
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/df9f95c94b8bfa3074d02b8751a6b5519301c941/v2"
                   >versioned public release</a
                 >
                 includes the 200 outcomes and 20 detailed trajectories across five cases. These examples reveal solutions and should be excluded from
