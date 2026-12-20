@@ -1,4 +1,0 @@
-model,reasoning,investigations,strict_passes,full_solves,mean_points,first_fail_triage,first_fail_investigation,first_fail_response,first_fail_detection,priority_pass,priority_total,response_pass,response_total,sigma_pass,sigma_total,strict_excluding_three_disputed_of_47,strict_excluding_usage_exception_of_49
-GPT-6.1 Sol,medium,50,40,39,97.44,0,3,5,2,4,4,11,12,10,12,39,39
-GPT-6.1 Terra,medium,50,29,26,94.0,1,9,8,3,4,4,12,12,9,12,27,28
-GPT-6 Luna,medium,50,11,9,75.92,5,25,6,3,3,4,11,12,1,12,10,11
