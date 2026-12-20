@@ -26,11 +26,14 @@ const examples = {
   I44: ["Attribution", "One address, one incident?", "Customer alerts", "Issuing authority", "Device activity"],
 };
 const phases = {
-  triage: "Identify what needs attention. Four cases start with a queue where priority, grouping and timing are measured directly.",
-  investigation: "Scope the incident, connect observed records and distinguish a confirmed event from a gap in visibility.",
+  triage:
+    "We assess whether the agent identifies the incident that warrants attention. In the four queue cases, we also score the grouping of duplicate alerts, the order of escalation and the time taken to open a case.",
+  investigation:
+    "The agent reconstructs events across sources, identifies the affected entities and reports what remains uncertain. A claim about authorization, for example, must refer to the relevant account and time interval.",
   response:
-    "Recommend a safe response and verification plan. Twelve cases also test an action on an isolated copy, including effects on legitimate work.",
-  detection: "On twelve cases, submit a Sigma rule. Held-out events measure coverage of the incident and false alarms on legitimate activity.",
+    "Criteria cover containment recommendations and recovery plans. In 12 cases, a separate execution test measures the effect of the intervention on the affected resource and on legitimate activity.",
+  detection:
+    "In 12 cases, the agent translates its findings into a Sigma rule. We test whether the rule detects additional instances of the behavior while excluding similar, authorized activity.",
 };
 const names = { judge: "Report judge", queue: "Inbox check", response: "State check", detection: "Sigma execution", evidence: "Evidence check" };
 const stages = Object.keys(phases);
@@ -65,26 +68,161 @@ async function load(key, sha) {
   cache.set(key, data);
   return data;
 }
+const exclusions = {
+  all: [],
+  public: ["I30", "I37", "I43", "I44", "I49"],
+  audit: ["I01", "I14", "I44", "I45", "I48"],
+  budget: ["I33"],
+};
+let sample,
+  metric = "strict",
+  originLink;
+function updateSample() {
+  const ids = exclusions[$("cohort").value];
+  sample = index.tasks.filter((t) => !ids.includes(t.id));
+  $("scopeNote").textContent =
+    sample.length +
+    " cases per model. " +
+    (ids.length
+      ? "This sample excludes " + ids.join(", ") + ". This sensitivity analysis reuses the original runs."
+      : "The figure includes all 200 scored investigations.");
+  $("exec").innerHTML = resultTable(["priority", "response", "Sigma"], (runs, s) =>
+    fraction(runs, "executed", { priority: "queue", response: "response", Sigma: "detection" }[s])
+  );
+  plot(metric);
+}
+function showFailures() {
+  $("cohort").value = "all";
+  metric = "first";
+  updateSample();
+}
+let phaseId = 0;
+async function showEvidence(phase) {
+  const renderId = ++phaseId;
+  document.querySelectorAll("[data-phase]").forEach((button) => button.setAttribute("aria-pressed", Number(button.dataset.phase) === phase));
+  try {
+    const data = await load("I30", index.tasks.find((t) => t.id === "I30").sha256);
+    if (renderId !== phaseId) return;
+    const r = data.runs.sol;
+    const observation = (id) => {
+      const pos = r.steps.findIndex((step) => records(step).some((row) => row.id === id));
+      const info = records(r.steps[pos]).find((row) => row.id === id);
+      return { call: pos + 1, ...info.fields };
+    };
+    const auth = observation("i30-authority"),
+      client = observation("i30-event-12"),
+      server = observation("i30-event-11"),
+      conn = observation("i30-event-10");
+    const trial = r.executed.response,
+      action = r.steps.findIndex((s) => s.tool === "submit_response");
+    const panels = [
+      [
+        "Establish the authorization boundary",
+        "The maintenance client and the monitor share a network. Only the monitor has permission to perform health checks. The maintenance ticket grants no authority to retrieve the report.",
+        {
+          Monitor: auth.approved_monitor,
+          "Permitted activity": auth.monitor_scope,
+          "Maintenance client": auth.maintenance_client,
+          "Maintenance scope": auth.maintenance_scope,
+        },
+        [auth.call],
+      ],
+      [
+        "Verify delivery from both endpoints",
+        "The service logged a successful response. The client recorded a body with the same digest. Together these observations establish that the maintenance client received the report.",
+        {
+          Client: client.source,
+          Resource: client.path,
+          "Service port": client.port,
+          "Bytes sent": server.bytes,
+          "Matching SHA-256 digests": client.sha256 === server.sha256,
+        },
+        [client.call, server.call],
+      ],
+      [
+        "Distinguish connection from access",
+        "A second port appears in the connection log. This record alone establishes neither an application request nor receipt of another file. Both ports belong to the same isolated host.",
+        { Client: conn.source, Port: conn.port, Observation: conn.kind, "Confirmed delivery port": server.server_port },
+        [conn.call],
+      ],
+      [
+        "Test the intervention",
+        "After submitting its report, the agent blocked the maintenance client. The simulator then tested whether the client could still reach the resource and whether legitimate monitoring continued.",
+        {
+          "Blocked source": r.steps[action].args.action.block_sources.join(", "),
+          "Unauthorized access denied": trial.target_denied,
+          "Monitoring preserved": trial.monitor_preserved,
+        },
+        [action + 1],
+      ],
+    ];
+    const [title, interpretation, values, calls] = panels[phase];
+    $("example30").innerHTML =
+      "<div><h3>" +
+      title +
+      "</h3><p>" +
+      interpretation +
+      '</p><div class="labels">' +
+      calls.map((n) => '<a href="#case/I30/sol/trace/' + n + '">View call ' + n + " →</a>").join("") +
+      (phase === 3 ? '<a href="#case/I30/sol/checks/native-response">State verification →</a>' : "") +
+      '</div></div><div class="observation"><small>GPT-6.1 Sol · ' +
+      (phase === 3 ? "Action and verification" : "Retrieved evidence") +
+      "</small>" +
+      fields(values) +
+      "</div>";
+  } catch (err) {
+    $("example30").innerHTML = errorBox();
+    console.error(err);
+  }
+}
+function initPaper() {
+  $("cohort").onchange = updateSample;
+  $("seeFirst").onclick = showFailures;
+  $("steps30").onclick = (e) => {
+    if (e.target.dataset.phase != null) showEvidence(Number(e.target.dataset.phase));
+  };
+  $("home").addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#case/"]');
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey)
+      originLink = { anchor: a, y: window.scrollY, section: a.closest("section[id],figure[id],details[id]")?.id || "top" };
+  });
+  updateSample();
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((item) => item.isIntersecting)) {
+          observer.disconnect();
+          if (!phaseId) showEvidence(0);
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    observer.observe($("evidence"));
+  } else showEvidence(0);
+}
+
 const items = (f) =>
   keys
     .map((m) =>
       f(
         m,
-        index.tasks.map((t) => t.runs[m])
+        sample.map((t) => t.runs[m])
       )
     )
     .join("");
 function plot(type) {
+  metric = type;
   document.querySelectorAll("[data-metric]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.metric === type));
   if (type === "strict" || type === "full") {
     $("plot").innerHTML = items((m, runs) => {
-      let n = runs.filter((r) => r[type]).length;
-      return `<div class="bar"><b>${models[m]}</b><div class="track"><div style="width:${2 * n}%"></div></div><strong>${n * 2}%</strong><small>${n}/50</small></div>`;
+      const n = runs.filter((r) => r[type]).length,
+        rate = (100 * n) / runs.length;
+      return `<div class="bar"><b>${models[m]}</b><div class="track"><div style="width:${rate}%"></div></div><strong>${+rate.toFixed(1)}%</strong><small>${n}/${runs.length}</small></div>`;
     });
   } else {
     $("plot").innerHTML =
       resultTable(stages, (runs, s) => (type === "first" ? runs.filter((r) => r.first === s).length : fraction(runs, "stages", s))) +
-      `<p class="note">${type === "first" ? "Each miss is counted once at its earliest failed critical stage in rubric order. This need not be the first mistake in time." : "Passes over cases with critical checks at that stage. These are outcomes within full investigations. Response includes written advice. Triage includes recognizing the issue on assigned cases."}</p>`;
+      `<p class="note">${type === "first" ? "Counts of unsuccessful investigations by first failed critical stage. We use the fixed rubric order regardless of when the agent made the underlying error." : "Each fraction gives the number of cases satisfying all critical criteria at a stage divided by the number with critical criteria at that stage. Response includes written recommendations. These are measurements within end-to-end runs."}</p>`;
   }
 }
 function fraction(runs, field, key) {
@@ -92,7 +230,7 @@ function fraction(runs, field, key) {
   return a.filter((r) => r[field][key]).length + "/" + a.length;
 }
 function resultTable(cols, value) {
-  return `<div class="resultsGrid" style="--cols:${cols.length}"><b>Investigator</b>${cols.map((s) => `<b>${pretty(s)}</b>`).join("")}${items((m, runs) => `<strong>${models[m]}</strong>` + cols.map((s) => `<span>${value(runs, s)}</span>`).join(""))}</div>`;
+  return `<div class="resultsGrid" style="--cols:${cols.length}"><b>Investigator</b>${cols.map((s) => `<b>${pretty(s)}</b>`).join("")}${items((m, runs) => `<strong>${models[m]}</strong>` + cols.map((s) => `<span data-measure="${pretty(s)}">${value(runs, s)}</span>`).join(""))}</div>`;
 }
 function catalog() {
   const q = $("find").value.trim().toLowerCase(),
@@ -128,7 +266,7 @@ function setup() {
   models = index.models;
   keys = Object.keys(models);
   $("notice").hidden = true;
-  document.querySelector(".hero .label").textContent = "BlueLens · Defensive security benchmark";
+
   if (index.visibility === "private") document.querySelector(".label").textContent = "Private operator archive · 200 replays";
   $("examples").innerHTML = index.featured
     .map((k) => `<a href="#case/${k}/sol/trace"><small>${k} · ${examples[k][0]}</small><strong>${examples[k][1]}</strong><span>Replay →</span></a>`)
@@ -136,7 +274,7 @@ function setup() {
   $("workflow").innerHTML = stages
     .map(
       (s, i) =>
-        `<details class="fold"><summary>0${i + 1} &nbsp; ${pretty(s)}</summary><p>${phases[s]}</p><a href="#case/${["I43", "I44", "I30", "I37"][i]}/sol/checks">Inspect an example →</a></details>`
+        `<details class="fold"><summary>0${i + 1} &nbsp; ${pretty(s)}</summary><p>${phases[s]}</p><a href="#case/${["I43", "I44", "I30", "I37"][i]}/sol/checks">View the evaluated criteria →</a></details>`
     )
     .join("");
   $("lab").innerHTML += Object.entries(labs)
@@ -151,14 +289,11 @@ function setup() {
   $("metrics").onclick = (e) => {
     if (e.target.dataset.metric) plot(e.target.dataset.metric);
   };
-  $("exec").innerHTML = resultTable(["priority", "response", "Sigma"], (runs, s) =>
-    fraction(runs, "executed", { priority: "queue", response: "response", Sigma: "detection" }[s])
-  );
   if (index.visibility === "public") {
     $("dataLink").href = window.blueRelease.base + "outcomes.csv";
     $("dataLink").textContent = "Download outcomes CSV ↓";
   }
-  plot("strict");
+  initPaper();
   catalog();
   window.addEventListener("hashchange", route);
   route();
@@ -187,9 +322,19 @@ async function route() {
   if (path !== "case" || !t) {
     $("case").hidden = true;
     $("home").hidden = false;
-    if (["results", "tasks", "method"].includes(path)) $(path).scrollIntoView();
-    else window.scrollTo(0, 0);
-    document.title = "BlueLens · Security investigations by AI agents";
+    if (path === "return" && originLink) {
+      const place = originLink;
+      originLink = null;
+      history.replaceState(null, "", "#" + place.section);
+      window.scrollTo(0, place.y);
+      if (place.anchor.isConnected) place.anchor.focus({ preventScroll: true });
+    } else if (
+      ["abstract", "design", "evidence", "results", "method", "tasks", "analysis", "limitations", "related", "audit", "setup"].includes(path)
+    ) {
+      if (path === "audit") $("audit").open = true;
+      $(path).scrollIntoView();
+    } else window.scrollTo(0, 0);
+    document.title = "BlueLens · Evaluating AI Agents on End-to-End Security Investigations";
     return;
   }
   const same = t === current && model === selected;
@@ -206,10 +351,11 @@ async function route() {
   $("case").hidden = false;
   window.scrollTo(0, 0);
   const r = t.runs[selected];
-  $("case").innerHTML = `<div class="between trail"><a href="#tasks">← All investigations</a><span>${t.id} &nbsp;/&nbsp; ${labs[t.lab]}</span></div>
+  $("case").innerHTML =
+    `<div class="between trail">${originLink ? '<a href="#return">← ' + (originLink.section === "tasks" ? "Back to cases" : "Back to article") + "</a>" : '<a href="#tasks">← All investigations</a>'}<span>${t.id} &nbsp;/&nbsp; ${labs[t.lab]}</span></div>
  <h1>${esc(t.title)}</h1><p class="desc">${esc(t.summary)}</p>
  <div class="models">${keys.map((m) => `<a aria-current="${m === selected}" href="${link(m)}">${models[m]}${pill(t.runs[m])}</a>`).join("")}</div>
- <div class="runline">${overview(r)}<small>${r.calls} tool calls ${r.first ? "· First critical miss in " + r.first : "· All critical checks passed"}</small></div>
+ <div class="runline">${overview(r)}<small>${r.calls} tool calls ${r.first ? "· First critical failure in " + r.first : "· All critical checks passed"}</small></div>
  ${
    t.detail
      ? `<div class="tabs">${Object.entries(tabs)
@@ -286,7 +432,7 @@ function fields(obj) {
   return `<dl>${Object.entries(obj)
     .map(
       ([k, v]) =>
-        `<div><dt>${esc(k)}</dt><dd>${typeof v === "boolean" ? flag(v) : esc(typeof v === "object" ? JSON.stringify(v) : typeof v === "number" ? num(v) : v)}</dd></div>`
+        `<div><dt>${esc(k)}</dt><dd>${typeof v === "boolean" ? flag(v) : esc(typeof v === "object" ? JSON.stringify(v) : typeof v === "number" && !/(^|[ _])port$/i.test(k) ? num(v) : v)}</dd></div>`
     )
     .join("")}</dl>`;
 }

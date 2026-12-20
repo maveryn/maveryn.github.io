@@ -993,3 +993,370 @@ blockquote {
     z-index: 1;
   }
 }
+
+/* Research article */
+.hero h1 {
+  font-size: clamp(38px, 3.95vw, 57px);
+  letter-spacing: -0.043em;
+  line-height: 1.07;
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+.hero h1 em {
+  display: block;
+  font-size: 1.24em;
+  font-style: normal;
+  margin-bottom: 6px;
+}
+.hero .byline {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: 16px;
+}
+.hero > div p {
+  line-height: 1.58;
+}
+figure {
+  margin: 0;
+}
+.spot figcaption,
+.fine,
+.resultFigure figcaption p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.spot figcaption {
+  margin-top: 12px;
+}
+#home .block > p.fine {
+  font-size: 15px;
+  margin: 18px 0 0;
+}
+article .block {
+  padding: 48px 0;
+}
+article .block > p,
+.abstract p {
+  max-width: 850px;
+  line-height: 1.72;
+  font-size: 17px;
+}
+article .notes {
+  margin-top: 8px;
+}
+article .notes p,
+.literature p,
+.finding p,
+.definitions p,
+#audit p {
+  line-height: 1.7;
+}
+article .notes h3 {
+  margin-top: 16px;
+}
+.abstract {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(240px, 1fr);
+  gap: 8%;
+  align-items: start;
+}
+.abstract h2 {
+  margin: 0 0 18px;
+}
+.abstract p:last-child {
+  margin-bottom: 0;
+}
+.contents {
+  height: auto;
+  align-items: start;
+  gap: 13px;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  padding: 5px 0 5px 24px;
+}
+.contents a {
+  font-weight: 500;
+  color: var(--ink);
+}
+.contents a:hover,
+.literature a {
+  color: var(--blue);
+}
+.paperFigure {
+  padding: 26px 30px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 22px 0 32px;
+}
+.paperFigure h3 {
+  font: 500 clamp(26px, 2.3vw, 34px)/1.2 var(--serif);
+}
+.paperFigure .switch {
+  margin: 18px 0;
+}
+#example30,
+.definitions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+#example30 {
+  min-height: 220px;
+}
+#example30 > div {
+  min-width: 0;
+}
+#example30 h3 {
+  font:
+    600 19px/1.3 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+#example30 .labels {
+  font-size: 14px;
+  gap: 18px;
+}
+.observation {
+  padding: 16px 18px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.observation dl {
+  margin: 4px 0;
+}
+.observation dd {
+  max-width: 60%;
+}
+.observation dl > div:last-child {
+  border: 0;
+}
+.definitions {
+  background: var(--pale);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 8px 0;
+}
+.definitions h3 {
+  margin: 0;
+}
+.definitions p {
+  margin-bottom: 0;
+  color: var(--ink);
+}
+.protocol {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.protocol caption {
+  text-align: left;
+  font:
+    600 14px/1.55 system-ui,
+    sans-serif;
+  color: var(--blue);
+  margin: 12px 0;
+}
+.protocol th,
+.protocol td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.protocol thead {
+  background: var(--pale);
+}
+.protocol tbody th {
+  font-weight: 550;
+}
+.resultFigure {
+  margin-top: 28px;
+}
+.cohort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.cohort select {
+  font-weight: 500;
+}
+.resultFigure .switch {
+  margin: 16px 0;
+}
+.bar {
+  grid-template-columns: 125px 1fr 68px 48px;
+}
+.finding > div,
+.literature section {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 10px 42px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.finding h3,
+.literature h3 {
+  line-height: 1.32;
+  margin: 0;
+}
+.finding p,
+.literature p,
+.finding a {
+  grid-column: 2;
+  margin: 0;
+}
+.finding a {
+  font-size: 14px;
+}
+.finding > div:last-child,
+.literature section:last-child {
+  padding-bottom: 0;
+}
+a:focus-visible,
+button:focus-visible {
+  outline-offset: 2px;
+}
+@media (max-width: 990px) {
+  .hero h1 {
+    font-size: 37px;
+  }
+  .abstract {
+    gap: 4%;
+  }
+  header nav {
+    gap: 18px;
+  }
+  .contents {
+    padding-left: 16px;
+  }
+  .finding > div,
+  .literature section {
+    gap: 12px 24px;
+  }
+}
+@media (max-width: 760px) {
+  .largeNav {
+    display: none;
+  }
+  header nav {
+    gap: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(33px, 7.2vw, 44px);
+  }
+  .hero h1 em {
+    font-size: 1.22em;
+  }
+  .abstract,
+  .definitions,
+  #example30,
+  .finding > div,
+  .literature section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .finding p,
+  .literature p,
+  .finding a {
+    grid-column: 1;
+  }
+  article .block {
+    padding: 34px 0;
+  }
+  .contents {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    align-items: start;
+    font-size: 13px;
+    border: 0;
+    padding: 14px 0 0;
+  }
+  .contents .label {
+    grid-column: 1/-1;
+  }
+  .bar {
+    grid-template-columns: 100px 1fr 50px;
+  }
+  .resultFigure .bar {
+    font-size: 13px;
+  }
+  .paperFigure,
+  .definitions {
+    padding: 16px;
+  }
+  .protocol {
+    font-size: 13px;
+  }
+  .protocol th,
+  .protocol td {
+    padding: 10px 6px;
+  }
+  .protocol th:first-child {
+    width: 31%;
+  }
+  article .block > p,
+  .abstract p {
+    font-size: 16px;
+  }
+  .paperFigure .switch button {
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+  .observation {
+    padding: 10px;
+  }
+  #example30 h3 {
+    margin-top: 4px;
+  }
+  .cohort select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  header nav {
+    gap: 8px;
+  }
+  .contents {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 610px) {
+  .resultsGrid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+  }
+  .resultsGrid b {
+    display: none;
+  }
+  .resultsGrid strong {
+    grid-column: 1/-1;
+    font-size: 14px;
+    padding-top: 14px;
+  }
+  .resultsGrid span {
+    display: flex;
+    align-items: baseline;
+    gap: 2px 6px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-weight: bold;
+  }
+  .resultsGrid span::before {
+    content: attr(data-measure);
+    color: var(--muted);
+    font-weight: normal;
+  }
+}
+@media (max-width: 370px) {
+  .resultsGrid span {
+    flex-direction: column;
+  }
+}
