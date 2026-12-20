@@ -107,6 +107,7 @@
               ><a href="#results">04 &nbsp; Results</a><a href="#analysis">05 &nbsp; Error analysis</a>
               <a href="#limitations">06 &nbsp; Limitations and audit</a><a href="#related">07 &nbsp; Related work</a>
               <a href="#tasks">A &nbsp;&nbsp; Investigation explorer</a>
+              <a href="#limits">B &nbsp;&nbsp; Resource limits</a>
             </nav>
           </section>
 
@@ -210,52 +211,15 @@
             <div class="label">03 &nbsp; / &nbsp; Experimental setup</div>
             <h2>Matched evaluation across four models</h2>
             <p>
-              We evaluate GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol and GPT-6 Luna on the same 50 cases. Each model contributes one scored attempt per
-              case, for a total of 200 trajectories.
+              We evaluate GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol and GPT-6 Luna at medium reasoning effort on the same 50 cases. Each model contributes
+              one scored attempt per case, for a total of 200 trajectories.
             </p>
-            <table class="protocol">
-              <caption>
-                Table 1 · Resource limits per investigation and per judging session
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Parameter</th>
-                  <th scope="col">Investigator</th>
-                  <th scope="col">Judge</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Model</th>
-                  <td>Four models, evaluated separately</td>
-                  <td>GPT-6 Sol</td>
-                </tr>
-                <tr>
-                  <th scope="row">Reasoning effort</th>
-                  <td>Medium</td>
-                  <td>High</td>
-                </tr>
-                <tr>
-                  <th scope="row">Tool calls</th>
-                  <td>60</td>
-                  <td>—</td>
-                </tr>
-                <tr>
-                  <th scope="row">Time limit</th>
-                  <td>20 minutes</td>
-                  <td>10 minutes</td>
-                </tr>
-                <tr>
-                  <th scope="row">Observed token limit</th>
-                  <td>1,000,000</td>
-                  <td>250,000</td>
-                </tr>
-              </tbody>
-            </table>
+            <p>
+              GPT-6 Sol grades the reports at high reasoning effort in separate sessions. The judge receives the assignment, report, applicable rubric
+              criteria and a record of the investigator’s queries and retrieved evidence. We withhold the investigator’s identity and previous grades.
+            </p>
             <p class="fine">
-              Judges receive the assignment, the submitted report, the evidence available through the agent’s queries and the applicable criteria. We
-              withhold the investigator’s identity and previous grades. The <a href="#audit">evaluation audit</a> documents regrading, exclusions and
-              resource accounting.
+              See <a href="#limits">Appendix B</a> for resource limits and the <a href="#audit">evaluation audit</a> for protocol exceptions.
             </p>
           </section>
           <section class="wide block" id="results">
@@ -461,6 +425,49 @@
             <div class="legend"><span class="good">✓ Full</span><span>◐ Strict only</span><span class="bad">× Miss</span></div>
           </div>
           <div id="matrix"></div>
+        </section>
+        <section class="wide block" id="limits">
+          <div class="label">Appendix B &nbsp; / &nbsp; Evaluation protocol</div>
+          <h2>Resource limits</h2>
+          <table class="protocol">
+            <caption>
+              Table B.1 · Limits per investigation and per judging session
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Investigator</th>
+                <th scope="col">Judge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Case tool calls</th>
+                <td>60</td>
+                <td>No access</td>
+              </tr>
+              <tr>
+                <th scope="row">Verdict attempts</th>
+                <td>Not applicable</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <th scope="row">Time limit</th>
+                <td>20 minutes</td>
+                <td>10 minutes</td>
+              </tr>
+              <tr>
+                <th scope="row">Observed token limit</th>
+                <td>1,000,000</td>
+                <td>250,000</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="fine">
+            The judge can inspect the recorded evidence but cannot query the environment. Its only tool submits a verdict and a reason for each
+            criterion. If a submission is incomplete or malformed, the judge can correct it within the same session. The first valid submission ends
+            the session.
+          </p>
         </section>
       </div>
       <div id="case" hidden class="wide"></div>

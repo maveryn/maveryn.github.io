@@ -329,7 +329,9 @@ async function route() {
       window.scrollTo(0, place.y);
       if (place.anchor.isConnected) place.anchor.focus({ preventScroll: true });
     } else if (
-      ["abstract", "design", "evidence", "results", "method", "tasks", "analysis", "limitations", "related", "audit", "setup"].includes(path)
+      ["abstract", "design", "evidence", "results", "method", "tasks", "analysis", "limitations", "related", "audit", "setup", "limits"].includes(
+        path
+      )
     ) {
       if (path === "audit") $("audit").open = true;
       $(path).scrollIntoView();
