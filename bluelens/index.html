@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BlueLens · Security investigations by AI agents</title>
+    <title>BlueLens · Evaluating AI Agents on End-to-End Security Investigations</title>
     <meta
       name="description"
-      content="Explore 50 security investigations and compare 200 AI agent runs. Replay real tool calls, read incident reports and inspect how each verdict was reached."
+      content="An interactive study of four AI agents across 50 security investigations. Examine the evidence, replay tool calls and compare incident reports with measured outcomes."
     />
     <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
@@ -17,83 +17,429 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <nav class="wide">
-        <a class="brand" href="#top"><img src="lens.svg" alt="" width="32" height="32" />BlueLens</a> <a href="#results">Results</a
-        ><a href="#tasks">Cases</a><a href="#method">Grading</a>
+      <nav class="wide" aria-label="Article sections">
+        <a class="brand" href="#top"><img src="lens.svg" alt="" width="32" height="32" />BlueLens</a>
+        <a href="#design" class="largeNav">Design</a><a href="#method">Methods</a><a href="#results">Results</a
+        ><a href="#analysis" class="largeNav">Analysis</a><a href="#tasks">Cases</a>
         <a class="hf" href="https://huggingface.co/datasets/maveryn/bluelens-explorer">Dataset ↗</a>
       </nav>
     </header>
     <main id="main">
       <div id="home">
-        <section class="hero wide" id="top">
-          <div>
-            <div class="label">BlueLens &nbsp;/&nbsp; Defensive security benchmark</div>
-            <h1>Can AI agents investigate <em>security incidents?</em></h1>
+        <article aria-labelledby="headline">
+          <section class="hero wide" id="top">
+            <div>
+              <div class="label">Interactive research article &nbsp; / &nbsp; Defensive security</div>
+              <h1 id="headline"><em>BlueLens</em> Evaluating AI Agents on End-to-End Security Investigations</h1>
+              <a class="byline" href="https://maveryn.github.io/">Md Tanvirul Alam ↗</a>
+              <p>
+                Can an AI agent determine what happened during a security incident, justify its conclusions and intervene without disrupting
+                legitimate activity?
+              </p>
+              <div class="actions"><a class="btn" href="#tasks">Explore 50 cases ↓</a><a href="#results">View results ↓</a></div>
+            </div>
+            <figure class="spot" aria-labelledby="preview-title">
+              <div class="between"><span class="label">Figure 1 &nbsp; / &nbsp; Detection coverage</span><a href="#case/I37/sol/brief">I37 ↗</a></div>
+              <h2 id="preview-title">A shared gap in detection</h2>
+              <p>
+                All four agents missed the same 62 unauthorized deliveries. In each instance, a learner with permission to preview an assessment
+                received the full exam.
+              </p>
+              <div class="dots" role="img" aria-label="Of 702 unauthorized deliveries, each rule caught 640 and missed 62.">
+                <svg viewBox="0 0 432 117" aria-hidden="true">
+                  <defs>
+                    <pattern id="dots" width="8" height="9" patternUnits="userSpaceOnUse">
+                      <circle cx="4" cy="4.5" r="2.6" fill="currentColor" />
+                    </pattern>
+                  </defs>
+                  <rect width="432" height="117" fill="url(#dots)" />
+                  <path d="M368 99h64v18H0v-9h368z" fill="var(--card)" />
+                  <path id="missed" d="M368 99h64v18H0v-9h368z" fill="url(#hot)" />
+                  <defs>
+                    <pattern id="hot" width="8" height="9" patternUnits="userSpaceOnUse">
+                      <circle cx="4" cy="4.5" r="2.6" fill="var(--bad)" />
+                    </pattern>
+                  </defs>
+                </svg>
+              </div>
+              <div class="legend"><span>● 640 detected</span><span class="bad">● 62 missed</span></div>
+
+              <figcaption>
+                Each dot represents one of 702 positive events in the held-out test set. Each rule produced zero false alarms on 8,884 negative
+                events.
+              </figcaption>
+              <a class="drill" href="#case/I37/sol/checks">Inspect the submitted rule and test results →</a>
+            </figure>
+          </section>
+          <div class="strip">
+            <div class="wide stats">
+              <div><b>50</b> Investigations</div>
+              <div><b>12</b> Lab configurations</div>
+              <div><b>72h</b> Evidence window</div>
+              <div><b>200</b> Scored runs</div>
+            </div>
+          </div>
+          <div id="notice" class="wide" role="status">Loading the verified results…</div>
+          <noscript>Enable JavaScript to explore the archived runs, or download the public dataset.</noscript>
+
+          <section class="wide block abstract" id="abstract">
+            <div>
+              <h2>Abstract</h2>
+              <p>
+                Security analysts often encounter several plausible explanations for the same alert. A network connection may reflect routine
+                monitoring, an unsuccessful access attempt or a completed transfer. Distinguishing these outcomes requires correlating evidence across
+                systems. The distinction also determines which intervention is appropriate.
+              </p>
+              <p>
+                We introduce <strong>BlueLens</strong>, a benchmark of 50 investigations across 12 laboratory configurations. We evaluate four models
+                on the same cases and assess their incident reports against the evidence they retrieved. Selected cases also require agents to
+                prioritize competing alerts, modify an isolated system or implement a detection rule.
+              </p>
+              <p>
+                Strict pass rates range from 20% to 86%. Successful interventions alone explain only part of this variation. GPT-6 Luna passed 11 of
+                12 simulated response tests, yet failed nine of those 11 investigations overall. Joint evaluation reveals errors in incident scope,
+                evidence interpretation and recovery planning that an action-only evaluation would overlook.
+              </p>
+            </div>
+            <nav aria-label="Contents" class="contents">
+              <span class="label">Contents</span> <a href="#design">01 &nbsp; Benchmark design</a
+              ><a href="#method">02 &nbsp; Evaluation methodology</a> <a href="#setup">03 &nbsp; Experimental setup</a
+              ><a href="#results">04 &nbsp; Results</a><a href="#analysis">05 &nbsp; Error analysis</a>
+              <a href="#limitations">06 &nbsp; Limitations and audit</a><a href="#related">07 &nbsp; Related work</a>
+              <a href="#tasks">A &nbsp;&nbsp; Investigation explorer</a>
+            </nav>
+          </section>
+
+          <section class="wide block" id="design">
+            <div class="label">01 &nbsp; / &nbsp; Benchmark design</div>
+            <h2>From an alert to an incident report</h2>
             <p>
-              Follow an alert from the first tool call to the final incident report. See what each investigator found, what it missed and how the
-              evidence shaped its grade.
+              We construct each investigation around a decision an analyst must make under incomplete information. The agent receives an assignment or
+              an alert queue and can search a fixed 72-hour history. It must identify affected entities, distinguish authorized activity from misuse
+              and document what the available evidence establishes.
             </p>
-            <div class="actions">
-              <a class="btn" href="#tasks">Explore 50 cases ↓</a><a href="#results">Compare models <span>↘</span></a>
+            <div class="notes">
+              <section>
+                <h3>Environments and evidence</h3>
+                <p>
+                  The 12 configurations cover settings such as identity services, Kubernetes clusters, online retail and research computing. We
+                  combine telemetry captured in isolated labs with authored records of approvals, policies and routine activity. Within a case, each
+                  model starts with the same evidence and tool access.
+                </p>
+              </section>
+              <section>
+                <h3>Competing explanations</h3>
+                <p>
+                  Legitimate activity can share an account, endpoint or time window with the incident. In the branch network case, two clients contact
+                  the same service. The analyst must determine which request returned a restricted report and preserve the authorized health checks.
+                </p>
+              </section>
             </div>
-            <a class="byline" href="https://maveryn.github.io/">Md Tanvirul Alam ↗</a>
-          </div>
-          <article class="spot">
-            <div class="between"><span class="label">Case I37 &nbsp; / &nbsp; Detection</span><span class="pill fail">All four missed</span></div>
-            <h2>When a preview reveals the full exam</h2>
-            <p>All four detection rules missed the same 62 early deliveries. A preview was authorized, but the learner received the paper itself.</p>
-            <div class="dots" role="img" aria-label="Of 702 unauthorized deliveries, each rule caught 640 and missed 62.">
-              <svg viewBox="0 0 432 117" aria-hidden="true">
-                <defs>
-                  <pattern id="dots" width="8" height="9" patternUnits="userSpaceOnUse">
-                    <circle cx="4" cy="4.5" r="2.6" fill="currentColor" />
-                  </pattern>
-                </defs>
-                <rect width="432" height="117" fill="url(#dots)" />
-                <path d="M368 99h64v18H0v-9h368z" fill="var(--card)" />
-                <path id="missed" d="M368 99h64v18H0v-9h368z" fill="url(#hot)" />
-                <defs>
-                  <pattern id="hot" width="8" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4.5" r="2.6" fill="var(--bad)" /></pattern>
-                </defs>
-              </svg>
+            <figure id="evidence" class="paperFigure">
+              <figcaption>
+                <span class="label">Figure 2 &nbsp; / &nbsp; Evidence and intervention</span>
+                <h3>Which client should the analyst restrict?</h3>
+                <p>
+                  Follow four decisions in GPT-6.1 Sol’s investigation of <a href="#case/I30/sol/brief">I30</a>. The excerpts come from the recorded
+                  tool responses and the subsequent state check.
+                </p>
+              </figcaption>
+              <div class="switch" id="steps30" aria-label="Evidence sequence">
+                <button data-phase="0" aria-pressed="true">1 · Authority</button><button data-phase="1" aria-pressed="false">2 · Delivery</button
+                ><button data-phase="2" aria-pressed="false">3 · Scope</button><button data-phase="3" aria-pressed="false">4 · Intervention</button>
+              </div>
+              <div id="example30" aria-live="polite"><a href="#case/I30/sol/trace">Open the archived investigation →</a></div>
+            </figure>
+            <h3>Capabilities assessed</h3>
+            <p>
+              We group rubric criteria into four stages. Stage coverage depends on the task. Every case requires an investigation and a report. Four
+              cases begin with an alert queue, 12 require an intervention and 12 require a Sigma rule.
+            </p>
+            <div id="workflow"></div>
+          </section>
+          <section class="wide block" id="method">
+            <div class="label">02 &nbsp; / &nbsp; Evaluation methodology</div>
+            <h2>Verifying evidence, conclusions and actions</h2>
+            <p>
+              An incident report records the agent’s conclusions at the time of submission. In cases with a subsequent intervention or detection rule,
+              we freeze the report before the agent takes that step. This ordering lets us evaluate what the agent knew when it wrote the report and
+              independently measure what its action achieved.
+            </p>
+            <div class="notes">
+              <section>
+                <h3>Evidence acquisition and interpretation</h3>
+                <p>
+                  We retain the queries and records returned to the agent. For criteria that require specific observations, a programmatic verifier
+                  checks whether the agent retrieved a sufficient combination of records. The rubric can admit alternative sources of evidence.
+                </p>
+                <p>
+                  Separate language model judges assess the report against the case rubric and evaluate whether its material claims follow from the
+                  retrieved evidence. A report can fail the grounding requirement even if the agent found the relevant records.
+                </p>
+              </section>
+              <section>
+                <h3>Execution-based verification</h3>
+                <p>
+                  For alert queues, we evaluate grouping, priority and the timing of escalation. For interventions, we apply the submitted action to
+                  an isolated copy of the environment and test the resulting state, including whether legitimate activity can continue.
+                </p>
+                <p>
+                  For detection engineering, we execute each submitted Sigma rule against held-out events. The test set includes variants of the
+                  incident and legitimate activity with similar observable characteristics. We record missed detections and false positives.
+                </p>
+              </section>
             </div>
-            <div class="legend"><span>● 640 detected</span><span class="bad">● 62 missed</span></div>
-            <a class="drill" href="#case/I37/sol/checks">Inspect the rule and verdict →</a>
-          </article>
-        </section>
-        <div class="strip">
-          <div class="wide stats">
-            <div><b>50</b> Investigations</div>
-            <div><b>12</b> Lab configurations</div>
-            <div><b>72h</b> Evidence window</div>
-            <div><b>200</b> Scored runs</div>
-          </div>
-        </div>
-        <div id="notice" class="wide" role="status">Loading the verified results…</div>
-        <noscript>Enable JavaScript to explore the archived runs, or download the public dataset.</noscript>
-        <section class="wide block" id="results">
-          <div class="label">01 &nbsp; / &nbsp; Results</div>
-          <h2>How often did agents solve the case?</h2>
-          <p>
-            Each investigator had one scored attempt per case at medium reasoning. A strict pass requires every critical check and mandatory
-            submission. A full solve also requires every supporting check.
-          </p>
-          <div class="switch" id="metrics">
-            <button data-metric="strict" aria-pressed="true">Strict pass</button><button data-metric="full" aria-pressed="false">Full solve</button
-            ><button data-metric="stages" aria-pressed="false">By stage</button
-            ><button data-metric="first" aria-pressed="false">First failure</button>
-          </div>
-          <div id="plot" aria-live="polite"></div>
-          <details class="fold">
-            <summary>How did agents perform on executable checks?</summary>
-            <p>Only some cases include these actions. The table includes each applicable run even when another critical check failed.</p>
-            <div id="exec"></div>
-          </details>
-        </section>
+            <div class="definitions">
+              <section>
+                <h3>Strict pass rate</h3>
+                <p>
+                  The proportion of investigations in which the agent submits all required outputs and satisfies every critical criterion, including
+                  evidence grounding. This is our primary metric.
+                </p>
+              </section>
+              <section>
+                <h3>Full solve rate</h3>
+                <p>
+                  The proportion of investigations that also satisfy every supporting criterion. The difference between the two rates measures how
+                  often a successful investigation omits supporting details.
+                </p>
+              </section>
+            </div>
+          </section>
+          <section class="wide block" id="setup">
+            <div class="label">03 &nbsp; / &nbsp; Experimental setup</div>
+            <h2>Matched evaluation across four models</h2>
+            <p>
+              We evaluate GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol and GPT-6 Luna on the same 50 cases. Each model contributes one scored attempt per
+              case, for a total of 200 trajectories.
+            </p>
+            <table class="protocol">
+              <caption>
+                Table 1 · Resource limits per investigation and per judging session
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Investigator</th>
+                  <th scope="col">Judge</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Model</th>
+                  <td>Four models, evaluated separately</td>
+                  <td>GPT-6 Sol</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reasoning effort</th>
+                  <td>Medium</td>
+                  <td>High</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tool calls</th>
+                  <td>60</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <th scope="row">Time limit</th>
+                  <td>20 minutes</td>
+                  <td>10 minutes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Observed token limit</th>
+                  <td>1,000,000</td>
+                  <td>250,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="fine">
+              Judges receive the assignment, the submitted report, the evidence available through the agent’s queries and the applicable criteria. We
+              withhold the investigator’s identity and previous grades. The <a href="#audit">evaluation audit</a> documents regrading, exclusions and
+              resource accounting.
+            </p>
+          </section>
+          <section class="wide block" id="results">
+            <div class="label">04 &nbsp; / &nbsp; Experimental results</div>
+            <h2>End-to-end investigation performance</h2>
+            <p>
+              GPT-6.1 Sol achieved the highest strict pass rate at 86% (43/50), followed by GPT-6.1 Terra and GPT-6 Sol at 62% (31/50 each) and GPT-6
+              Luna at 20% (10/50). Requiring all supporting criteria reduced the number of successful investigations by one to four cases per model.
+            </p>
+            <figure class="resultFigure">
+              <figcaption>
+                <span class="label">Figure 3 &nbsp; / &nbsp; Performance by evaluation criterion</span>
+                <p>
+                  Change the metric or exclude a set of cases to examine how the comparison depends on the evaluation sample. Each selection applies
+                  to all four models.
+                </p>
+              </figcaption>
+              <label class="cohort"
+                >Evaluation sample
+                <select id="cohort">
+                  <option value="all">All 50 investigations</option>
+                  <option value="public">Exclude 5 public examples</option>
+                  <option value="audit">Exclude 5 regraded cases</option>
+                  <option value="budget">Exclude the I33 budget exception</option>
+                </select></label
+              >
+              <div class="switch" id="metrics">
+                <button data-metric="strict" aria-pressed="true">Strict pass</button
+                ><button data-metric="full" aria-pressed="false">Full solve</button><button data-metric="stages" aria-pressed="false">By stage</button
+                ><button data-metric="first" aria-pressed="false">First failure</button>
+              </div>
+              <div id="plot" aria-live="polite"></div>
+
+              <p id="scopeNote" class="note"></p>
+              <details class="fold">
+                <summary>Executable checks by model</summary>
+                <p>
+                  Denominators include all applicable investigations in the selected sample, including those that failed a separate report criterion.
+                </p>
+                <div id="exec"></div>
+              </details>
+            </figure>
+          </section>
+
+          <section class="wide block" id="analysis">
+            <div class="label">05 &nbsp; / &nbsp; Error analysis</div>
+            <h2>Where investigations fail</h2>
+            <p>
+              For each unsuccessful investigation, we identify the first stage with a failed critical criterion in the order triage, investigation,
+              response and detection. This convention counts each case once. The sequence of tool calls may reveal an earlier mistake.
+            </p>
+            <div class="finding">
+              <div>
+                <h3>Successful intervention, incomplete investigation</h3>
+                <p>
+                  GPT-6 Luna passed the simulated intervention in 11 of 12 cases. Only two of those 11 investigations passed overall. In the warehouse
+                  recovery case, Luna restored the requested files and passed the rollback test. Its report attributed specific allocations to an
+                  order that authorized quantities only. It also omitted a check for duplicate bookings before resuming operations.
+                </p>
+                <a href="#case/I49/luna/checks/plan">Examine the recovery plan and state checks →</a>
+              </div>
+              <div>
+                <h3>Equal pass rates, different failure patterns</h3>
+                <p>
+                  GPT-6 Sol and GPT-6.1 Terra each failed 19 cases. Response was the first failed stage in 12 of GPT-6 Sol’s failures and eight of
+                  Terra’s. This category includes recommendations and recovery plans. In the 12 cases that required an intervention, the two models
+                  passed 11 and 12 execution tests, respectively.
+                </p>
+                <a href="#results" id="seeFirst">Compare first failures by stage →</a>
+              </div>
+              <div>
+                <h3>A shared blind spot in detection rules</h3>
+                <p>
+                  In the assessment case shown in Figure 1, each rule detected 640 of 702 unauthorized deliveries. All four missed exactly the same
+                  events. Preview permission was valid, but the service returned the full paper. A detector must distinguish what the user was allowed
+                  to request from what the system actually delivered.
+                </p>
+                <a href="#case/I37/sol/compare">Compare the submitted rules →</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="wide block" id="limitations">
+            <div class="label">06 &nbsp; / &nbsp; Limitations</div>
+            <h2>Interpreting the results</h2>
+            <div class="notes">
+              <section>
+                <h3>Environment and task selection</h3>
+                <p>
+                  Controlled labs make it possible to replay the same evidence across models. They capture only a subset of the organizational
+                  dependencies, traffic patterns and changing conditions of a production security operations center. Earlier model runs informed case
+                  selection and refinement. Generalization to independently constructed incidents remains an open question.
+                </p>
+              </section>
+              <section>
+                <h3>Measurement uncertainty</h3>
+                <p>
+                  One scored run per model and case limits what we can infer about repeatability. The investigators and judges belong to the same
+                  model family. Independent review and executable checks address specific sources of error, but we have yet to measure agreement with
+                  human security analysts or sensitivity to the choice of judge.
+                </p>
+              </section>
+            </div>
+            <details class="fold" id="audit">
+              <summary>Evaluation audit and reproducibility</summary>
+              <p>
+                <strong>Rubric revisions.</strong> We reviewed 150 archived investigations and regraded selected criteria for five cases (I01, I14,
+                I44, I45 and I48). Six strict decisions changed, five from failure to pass and one from pass to failure. We evaluated GPT-6 Sol
+                separately using the revised criteria. The targeted audit cannot estimate the overall rate of grading errors.
+              </p>
+              <p>
+                <strong>Judgment sensitivity.</strong> Three decisions depend on the interpretation of a report. In I20, the issue is whether the
+                agent asserted that an owner had already been contacted. In I36, the question is whether an observer’s authorized inspection exceeded
+                policy because the same delegation also enabled editing. In <a href="#case/I44/luna/checks/observed_evidence_grounding">I44</a>, the
+                judge treated an unsupported claim that two approvals were signed as material. We retain the recorded decisions.
+              </p>
+              <p>
+                <strong>Protocol exceptions.</strong> In I25, an infrastructure error prevented GPT-6 Sol from receiving three tool responses. We
+                excluded that attempt before grading and used a fresh attempt under the same conditions. In I33, usage notifications arrived after the
+                judges had submitted their decisions for GPT-6.1 Sol. We retained those decisions despite the reported token overrun. Figure 3
+                provides a comparison excluding I33.
+              </p>
+              <p>
+                <strong>Data availability.</strong> The
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7c080b5d966b94370b9b7eae82785ec53378eea9/v1"
+                  >versioned public release</a
+                >
+                includes the 200 outcomes and 20 detailed trajectories across five cases. These examples reveal solutions and should be excluded from
+                future evaluations that require unseen tasks. The remaining trajectories and held-out test records are private.
+              </p>
+            </details>
+          </section>
+
+          <section id="related" class="wide block">
+            <div class="label">07 &nbsp; / &nbsp; Related work</div>
+            <h2>Evaluating defensive security agents</h2>
+            <p>
+              Prior benchmarks examine complementary parts of incident response. BlueLens studies how decisions at these stages interact within a
+              single investigation. The comparisons below concern task design and evaluation. Scores across benchmarks are not directly comparable.
+            </p>
+            <div class="literature">
+              <section>
+                <h3>Alert triage and investigation</h3>
+                <p>
+                  <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/yang-limin">Yang et al. (USENIX Security 2024)</a>
+                  distinguish successful attacks, unsuccessful attempts and alerts triggered by legitimate activity in a production security
+                  operations center. This distinction motivates our inclusion of plausible benign explanations.
+                </p>
+                <p>
+                  <a href="https://arxiv.org/abs/2604.12040">SIR-Bench</a> evaluates alert classification and the discovery of evidence beyond the
+                  initial alert. <a href="https://arxiv.org/abs/2507.14201">ExCyTIn-Bench</a> derives investigation questions from graphs of linked
+                  security events. BlueLens requires an incident report that integrates findings, identifies affected entities and qualifies
+                  uncertainty. Four cases also require prioritization across competing alerts.
+                </p>
+              </section>
+              <section>
+                <h3>Forensic reporting and response</h3>
+                <p>
+                  <a href="https://arxiv.org/abs/2607.26791">SecRespond</a> evaluates forensic reports and remediation plans using snapshots of
+                  compromised hosts. <a href="https://github.com/cage-challenge/cage-challenge-2">CAGE Challenge 2</a> evaluates defensive actions
+                  through cumulative rewards in a changing network simulation. In 12 BlueLens cases, we score the report and then test the submitted
+                  intervention on an isolated system. This separation lets us identify successful interventions accompanied by unsupported
+                  conclusions.
+                </p>
+              </section>
+              <section>
+                <h3>Detection engineering</h3>
+                <p>
+                  <a href="https://arxiv.org/abs/2603.13517">CTI-REALM</a> asks agents to develop detection rules from threat intelligence by
+                  exploring telemetry and executing queries. In the 12 BlueLens detection cases, the agent first investigates a local incident. We
+                  then execute its Sigma rule against held-out variants and benign events to assess whether the rule captures the behavior it
+                  investigated.
+                </p>
+              </section>
+            </div>
+          </section>
+        </article>
         <section class="wide block" id="tasks">
-          <div class="label">02 &nbsp; / &nbsp; Investigation explorer</div>
-          <h2>Inside the investigations</h2>
-          <p>Open a featured case to replay the investigation and compare reports. Select any result in the table to inspect that model’s outcome.</p>
+          <div class="label">Appendix A &nbsp; / &nbsp; Interactive data</div>
+          <h2>Investigation explorer</h2>
+          <p>
+            The grid contains all 50 investigations. Select an outcome to inspect its stage-level results. Five public cases include the complete tool
+            sequence, incident reports and criterion-level judgments for all four models.
+          </p>
           <div class="examples" id="examples"></div>
           <div class="filters">
             <input id="find" type="search" aria-label="Search cases" placeholder="Search by case, topic or lab" />
@@ -115,51 +461,6 @@
             <div class="legend"><span class="good">✓ Full</span><span>◐ Strict only</span><span class="bad">× Miss</span></div>
           </div>
           <div id="matrix"></div>
-        </section>
-        <section class="wide block" id="method">
-          <div class="label">03 &nbsp; / &nbsp; Evaluation</div>
-          <h2>How a verdict is reached</h2>
-          <p>
-            Each agent investigates a fixed 72-hour history and locks a report. A case can require an inbox decision before investigation, or a
-            simulated change or detection rule after the report.
-          </p>
-          <div id="workflow"></div>
-          <div class="notes">
-            <section>
-              <h3>Evidence and judgment</h3>
-              <p>
-                Code checks whether the investigator retrieved required evidence. Separate GPT-6 Sol sessions at high reasoning assess the report and
-                its grounding. Unsupported material claims can fail the case even when other criteria pass.
-              </p>
-            </section>
-            <section>
-              <h3>Actions and outcomes</h3>
-              <p>
-                Where applicable, the runner measures alert selection, tests a change on an isolated copy or runs the submitted Sigma rule on held-out
-                events. A recommendation alone cannot satisfy an execution check.
-              </p>
-            </section>
-          </div>
-          <details class="fold">
-            <summary>Release notes, limits and judgment uncertainty</summary>
-            <p>
-              The v4 audit revised six strict verdicts across 150 archived investigations. The fourth model, GPT-6 Sol, was evaluated separately with
-              the audited criteria. Earlier runs informed case calibration. Human expert agreement and repeatability have yet to be measured.
-            </p>
-            <p>
-              The investigator budget was 60 calls, 20 minutes and one million observed tokens per case. The judge budget was 10 minutes and 250,000
-              observed tokens per session. I33 has a delayed judge token update. A tool delivery failure on I25 was excluded and replaced by a fresh
-              GPT-6 Sol attempt.
-            </p>
-            <p>
-              Judgments on I20, I36 and I44 remain open to interpretation. The recorded votes stand. The investigator and judge models share a model
-              family. Lab histories can combine captured activity and authored records.
-            </p>
-            <p>
-              Five examples expose solutions and should be excluded from future blind tests where necessary. Only the operator archive contains all
-              detailed runs. Playback follows recorded calls in order. Its speed is illustrative.
-            </p>
-          </details>
         </section>
       </div>
       <div id="case" hidden class="wide"></div>
