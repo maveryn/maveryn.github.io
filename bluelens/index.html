@@ -12,7 +12,7 @@
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="page.css?v=421" />
     <script defer src="release.js?v=420"></script>
-    <script defer src="page.js?v=421"></script>
+    <script defer src="page.js?v=010"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
         <article aria-labelledby="headline">
           <section class="hero wide" id="top">
             <div>
-              <div class="label">Interactive research article &nbsp; / &nbsp; BlueLens v4.2</div>
+              <div class="label">Interactive research article &nbsp; / &nbsp; BlueLens v0.1</div>
               <h1 id="headline"><em>BlueLens</em> Evaluating AI Agents on End-to-End Security Investigations</h1>
               <a class="byline" href="https://maveryn.github.io/">Md Tanvirul Alam ↗</a>
               <p>
@@ -335,7 +335,7 @@
                     <option value="response">Response passed, case failed</option>
                     <option value="rules">Detection rule failed</option>
                     <option value="rulepass">Rule passed, case failed</option>
-                    <option value="review">Changed in v4.2</option>
+                    <option value="review">Changed after review</option>
                   </select></label
                 >
                 <label
@@ -450,7 +450,7 @@
                 separately using the revised criteria. The targeted audit cannot estimate the overall rate of grading errors.
               </p>
               <p>
-                <strong>Owner review (v4.1).</strong> After seeing the scores, the benchmark owner reviewed three grounding failures. In I20, GPT-6
+                <strong>Initial owner review.</strong> After seeing the scores, the benchmark owner reviewed three grounding failures. In I20, GPT-6
                 Sol recommended escalation. The owner interpreted its wording as a summary of the policy for unanswered requests and accepted the
                 report. In I36, the failure stands. GPT-6 Sol incorrectly classified an authorized inspection as misconduct because the same grant
                 also allowed an unauthorized edit.
@@ -460,28 +460,30 @@
                 of signatures. The approvals independently established the scope of maintenance, so the owner accepted the finding. The original judge
                 rationale remains visible. These decisions added one strict pass and one full solve each for GPT-6 Sol and GPT-6 Luna relative to the
                 <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7c080b5d966b94370b9b7eae82785ec53378eea9/v1"
-                  >original v4 results</a
+                  >original results</a
                 >.
               </p>
               <p>
-                <strong>Blinded review before adjudication.</strong> A blinded second judge (GPT-6.1 Sol) agreed with 88 of 100 sampled v4.1 strict
+                <strong>Blinded review before adjudication.</strong> A blinded second judge (GPT-6.1 Sol) agreed with 88 of 100 sampled strict
                 verdicts across ten investigators and 41 cases. The original judge (GPT-6 Sol) and the second judge both used high reasoning. In 15
                 runs, a failed prerequisite already determined the outcome. The judges agreed on 73 of the remaining 85 verdicts and on evidence
                 grounding in 80 of all 100 reports. These figures measure consistency within one model family. Agreement with human experts remains
                 untested.
               </p>
               <p>
-                <strong>Adjudication (v4.2).</strong> The benchmark owner changed seven of the twelve disputed verdicts. Applying the revised I22
+                <strong>Final adjudication.</strong> The benchmark owner changed seven of the twelve disputed verdicts. Applying the revised I22
                 criterion across models changed one additional verdict. Four strict passes were gained and four lost. Full solves fell from 190 to
-                183. Figure 3 can exclude all 14 cases reviewed by the owner across both versions.
+                183. Figure 3 can exclude all 14 cases reviewed by the owner across both reviews.
               </p>
               <p>
                 In <a href="#case/I22/sol6/brief">I22</a>, investigators had to distinguish an access denial from a processing failure. Explaining
                 identical response digests earned supporting credit. In <a href="#case/I46/mistral/brief">I46</a>, advising a repair and checking its
                 configuration satisfied the critical route requirement. Testing actual fallback delivery earned additional credit. We regraded the
-                affected criteria across both cohorts using the archived reports. Select “Changed in v4.2” in <a href="#diagnostics">Figure 5</a> to
-                inspect changes to the earlier
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/3cf57806769d0111c8a0dfed9afacdd67781d149/v3">v4.1 results</a>.
+                affected criteria across both cohorts using the archived reports. Select “Changed after review” in
+                <a href="#diagnostics">Figure 5</a> to inspect changes to the
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/3cf57806769d0111c8a0dfed9afacdd67781d149/v3"
+                  >pre-adjudication results</a
+                >.
               </p>
               <p>
                 <strong>Sensitivity to grounding.</strong> If we waived the grounding requirement and held all other judgments fixed, the agents would
@@ -490,10 +492,10 @@
               </p>
               <p>
                 <strong>Agreement on failure categories.</strong> In a separate study, two agents independently classified the archived grading
-                explanations for 66 failed runs in the original three-model evaluation (v4). We masked investigator identities. The readers agreed on
-                the dominant failure in 55 of 66 runs (83.3%, Cohen’s κ = 0.779). All eleven disagreements involved a choice between one specific
-                deficiency and several contributing deficiencies. The readers did not regrade reports. Three of those historical failures now pass
-                under v4.2.
+                explanations for 66 failed runs in the original three-model evaluation. We masked investigator identities. The readers agreed on the
+                dominant failure in 55 of 66 runs (83.3%, Cohen’s κ = 0.779). All eleven disagreements involved a choice between one specific
+                deficiency and several contributing deficiencies. The readers did not regrade reports. Three of those historical failures pass under
+                the final criteria.
               </p>
               <p>
                 <strong>Tool protocol.</strong> The Hugging Face adapter serialized object-valued arguments as JSON strings without changing their
@@ -510,9 +512,7 @@
               </p>
               <p>
                 <strong>Data availability.</strong> The
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7f847ff02031cf3a0196d92fce23808ca722300d/v4"
-                  >versioned public release</a
-                >
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/v0.1.0/v4">first official release (v0.1.0)</a>
                 includes all 500 outcomes and 20 detailed GPT trajectories across five cases. These examples reveal solutions and should be excluded
                 from future evaluations that require unseen tasks. The remaining trajectories and held-out test records are private.
               </p>
