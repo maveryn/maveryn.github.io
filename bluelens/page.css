@@ -7,6 +7,7 @@
   --blue: #105ca8;
   --pale: #eaf3fe;
   --good: #086653;
+  --extra: #926009;
   --mint: #dff4eb;
   --bad: #ad3828;
   --peach: #feeee8;
@@ -24,6 +25,7 @@
     --blue: #84c1ff;
     --pale: #1d3852;
     --good: #7fe1bf;
+    --extra: #ffcf72;
     --mint: #12443e;
     --bad: #ffac94;
     --peach: #492d2c;
@@ -255,15 +257,27 @@ button:disabled {
 .spot p {
   font-size: 15px;
 }
+.extra {
+  color: var(--extra);
+}
+#rulePicker[hidden] {
+  display: none;
+}
+#ruleModel {
+  flex: 1;
+  max-width: 100%;
+}
 .spot .dots {
   color: var(--blue);
-  margin: 24px 0 9px;
+  margin: 16px 0 9px;
 }
 .dots svg {
   width: 100%;
   display: block;
 }
 .legend {
+  flex-wrap: wrap;
+  gap: 4px 14px;
   color: var(--blue);
   font-size: 13px;
   font-weight: 600;
@@ -1478,12 +1492,14 @@ button:focus-visible {
   background: var(--blue);
   border-radius: 3px;
 }
+.runLinks,
 .diagnosticLinks {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding: 6px 0 20px;
 }
+.runLinks a,
 .diagnosticLinks a {
   background: var(--pale);
   border-radius: 6px;
@@ -1549,6 +1565,78 @@ button:focus-visible {
     padding: 9px;
   }
   .runDetails strong {
+    font-size: 13px;
+  }
+}
+.stageTotals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.stageTotals b {
+  color: var(--ink);
+}
+.jointTables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 66px);
+  margin: 24px 0 16px;
+}
+.jointTables table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 4px;
+  font-size: 14px;
+}
+.jointTables caption {
+  font-size: 18px;
+  font-weight: 650;
+  text-align: left;
+  padding-bottom: 6px;
+}
+.jointTables th {
+  font-weight: 550;
+  color: var(--muted);
+}
+.jointTables th:first-child {
+  text-align: left;
+}
+.jointTables button {
+  width: 100%;
+  border: 1px solid transparent;
+  padding: 9px 0;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+}
+.jointTables tr:first-child td:nth-child(2) button {
+  color: var(--good);
+  background: var(--mint);
+}
+.jointTables tr:last-child td:last-child button {
+  color: var(--bad);
+  background: var(--peach);
+}
+.jointTables button:is(:hover, [aria-pressed="true"]) {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+#jointRuns {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+#jointLinks {
+  padding: 12px 0 0;
+}
+@media (max-width: 800px) {
+  .jointTables {
+    grid-template-columns: 1fr;
+  }
+  .jointTables table {
     font-size: 13px;
   }
 }

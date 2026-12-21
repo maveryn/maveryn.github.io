@@ -99,9 +99,9 @@ function updateSample() {
   );
   plot(metric);
 }
-function showFailures() {
+function showFailures(type) {
   $("cohort").value = "all";
-  metric = "first";
+  metric = type;
   updateSample();
 }
 let phaseId = 0;
@@ -183,9 +183,103 @@ async function showEvidence(phase) {
     console.error(err);
   }
 }
+// The event-level replay found the same 62 misses in all eight submitted rules.
+// The public index gives the additional counts, without exposing held-out events.
+function setupCoverage() {
+  const task = index.tasks.find((t) => t.id === "I37"),
+    select = $("ruleModel");
+  select.innerHTML = keys
+    .filter((m) => task.runs[m].counts?.tp != null)
+    .map((m) => `<option value="${m}">${esc(models[m])}</option>`)
+    .join("");
+  select.onchange = () => {
+    const m = select.value,
+      { tp, fn } = task.runs[m].counts,
+      extra = fn - 62;
+    // 54 dots per complete row, plus any remaining detections in the next row.
+    const y = 9 * Math.floor(tp / 54),
+      x = 8 * (tp % 54);
+    $("detected").setAttribute("d", `M0 0H432V${y}H${x}v9H0Z`);
+    $("hitCount").textContent = `● ${tp} detected`;
+    $("extraCount").textContent = `● ${extra} additional misses`;
+    $("extraCount").hidden = !extra;
+    const replay = detailsFor(task, m),
+      link = $("ruleLink");
+    link.href = `#case/I37/${m}/${replay ? "checks" : "brief"}`;
+    link.textContent = replay ? "Inspect the rule and test results →" : "Inspect the case and test results →";
+    $("previewCase").href = `#case/I37/${m}/brief`;
+  };
+  select.onchange();
+  $("rulePicker").hidden = false;
+}
+
+function setupJoint() {
+  // In v4.2 the response stage combines action and handoff. The criterion
+  // audit isolates the three attempts where only the state check failed.
+  const stateOnlyFailures = new Set(["I45/sol", "I45/sol6", "I45/mistral"]);
+  let chosen;
+  function close() {
+    if (chosen) chosen.setAttribute("aria-pressed", "false");
+    $("jointRuns").hidden = true;
+    $("jointLinks").replaceChildren();
+  }
+  $("closeRuns").onclick = () => {
+    close();
+    chosen.focus();
+  };
+  for (const [key, title] of [
+    ["response", "Intervention"],
+    ["detection", "Detection rule"],
+  ]) {
+    const bins = { 11: [], 10: [], "01": [], "00": [] };
+    for (const t of index.tasks)
+      for (const m of keys) {
+        const r = t.runs[m],
+          test = r.executed[key];
+        if (!r.complete || typeof test !== "boolean") continue;
+        // Detection is the final stage and contains only the rule test.
+        const other = test ? r.strict : key === "detection" ? r.first === "detection" : stateOnlyFailures.has(t.id + "/" + m);
+        bins[[Number(other), Number(test)].join("")].push({ t, m });
+      }
+    const cell = (code) => {
+      const test = code[1] === "1" ? "passed" : "failed",
+        other = code[0] === "1" ? "passed" : "failed";
+      const description = `${title} ${test}, other checks ${other}`;
+      return `<td><button data-bin="${key}-${code}" aria-pressed="false" aria-controls="jointRuns" aria-label="${description}, ${bins[code].length} runs">${bins[code].length}</button></td>`;
+    };
+    const container = $(key + "Table");
+    container.innerHTML = `<table><caption>${title}</caption>
+ <thead><tr><th scope="col">Other checks</th><th scope="col">Test passed</th><th scope="col">Test failed</th></tr></thead>
+ <tbody><tr><th scope="row">Passed</th>${cell("11")}${cell("10")}</tr>
+ <tr><th scope="row">Failed</th>${cell("01")}${cell("00")}</tr></tbody></table>`;
+    container.onclick = (e) => {
+      const b = e.target.closest("[data-bin]");
+      if (!b) return;
+      const active = b.getAttribute("aria-pressed") === "true";
+      close();
+      if (active) return;
+      chosen = b;
+      b.setAttribute("aria-pressed", "true");
+      const rows = bins[b.dataset.bin.split("-")[1]];
+      $("jointTitle").textContent = b.getAttribute("aria-label");
+      $("jointLinks").innerHTML = rows
+        .map(
+          ({ t, m }) =>
+            `<a href="#case/${t.id}/${m}/${detailsFor(t, m) ? "checks" : "brief"}" title="${esc(t.title)} · ${esc(models[m])}">${t.id} · ${shortNames[m]}</a>`
+        )
+        .join("");
+      $("jointRuns").hidden = false;
+      if ($("jointTitle").getBoundingClientRect().bottom > innerHeight - 60) $("jointTitle").scrollIntoView({ block: "center" });
+    };
+  }
+}
+
 function initPaper() {
+  setupCoverage();
+  setupJoint();
   $("cohort").onchange = updateSample;
-  $("seeFirst").onclick = showFailures;
+  $("seeFirst").onclick = () => showFailures("first");
+  $("seeAny").onclick = () => showFailures("any");
   $("steps30").onclick = (e) => {
     if (e.target.dataset.phase != null) showEvidence(Number(e.target.dataset.phase));
   };
@@ -238,17 +332,22 @@ function plot(type) {
       }) +
       '<p class="note">Rejected counts runs stopped by an undelivered call. Tool error counts runs with an error returned by the environment. Complete counts runs with every required submission. Grounding gives passes among accepted reports. These columns can overlap.</p>';
   } else {
-    const first = type === "first";
+    const first = type === "first",
+      failures = first || type === "any";
+    const count = (runs, s) =>
+      runs.filter((r) => (s === "incomplete" ? !r.complete : r.complete && (first ? r.first === s : r.stages[s] === false))).length;
+    const all = sample.flatMap((t) => keys.map((m) => t.runs[m]));
+    const cols = failures ? ["incomplete", ...stages] : stages;
+    const totals = failures ? `<div class="stageTotals">${cols.map((s) => `<span>${pretty(s)} <b>${count(all, s)}</b></span>`).join("")}</div>` : "";
     $("plot").innerHTML =
-      resultTable(first ? ["incomplete", ...stages] : stages, (runs, s) =>
-        first
-          ? runs.filter((r) => (s === "incomplete" ? r.complete === false : r.complete !== false && r.first === s)).length
-          : fraction(runs, "stages", s)
-      ) +
+      resultTable(cols, failures ? count : (runs, s) => fraction(runs, "stages", s)) +
+      totals +
       '<p class="note">' +
       (first
-        ? "Each failure appears once. Incomplete runs are counted separately. For complete runs we use the first failed critical stage in rubric order."
-        : "Each fraction counts passes on all critical criteria at that stage among applicable cases. Response includes written recommendations. These are measurements within end-to-end runs.") +
+        ? "Each unsuccessful run appears once. We count missing submissions separately, then record the first failed stage in rubric order for complete runs."
+        : failures
+          ? "Each complete run appears in every stage where it failed a critical check. Stage counts overlap. Incomplete runs appear only in the first column. Response includes written recommendations."
+          : "Each fraction counts passes on all critical criteria at that stage among applicable cases. Response includes written recommendations. These are measurements within end-to-end runs.") +
       "</p>";
   }
 }
@@ -293,6 +392,14 @@ function shortVerdict(r) {
   return r.first ? pretty(r.first) : r.full ? "Full" : "Strict";
 }
 const patterns = {
+  multiple: {
+    reason: (r) => {
+      if (!r.complete) return false;
+      const failed = stages.filter((s) => r.stages[s] === false);
+      return failed.length > 1 && failed.map(pretty).join(" + ");
+    },
+    text: "Each run with multiple failed stages appears once, grouped by the stages it missed. Stage order follows the rubric.",
+  },
   rejected: {
     reason: (r) => rejections[r.rejected],
     text: "These calls failed validation before delivery. The original parser reproduced each failure. A rejected request ends the run, even if the report was already accepted.",
@@ -352,6 +459,7 @@ function diagnostics() {
     }
   const population = index.tasks.flatMap((t) => (model ? [model] : keys).map((k) => t.runs[k]));
   const [total, unit] = {
+    multiple: [population.filter((r) => r.complete && !r.strict).length, "complete failures"],
     grounding: [population.filter((r) => r.report).length, "reports"],
     rules: [population.filter((r) => r.rule).length, "assignments"],
     response: [population.filter((r) => r.executed.response).length, "state passes"],
@@ -515,6 +623,7 @@ async function route() {
         "tasks",
         "analysis",
         "diagnostics",
+        "joint",
         "limitations",
         "related",
         "audit",
@@ -729,7 +838,7 @@ function execution(r) {
  <div class="track miss"><div style="width:${(100 * d.tp) / Math.max(1, d.tp + d.fn)}%"></div></div>`
      : block(d)
  }
- ${current.id === "I37" ? "<p>All four rules missed the same 62 full papers returned through an approved preview. The held-out events remain private.</p>" : ""}
+ ${current.id === "I37" ? "<p>All eight submitted rules missed the same 62 full exams delivered through a metadata preview. Four GPT submissions are available for comparison. The held-out events remain private.</p>" : ""}
  ${rule ? `<details><summary>Submitted Sigma rule</summary>${block(rule.args.rule)}</details>` : ""}</section>`
       : "") +
     ["queue", "response"]
