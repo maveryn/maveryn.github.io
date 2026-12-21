@@ -1360,3 +1360,195 @@ button:focus-visible {
     flex-direction: column;
   }
 }
+
+/* Ten-investigator comparison */
+#plot .bar {
+  grid-template-columns: 206px 1fr 62px 52px;
+}
+.grid {
+  grid-template-columns: minmax(180px, 2.7fr) repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+.grid.hd {
+  font-size: 12px;
+}
+.cell {
+  flex-direction: column;
+  gap: 2px;
+  font-size: 18px;
+}
+.cell small {
+  font-size: 11px;
+}
+.tinyName {
+  display: none;
+}
+.models {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.models a {
+  align-content: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 6px;
+}
+.runDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(182px, 100%), 1fr));
+  gap: 1px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 14px 0 24px;
+}
+.runDetails > div {
+  padding: 14px;
+  background: var(--card);
+}
+.runDetails strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.diagnostics {
+  margin: 36px 0;
+  padding: clamp(14px, 3vw, 32px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.diagnostics h3 {
+  font: 500 clamp(26px, 3vw, 34px)/1.2 var(--serif);
+  margin: 14px 0;
+}
+.diagnosticFields,
+.diagnosticTotal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.diagnosticFields label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.diagnosticFields select {
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 450;
+  background-color: var(--paper);
+}
+.diagnosticTotal {
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  margin: 24px 0;
+  font-size: 15px;
+}
+.diagnosticTotal strong {
+  color: var(--blue);
+  font: 500 42px/1 var(--serif);
+  white-space: nowrap;
+}
+.diagnosticTotal small {
+  font: 500 14px/1.3 system-ui;
+}
+.bucket {
+  border-top: 1px solid var(--line);
+}
+.bucket summary {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) 2fr 38px 20px;
+  padding: 13px 0;
+  font-weight: 500;
+}
+.bucket summary b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bucket .track {
+  height: 12px;
+}
+.bucket .track span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 3px;
+}
+.diagnosticLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0 20px;
+}
+.diagnosticLinks a {
+  background: var(--pale);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+@media (max-width: 1120px) {
+  .cell small {
+    display: none;
+  }
+  .grid.hd {
+    font-size: 11px;
+  }
+}
+@media (max-width: 940px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-bottom: 14px;
+  }
+  .grid.hd {
+    display: none;
+  }
+  .subject {
+    grid-column: 1/-1;
+  }
+  .tinyName {
+    display: block;
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .cell {
+    padding: 6px 0;
+  }
+  .models {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  #plot .bar {
+    grid-template-columns: minmax(94px, 1.35fr) 1fr 48px;
+    gap: 10px;
+  }
+  #plot .bar small {
+    display: none;
+  }
+  .diagnosticFields,
+  .diagnosticTotal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .bucket summary {
+    grid-template-columns: minmax(0, 1.8fr) 1fr 22px 14px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .tinyName {
+    font-size: clamp(9px, 2.6vw, 12px);
+  }
+  .runDetails {
+    grid-template-columns: 1fr 1fr;
+  }
+  .runDetails > div {
+    padding: 9px;
+  }
+  .runDetails strong {
+    font-size: 13px;
+  }
+}

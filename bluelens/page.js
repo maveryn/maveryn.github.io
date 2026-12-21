@@ -86,7 +86,7 @@ function updateSample() {
     " cases per model. " +
     (ids.length
       ? "This sample excludes " + ids.join(", ") + ". This sensitivity analysis reuses the original runs."
-      : "The figure includes all 200 scored investigations.");
+      : "The figure includes all " + sample.length * keys.length + " scored investigations.");
   $("exec").innerHTML = resultTable(["priority", "response", "Sigma"], (runs, s) =>
     fraction(runs, "executed", { priority: "queue", response: "response", Sigma: "detection" }[s])
   );
@@ -220,19 +220,159 @@ function plot(type) {
         rate = (100 * n) / runs.length;
       return `<div class="bar"><b>${models[m]}</b><div class="track"><div style="width:${rate}%"></div></div><strong>${+rate.toFixed(1)}%</strong><small>${n}/${runs.length}</small></div>`;
     });
-  } else {
+  } else if (type === "tools") {
     $("plot").innerHTML =
-      resultTable(stages, (runs, s) => (type === "first" ? runs.filter((r) => r.first === s).length : fraction(runs, "stages", s))) +
-      `<p class="note">${type === "first" ? "Counts of unsuccessful investigations by first failed critical stage. We use the fixed rubric order regardless of when the agent made the underlying error." : "Each fraction gives the number of cases satisfying all critical criteria at a stage divided by the number with critical criteria at that stage. Response includes written recommendations. These are measurements within end-to-end runs."}</p>`;
+      resultTable(["Rejected", "Tool error", "Complete", "Grounding"], (runs, s) => {
+        if (s === "Grounding") {
+          const reports = runs.filter((r) => r.report);
+          return reports.length ? reports.filter((r) => r.grounding).length + "/" + reports.length : "—";
+        }
+        return runs.filter((r) => (s === "Rejected" ? r.rejected : s === "Tool error" ? r.errors : r.complete)).length;
+      }) +
+      '<p class="note">Rejected counts runs stopped by an undelivered call. Tool error counts runs with an error returned by the environment. Complete counts runs with every required submission. Grounding gives passes among accepted reports. These columns can overlap.</p>';
+  } else {
+    const first = type === "first";
+    $("plot").innerHTML =
+      resultTable(first ? ["incomplete", ...stages] : stages, (runs, s) =>
+        first
+          ? runs.filter((r) => (s === "incomplete" ? r.complete === false : r.complete !== false && r.first === s)).length
+          : fraction(runs, "stages", s)
+      ) +
+      '<p class="note">' +
+      (first
+        ? "Each failure appears once. Incomplete runs are counted separately. For complete runs we use the first failed critical stage in rubric order."
+        : "Each fraction counts passes on all critical criteria at that stage among applicable cases. Response includes written recommendations. These are measurements within end-to-end runs.") +
+      "</p>";
   }
 }
 function fraction(runs, field, key) {
   const a = runs.filter((r) => key in r[field]);
-  return a.filter((r) => r[field][key]).length + "/" + a.length;
+  return a.length ? a.filter((r) => r[field][key]).length + "/" + a.length : "—";
 }
 function resultTable(cols, value) {
   return `<div class="resultsGrid" style="--cols:${cols.length}"><b>Investigator</b>${cols.map((s) => `<b>${pretty(s)}</b>`).join("")}${items((m, runs) => `<strong>${models[m]}</strong>` + cols.map((s) => `<span data-measure="${pretty(s)}">${value(runs, s)}</span>`).join(""))}</div>`;
 }
+const shortNames = {
+  sol: "6.1 Sol",
+  terra: "6.1 Terra",
+  sol6: "6 Sol",
+  luna: "6 Luna",
+  kimi: "Kimi",
+  mistral: "Mistral",
+  deepseek: "DeepSeek",
+  qwen: "Qwen4",
+  minimax: "MiniMax",
+  glm: "GLM",
+};
+const rejections = {
+  missing_arguments: "Missing arguments",
+  missing_method: "Missing method",
+  malformed_report_call: "Malformed report JSON",
+  unavailable_method: "Unavailable method",
+};
+const rules = { passed: "Passed", invalid: "Invalid submission", missed: "Executed, target missed", missing: "No submission" };
+const stops = {
+  final_response_timeout: "Final response timeout",
+  tool_budget: "Tool budget",
+  observed_token_limit: "Token limit",
+  provider_error: "Generation limit",
+  model_stopped_without_completion: "Stopped early",
+};
+function detailsFor(t, m) {
+  return t.detail && (index.replays || keys).includes(m);
+}
+function shortVerdict(r) {
+  if (r.complete === false) return r.rejected ? "Rejected" : "Missing";
+  return r.first ? pretty(r.first) : r.full ? "Full" : "Strict";
+}
+const patterns = {
+  rejected: {
+    reason: (r) => rejections[r.rejected],
+    text: "These calls failed validation before delivery. The original parser reproduced each failure. A rejected request ends the run, even if the report was already accepted.",
+  },
+  error: {
+    reason: (r) => r.errors && (r.strict ? "Case passed" : r.complete ? "Complete, failed" : "Incomplete"),
+    text: "The environment returned an explicit error. The agent could try again. Each run counts once, even after multiple errors.",
+  },
+  incomplete: {
+    reason: (r) => !r.complete && (r.rejected ? "Rejected call" : stops[r.stop]),
+    text: "At least one required item was missing. A stop after the last accepted submission leaves a complete case.",
+  },
+  grounding: {
+    reason: (r) => r.grounding === false && (r.grounding_only ? "Only critical miss" : "Other requirements missed"),
+    text: "An accepted report failed evidence grounding. Absent reports have no grounding verdict.",
+  },
+  response: {
+    reason: (r) => r.executed.response && !r.strict && shortVerdict(r),
+    text: "The intervention passed its state check. The categories show what still prevented a case pass.",
+  },
+  rules: {
+    reason: (r) => r.rule && r.rule !== "passed" && rules[r.rule],
+    text: "A missing or invalid rule never reached the event test. Executed rules can fail through missed events or false alarms.",
+  },
+  rulepass: {
+    reason: (r) => r.rule === "passed" && !r.strict && shortVerdict(r),
+    text: "The rule met the held-out target. The first critical miss identifies why the overall investigation failed.",
+  },
+};
+function diagnostics() {
+  const model = $("investigator").value,
+    rows = [],
+    groups = new Map(),
+    mode = patterns[$("pattern").value];
+  for (const t of index.tasks)
+    for (const m of model ? [model] : keys) {
+      const r = t.runs[m],
+        reason = mode.reason(r);
+      if (!reason) continue;
+      if (!groups.has(reason)) groups.set(reason, []);
+      groups.get(reason).push({ m, t, r });
+      rows.push(r);
+    }
+  const population = index.tasks.flatMap((t) => (model ? [model] : keys).map((k) => t.runs[k]));
+  const [total, unit] = {
+    grounding: [population.filter((r) => r.report).length, "reports"],
+    rules: [population.filter((r) => r.rule).length, "assignments"],
+    response: [population.filter((r) => r.executed.response).length, "state passes"],
+    rulepass: [population.filter((r) => r.rule === "passed").length, "rule passes"],
+  }[$("pattern").value] || [population.length, "runs"];
+  $("breakdown").innerHTML =
+    `<div class="diagnosticTotal"><strong>${rows.length} <small>of ${total} ${unit}</small></strong><span>${mode.text}</span></div>` +
+    [...groups]
+      .sort((a, b) => b[1].length - a[1].length)
+      .map(
+        ([reason, items]) => `<details class="bucket">
+ <summary><span>${reason}</span><span class="track"><span style="width:${(100 * items.length) / rows.length}%"></span></span><b>${items.length}</b></summary>
+ <div class="diagnosticLinks">${items.map(({ t, m, r }) => `<a href="#case/${t.id}/${m}/brief" title="${esc(t.title)} · ${esc(models[m])}">${t.id} · ${shortNames[m]}${$("pattern").value === "error" ? " · " + r.errors + (r.errors === 1 ? " error" : " errors") : ""}</a>`).join("")}</div>
+ </details>`
+      )
+      .join("") +
+    (rows.length ? "" : "<p>No runs match this pattern.</p>");
+}
+function runDetails(r, t) {
+  if (r.complete === undefined) return "";
+  const need = t.after === "Sigma" ? "rule" : "response";
+  const required = r.complete ? "All required items submitted" : !r.report ? "No report accepted" : `Report accepted, ${need} missing`;
+  const end = rejections[r.rejected] || stops[r.stop];
+  const items = {
+    Submissions: required,
+    Grounding: r.grounding === null ? "No report to assess" : r.grounding ? "Passed" : r.grounding_only ? "Only critical miss" : "Failed",
+    "Tool errors": r.errors ? `${r.errors} returned · longest streak ${r.streak}` : "No errors returned",
+  };
+  if (end) items["Run ended"] = end;
+  if (r.normalized) items["Argument conversions"] = r.normalized;
+  for (const [k, v] of Object.entries(r.executed))
+    items[{ queue: "Alert priority", response: "Response test", detection: "Sigma test" }[k]] =
+      k === "detection" ? rules[r.rule] : v ? "Passed" : "Failed";
+  if (r.counts?.tp != null) {
+    const { tp, fn, fp, tn } = r.counts;
+    items["Event coverage"] = `${num(tp)} / ${num(tp + fn)} detected · ${num(fp)} / ${num(fp + tn)} false alerts`;
+  }
+  return `<div class="runDetails">${Object.entries(items)
+    .map(([key, value]) => `<div><small>${key}</small><strong>${esc(value)}</strong></div>`)
+    .join("")}</div>`;
+}
+
 function catalog() {
   const q = $("find").value.trim().toLowerCase(),
     kind = $("kind").value;
@@ -244,19 +384,21 @@ function catalog() {
         kind === t.after ||
         (kind === "queue" && t.queue) ||
         (kind === "detail" && t.detail) ||
+        (kind === "none" && keys.every((m) => !t.runs[m].strict)) ||
+        (kind === "rejected" && keys.some((m) => t.runs[m].rejected)) ||
         (kind === "split" && new Set(keys.map((m) => t.runs[m].strict)).size > 1))
   );
   $("count").textContent = list.length + " of 50 cases";
   $("matrix").innerHTML =
-    `<div class="grid hd"><b>Case / Lab</b>${keys.map((m) => `<b>${models[m].replace("GPT-", "")}</b>`).join("")}</div>` +
+    `<div class="grid hd"><b>Case / Lab</b>${keys.map((m) => `<b title="${models[m]}">${shortNames[m]}</b>`).join("")}</div>` +
     list
       .map(
         (t) =>
           `<div class="grid"><a class="subject" href="#case/${t.id}/sol/brief"><small>${t.id} · ${labs[t.lab]} ${t.detail ? " · <span>▶ Replay</span>" : ""}</small>${esc(t.title)}</a>${keys
             .map((m) => {
               const r = t.runs[m],
-                label = `${t.id} · ${models[m]} · ${rank(r)} ${r.first}`;
-              return `<a href="#case/${t.id}/${m}/${t.detail ? "checks" : "brief"}" class="cell ${color(r)}" aria-label="${label}" title="${label}">${symbol(r)}<small>${r.first ? pretty(r.first) : r.full ? "Full" : "Strict"}</small></a>`;
+                label = `${t.id} · ${models[m]} · ${rank(r)} · ${shortVerdict(r)}`;
+              return `<a href="#case/${t.id}/${m}/${detailsFor(t, m) ? "checks" : "brief"}" class="cell ${color(r)}" aria-label="${label}" title="${label}"><span class="tinyName">${shortNames[m]}</span>${symbol(r)}<small>${shortVerdict(r)}</small></a>`;
             })
             .join("")}</div>`
       )
@@ -267,6 +409,15 @@ function setup() {
   models = index.models;
   keys = Object.keys(models);
   $("notice").hidden = true;
+  if (index.replays) {
+    $("investigator").innerHTML += keys.map((m) => `<option value="${m}">${models[m]}</option>`).join("");
+    $("investigator").onchange = diagnostics;
+    $("pattern").onchange = diagnostics;
+    diagnostics();
+  } else {
+    $("diagnostics").hidden = true;
+    document.querySelector('[data-metric="tools"]').hidden = true;
+  }
 
   if (index.visibility === "private") document.querySelector(".label").textContent = "Private operator archive · 200 replays";
   $("examples").innerHTML = index.featured
@@ -300,7 +451,7 @@ function setup() {
   route();
 }
 function errorBox() {
-  return '<p role="alert">The archived data could not be verified or loaded. <button onclick="location.reload()">Try again</button> <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/main/v1">Browse files ↗</a></p>';
+  return '<p role="alert">The archived data could not be verified or loaded. <button onclick="location.reload()">Try again</button> <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/main/v3">Browse files ↗</a></p>';
 }
 function stop() {
   clearInterval(timer);
@@ -330,9 +481,21 @@ async function route() {
       window.scrollTo(0, place.y);
       if (place.anchor.isConnected) place.anchor.focus({ preventScroll: true });
     } else if (
-      ["abstract", "design", "evidence", "results", "method", "tasks", "analysis", "limitations", "related", "audit", "setup", "limits"].includes(
-        path
-      )
+      [
+        "abstract",
+        "design",
+        "evidence",
+        "results",
+        "method",
+        "tasks",
+        "analysis",
+        "diagnostics",
+        "limitations",
+        "related",
+        "audit",
+        "setup",
+        "limits",
+      ].includes(path)
     ) {
       if (path === "audit") $("audit").open = true;
       $(path).scrollIntoView();
@@ -348,7 +511,8 @@ async function route() {
   current = t;
   selected = keys.includes(model) ? model : keys[0];
   const tabs = { brief: "Task", trace: "Tool replay", report: "Report", checks: "Evaluation", compare: "Compare" };
-  tab = t.detail && Object.hasOwn(tabs, part) ? part : "brief";
+  const detailed = detailsFor(t, selected);
+  tab = detailed && Object.hasOwn(tabs, part) ? part : "brief";
   document.title = `${t.id} · ${t.title} | BlueLens`;
   $("home").hidden = true;
   $("case").hidden = false;
@@ -357,17 +521,17 @@ async function route() {
   $("case").innerHTML =
     `<div class="between trail">${originLink ? '<a href="#return">← ' + (originLink.section === "tasks" ? "Back to cases" : "Back to article") + "</a>" : '<a href="#tasks">← All investigations</a>'}<span>${t.id} &nbsp;/&nbsp; ${labs[t.lab]}</span></div>
  <h1>${esc(t.title)}</h1><p class="desc">${esc(t.summary)}</p>
- <div class="models">${keys.map((m) => `<a aria-current="${m === selected}" href="${link(m)}">${models[m]}${pill(t.runs[m])}</a>`).join("")}</div>
- <div class="runline">${overview(r)}<small>${r.calls} tool calls ${r.first ? "· First critical failure in " + r.first : "· All critical checks passed"}</small></div>
+ <div class="models">${keys.map((m) => `<a aria-current="${m === selected}" href="${link(m, detailsFor(t, m) ? tab : "brief")}">${models[m]}${pill(t.runs[m])}</a>`).join("")}</div>
+ <div class="runline">${overview(r)}<small>${r.calls} tool calls ${r.complete === false ? "· Missing submission" : r.first ? "· First critical failure in " + r.first : "· All critical checks passed"}</small></div>
  ${
-   t.detail
+   detailed
      ? `<div class="tabs">${Object.entries(tabs)
          .map(([k, l]) => `<a href="${link(selected, k)}" aria-current="${tab === k}">${l}</a>`)
          .join("")}</div>`
      : ""
  }
- <div id="body">Loading the verified run…</div>`;
-  if (!t.detail) {
+ ${runDetails(r, t)}<div id="body">Loading the verified run…</div>`;
+  if (!detailed) {
     $("body").innerHTML = brief(null);
     return;
   }
@@ -421,7 +585,7 @@ function brief(data) {
   if (!data)
     return (
       info +
-      `<p>The public snapshot includes this case’s outcomes. Detailed evidence, reports and judge decisions are restricted to five featured examples.</p><a href="#case/I43/sol/trace">Replay a featured investigation →</a>`
+      `<p>This run has a public summary. Full replays are available for the four GPT investigators on five featured cases.</p><a href="#case/${t.detail ? t.id : "I43"}/sol/trace">Replay ${t.detail ? t.id : "I43"} with GPT-6.1 Sol →</a>`
     );
   const counts = active.steps.filter((s) => s.tool === "sources" && s.result.counts);
   return (
@@ -631,7 +795,7 @@ function paired(data, other) {
  <div class="pair">${ms.map((m) => `<section><h3>${models[m]}</h3>${execution(data.runs[m])}<div class="prose">${esc(data.runs[m].report)}</div></section>`).join("")}</div>`;
 }
 function compare(data) {
-  const others = keys.filter((m) => m !== selected),
+  const others = keys.filter((m) => m !== selected && detailsFor(current, m)),
     other = overlap || others[others.length - 1];
   return `<label>Compare ${models[selected]} with <select id="against">${others.map((m) => `<option value="${m}" ${m === other ? "selected" : ""}>${models[m]}</option>`).join("")}</select></label><div id="pair">${paired(data, other)}</div>`;
 }
