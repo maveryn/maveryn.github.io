@@ -490,7 +490,7 @@ function runDetails(r, t) {
   };
   if (r.previous) {
     const describe = (run) => (run.strict ? rank(run) : "Failed " + stages.filter((s) => run.stages[s] === false).join(", "));
-    items["v4.1 → v4.2"] = describe(r.previous) + " → " + describe(r);
+    items["Before → after review"] = describe(r.previous) + " → " + describe(r);
   }
   if (end) items["Run ended"] = end;
   if (r.normalized) items["Argument conversions"] = r.normalized;
