@@ -1,1 +1,1 @@
-window.blueRelease={base:"https://huggingface.co/datasets/maveryn/bluelens-explorer/resolve/3cf57806769d0111c8a0dfed9afacdd67781d149/v3/",sha:"fd172e0c0924c4691a35b6e4e6ee74f357217dcf70e4288157da0b4b866f0847"};
+window.blueRelease={base:"https://huggingface.co/datasets/maveryn/bluelens-explorer/resolve/7f847ff02031cf3a0196d92fce23808ca722300d/v4/",sha:"e5c9c19cdf6f598e84c56d8cb7be1db8502cdaa0bb0ec347332bb5b58c3b213b"};

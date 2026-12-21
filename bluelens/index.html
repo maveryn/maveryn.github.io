@@ -10,9 +10,9 @@
     />
     <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="page.css?v=500" />
-    <script defer src="release.js?v=500"></script>
-    <script defer src="page.js?v=500"></script>
+    <link rel="stylesheet" href="page.css?v=420" />
+    <script defer src="release.js?v=420"></script>
+    <script defer src="page.js?v=420"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
         <article aria-labelledby="headline">
           <section class="hero wide" id="top">
             <div>
-              <div class="label">Interactive research article &nbsp; / &nbsp; Defensive security</div>
+              <div class="label">Interactive research article &nbsp; / &nbsp; BlueLens v4.2</div>
               <h1 id="headline"><em>BlueLens</em> Evaluating AI Agents on End-to-End Security Investigations</h1>
               <a class="byline" href="https://maveryn.github.io/">Md Tanvirul Alam ↗</a>
               <p>
@@ -97,7 +97,7 @@
               </p>
               <p>
                 Strict pass rates ranged from 2% to 86%. In 34 of 500 runs, a required submission was missing. Most failures occurred after agents had
-                submitted every required item. Even when an intervention achieved its intended effect in simulation, only 57 of 104 investigations
+                submitted every required item. Even when an intervention achieved its intended effect in simulation, only 56 of 104 investigations
                 satisfied all critical requirements.
               </p>
             </div>
@@ -227,9 +227,13 @@
             <div class="label">04 &nbsp; / &nbsp; Experimental results</div>
             <h2>End-to-end investigation performance</h2>
             <p>
-              GPT-6.1 Sol achieved the highest strict pass rate (43/50, 86%). Kimi K3.1 Pro led the six open-weight models (28/50, 56%). DeepSeek V4.1
+              GPT-6.1 Sol achieved the highest strict pass rate (43/50, 86%). Kimi K3.1 Pro led the six open-weight models (27/50, 54%). DeepSeek V4.1
               Flash and Mistral 5 Flash Preview each passed 21 cases. Their identical totals conceal different submission patterns, which we examine
               <a href="#analysis">below</a>.
+            </p>
+            <p>
+              GPT-6 Sol and GPT-6.1 Terra each passed 32 cases. They shared 24 successes, and each solved eight cases the other missed. Across all 500
+              runs, the <a href="#audit">reviewed results</a> include 207 strict passes (41.4%) and 183 full solves (36.6%).
             </p>
             <figure class="resultFigure">
               <figcaption>
@@ -244,8 +248,8 @@
                 <select id="cohort">
                   <option value="all">All 50 investigations</option>
                   <option value="public">Exclude 5 public examples</option>
-                  <option value="audit">Exclude 5 regraded cases</option>
-                  <option value="owner">Exclude 3 owner-reviewed cases</option>
+                  <option value="audit">Exclude 7 regraded cases</option>
+                  <option value="owner">Exclude 14 owner-reviewed cases</option>
                   <option value="budget">Exclude the I33 budget exception</option>
                 </select></label
               >
@@ -272,8 +276,8 @@
             <div class="label">05 &nbsp; / &nbsp; Error analysis</div>
             <h2>Where investigations fail</h2>
             <p>
-              Of 293 unsuccessful runs, 34 lacked a required submission. In the remaining 259, the first critical miss occurred in triage (31),
-              investigation (155), response (55) or detection (18). Stage order follows the rubric. It does not establish when the underlying mistake
+              Of 293 unsuccessful runs, 34 lacked a required submission. In the remaining 259, the first critical miss occurred in triage (27),
+              investigation (161), response (53) or detection (18). Stage order follows the rubric. It does not establish when the underlying mistake
               occurred.
             </p>
             <figure class="diagnostics" id="diagnostics">
@@ -295,6 +299,7 @@
                     <option value="response">Response passed, case failed</option>
                     <option value="rules">Detection rule failed</option>
                     <option value="rulepass">Rule passed, case failed</option>
+                    <option value="review">Changed in v4.2</option>
                   </select></label
                 >
                 <label
@@ -326,8 +331,8 @@
               <div>
                 <h3>Evidence and attribution</h3>
                 <p>
-                  Of 470 submitted reports, 138 failed evidence grounding. In 28 completed investigations, this was the only critical failure. Qwen4
-                  accounted for 12 of those 28. The distinction matters when a report accurately describes an event but extends its conclusions beyond
+                  Of 470 submitted reports, 142 failed evidence grounding. In 30 completed investigations, this was the only critical failure. Qwen4
+                  accounted for 12 of those 30. The distinction matters when a report accurately describes an event but extends its conclusions beyond
                   the records the investigator retrieved.
                 </p>
                 <a href="#case/I44/luna/checks/observed_evidence_grounding">I44 · Inspect a grounding decision reversed on review →</a>
@@ -344,7 +349,7 @@
               <div>
                 <h3>Similar pass rates, different failure patterns</h3>
                 <p>
-                  Response was the first failed stage in 12 of GPT-6 Sol’s 18 unsuccessful investigations and eight of GPT-6.1 Terra’s 19. This
+                  Response was the first failed stage in 12 of GPT-6 Sol’s 18 unsuccessful investigations and eight of GPT-6.1 Terra’s 18. This
                   category includes recommendations and recovery plans. In the 12 cases that required an intervention, the two models passed 11 and 12
                   execution tests, respectively.
                 </p>
@@ -353,7 +358,7 @@
               <div>
                 <h3>Detection coverage and incident scope</h3>
                 <p>
-                  Across 120 detection assignments, nine rules were missing, 25 failed validation, 29 ran but missed the target and 57 passed. Only 27
+                  Across 120 detection assignments, nine rules were missing, 25 failed validation, 29 ran but missed the target and 57 passed. Only 26
                   of those 57 investigations passed overall. No model passed the assessment case in Figure 1. Eight rules ran, and each missed at
                   least 62 of 702 unauthorized deliveries. The four GPT rules missed the same 62. Qwen4 exhausted its call budget and MiniMax reached
                   its token limit before submitting a rule.
@@ -379,8 +384,8 @@
                 <h3>Measurement uncertainty</h3>
                 <p>
                   One scored run per model and case limits what we can infer about repeatability. The four GPT investigators share a model family with
-                  the judge. The other six use different inference providers. Independent review and executable checks address specific sources of
-                  error, but we have yet to measure agreement with human security analysts or sensitivity to the choice of judge.
+                  the judge. The other six use different inference providers. The second review varied the judge and grading procedure together. We
+                  have yet to measure agreement with independent security analysts.
                 </p>
               </section>
             </div>
@@ -403,7 +408,21 @@
                 rationale remains visible. These decisions added one strict pass and one full solve each for GPT-6 Sol and GPT-6 Luna relative to the
                 <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7c080b5d966b94370b9b7eae82785ec53378eea9/v1"
                   >original v4 results</a
-                >. Figure 3 also reports results excluding the three reviewed cases.
+                >.
+              </p>
+              <p>
+                <strong>Blinded review and adjudication (v4.2).</strong> A second judge (GPT-6.1 Sol, high reasoning) agreed with 88 of 100 sampled
+                strict verdicts. The sample covered all ten investigators and 41 cases. The benchmark owner changed seven of the twelve disputed
+                verdicts. Applying the revised I22 criterion across models changed one additional verdict. Four strict passes were gained and four
+                lost. Full solves fell from 190 to 183. Figure 3 can exclude all 14 cases reviewed by the owner across both versions.
+              </p>
+              <p>
+                In <a href="#case/I22/sol6/brief">I22</a>, investigators had to distinguish an access denial from a processing failure. Explaining
+                identical response digests earned supporting credit. In <a href="#case/I46/mistral/brief">I46</a>, advising a repair and checking its
+                configuration satisfied the critical route requirement. Testing actual fallback delivery earned additional credit. We regraded the
+                affected criteria across both cohorts using the archived reports. Select “Changed in v4.2” in <a href="#diagnostics">Figure 4</a> to
+                inspect changes to the earlier
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/3cf57806769d0111c8a0dfed9afacdd67781d149/v3">v4.1 results</a>.
               </p>
               <p>
                 <strong>Tool protocol.</strong> The Hugging Face adapter serialized object-valued arguments as JSON strings without changing their
@@ -420,7 +439,7 @@
               </p>
               <p>
                 <strong>Data availability.</strong> The
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/3cf57806769d0111c8a0dfed9afacdd67781d149/v3"
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7f847ff02031cf3a0196d92fce23808ca722300d/v4"
                   >versioned public release</a
                 >
                 includes all 500 outcomes and 20 detailed GPT trajectories across five cases. These examples reveal solutions and should be excluded
