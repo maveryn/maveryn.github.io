@@ -35,7 +35,14 @@ const phases = {
   detection:
     "In 12 cases, the agent translates its findings into a Sigma rule. We test whether the rule detects additional instances of the behavior while excluding similar, authorized activity.",
 };
-const names = { judge: "Report judge", queue: "Inbox check", response: "State check", detection: "Sigma execution", evidence: "Evidence check" };
+const names = {
+  judge: "Report judge",
+  review: "Owner review",
+  queue: "Inbox check",
+  response: "State check",
+  detection: "Sigma execution",
+  evidence: "Evidence check",
+};
 const stages = Object.keys(phases);
 const rank = (r) => (r.full ? "Full solve" : r.strict ? "Strict only" : "Miss");
 const color = (r) => (r.full ? "pass" : r.strict ? "partial" : "fail");
@@ -71,15 +78,15 @@ async function load(key, sha) {
 const exclusions = {
   all: [],
   public: ["I30", "I37", "I43", "I44", "I49"],
-  audit: ["I01", "I14", "I44", "I45", "I48"],
-  owner: ["I20", "I36", "I44"],
+  audit: ["I01", "I14", "I22", "I44", "I45", "I46", "I48"],
+
   budget: ["I33"],
 };
 let sample,
   metric = "strict",
   originLink;
 function updateSample() {
-  const ids = exclusions[$("cohort").value];
+  const ids = $("cohort").value === "owner" ? index.reviewed_cases : exclusions[$("cohort").value];
   sample = index.tasks.filter((t) => !ids.includes(t.id));
   $("scopeNote").textContent =
     sample.length +
@@ -298,6 +305,20 @@ const patterns = {
     reason: (r) => !r.complete && (r.rejected ? "Rejected call" : stops[r.stop]),
     text: "At least one required item was missing. A stop after the last accepted submission leaves a complete case.",
   },
+  review: {
+    reason: (r) =>
+      r.previous &&
+      (r.previous.strict !== r.strict
+        ? r.strict
+          ? "Gained strict pass"
+          : "Lost strict pass"
+        : r.previous.full !== r.full
+          ? r.full
+            ? "Gained full solve"
+            : "Lost full solve"
+          : "Stage result changed"),
+    text: "Each changed run appears once. Strict verdict changes take precedence over full credit and stage changes. The original attempts and executable trials are unchanged.",
+  },
   grounding: {
     reason: (r) => r.grounding === false && (r.grounding_only ? "Only critical miss" : "Other requirements missed"),
     text: "An accepted report failed evidence grounding. Absent reports have no grounding verdict.",
@@ -359,6 +380,10 @@ function runDetails(r, t) {
     Grounding: r.grounding === null ? "No report to assess" : r.grounding ? "Passed" : r.grounding_only ? "Only critical miss" : "Failed",
     "Tool errors": r.errors ? `${r.errors} returned · longest streak ${r.streak}` : "No errors returned",
   };
+  if (r.previous) {
+    const describe = (run) => (run.strict ? rank(run) : "Failed " + stages.filter((s) => run.stages[s] === false).join(", "));
+    items["v4.1 → v4.2"] = describe(r.previous) + " → " + describe(r);
+  }
   if (end) items["Run ended"] = end;
   if (r.normalized) items["Argument conversions"] = r.normalized;
   for (const [k, v] of Object.entries(r.executed))
@@ -451,7 +476,7 @@ function setup() {
   route();
 }
 function errorBox() {
-  return '<p role="alert">The archived data could not be verified or loaded. <button onclick="location.reload()">Try again</button> <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/main/v3">Browse files ↗</a></p>';
+  return '<p role="alert">The archived data could not be verified or loaded. <button onclick="location.reload()">Try again</button> <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/main/v4">Browse files ↗</a></p>';
 }
 function stop() {
   clearInterval(timer);
