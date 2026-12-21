@@ -6,13 +6,13 @@
     <title>BlueLens · Evaluating AI Agents on End-to-End Security Investigations</title>
     <meta
       name="description"
-      content="An interactive study of four AI agents across 50 security investigations. Examine the evidence, replay tool calls and compare incident reports with measured outcomes."
+      content="An interactive study of ten AI agents across 50 security investigations. Examine the evidence, replay tool calls and compare incident reports with measured outcomes."
     />
     <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="page.css" />
-    <script defer src="release.js?v=4.1"></script>
-    <script defer src="page.js?v=4.1"></script>
+    <link rel="stylesheet" href="page.css?v=500" />
+    <script defer src="release.js?v=500"></script>
+    <script defer src="page.js?v=500"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,8 @@
               <div class="between"><span class="label">Figure 1 &nbsp; / &nbsp; Detection coverage</span><a href="#case/I37/sol/brief">I37 ↗</a></div>
               <h2 id="preview-title">A shared gap in detection</h2>
               <p>
-                All four agents missed the same 62 unauthorized deliveries. In each instance, a learner with permission to preview an assessment
-                received the full exam.
+                All four GPT investigators missed the same 62 unauthorized deliveries. In each instance, a learner with permission to preview an
+                assessment received the full exam.
               </p>
               <div class="dots" role="img" aria-label="Of 702 unauthorized deliveries, each rule caught 640 and missed 62.">
                 <svg viewBox="0 0 432 117" aria-hidden="true">
@@ -65,7 +65,7 @@
               <div class="legend"><span>● 640 detected</span><span class="bad">● 62 missed</span></div>
 
               <figcaption>
-                Each dot represents one of 702 positive events in the held-out test set. Each rule produced zero false alarms on 8,884 negative
+                Each dot represents one of 702 positive events in the held-out test set. Each GPT rule produced zero false alarms on 8,884 negative
                 events.
               </figcaption>
               <a class="drill" href="#case/I37/sol/checks">Inspect the submitted rule and test results →</a>
@@ -76,7 +76,7 @@
               <div><b>50</b> Investigations</div>
               <div><b>12</b> Lab configurations</div>
               <div><b>72h</b> Evidence window</div>
-              <div><b>200</b> Scored runs</div>
+              <div><b>500</b> Scored runs</div>
             </div>
           </div>
           <div id="notice" class="wide" role="status">Loading the verified results…</div>
@@ -91,14 +91,14 @@
                 systems. The distinction also determines which intervention is appropriate.
               </p>
               <p>
-                We introduce <strong>BlueLens</strong>, a benchmark of 50 investigations across 12 laboratory configurations. We evaluate four models
+                We introduce <strong>BlueLens</strong>, a benchmark of 50 investigations across 12 laboratory configurations. We evaluate ten models
                 on the same cases and assess their incident reports against the evidence they retrieved. Selected cases also require agents to
                 prioritize competing alerts, modify an isolated system or implement a detection rule.
               </p>
               <p>
-                Strict pass rates range from 22% to 86%. Successful interventions alone explain only part of this variation. GPT-6 Luna passed 11 of
-                12 simulated response tests, yet failed nine of those 11 investigations overall. Joint evaluation reveals errors in incident scope,
-                evidence interpretation and recovery planning that an action-only evaluation would overlook.
+                Strict pass rates ranged from 2% to 86%. In 34 of 500 runs, a required submission was missing. Most failures occurred after agents had
+                submitted every required item. Even when an intervention achieved its intended effect in simulation, only 57 of 104 investigations
+                satisfied all critical requirements.
               </p>
             </div>
             <nav aria-label="Contents" class="contents">
@@ -185,8 +185,8 @@
                   an isolated copy of the environment and test the resulting state, including whether legitimate activity can continue.
                 </p>
                 <p>
-                  For detection engineering, we execute each submitted Sigma rule against held-out events. The test set includes variants of the
-                  incident and legitimate activity with similar observable characteristics. We record missed detections and false positives.
+                  For detection engineering, we execute each valid Sigma rule against held-out events. The test set includes variants of the incident
+                  and legitimate activity with similar observable characteristics. We record missed detections and false positives.
                 </p>
               </section>
             </div>
@@ -209,10 +209,11 @@
           </section>
           <section class="wide block" id="setup">
             <div class="label">03 &nbsp; / &nbsp; Experimental setup</div>
-            <h2>Matched evaluation across four models</h2>
+            <h2>Ten investigators on the same 50 cases</h2>
             <p>
-              We evaluate GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol and GPT-6 Luna at medium reasoning effort on the same 50 cases. Each model contributes
-              one scored attempt per case, for a total of 200 trajectories.
+              Each model made one scored attempt per case using the same evidence, Codex harness, tools and resource limits. Four GPT models ran at
+              medium reasoning effort. Six open-weight models ran at high effort through Hugging Face Inference Providers. The comparison measures
+              each model with its inference configuration. Reasoning settings and provider behavior differ across models.
             </p>
             <p>
               GPT-6 Sol grades the reports at high reasoning effort in separate sessions. The judge receives the assignment, report, applicable rubric
@@ -226,16 +227,16 @@
             <div class="label">04 &nbsp; / &nbsp; Experimental results</div>
             <h2>End-to-end investigation performance</h2>
             <p>
-              After <a href="#audit">owner review</a>, GPT-6.1 Sol achieved the highest strict pass rate at 86% (43/50), followed by GPT-6 Sol at 64%
-              (32/50), GPT-6.1 Terra at 62% (31/50) and GPT-6 Luna at 22% (11/50). Requiring all supporting criteria reduced the number of successful
-              investigations by one to four cases per model.
+              GPT-6.1 Sol achieved the highest strict pass rate (43/50, 86%). Kimi K3.1 Pro led the six open-weight models (28/50, 56%). DeepSeek V4.1
+              Flash and Mistral 5 Flash Preview each passed 21 cases. Their identical totals conceal different submission patterns, which we examine
+              <a href="#analysis">below</a>.
             </p>
             <figure class="resultFigure">
               <figcaption>
                 <span class="label">Figure 3 &nbsp; / &nbsp; Performance by evaluation criterion</span>
                 <p>
                   Change the metric or exclude a set of cases to examine how the comparison depends on the evaluation sample. Each selection applies
-                  to all four models.
+                  to all ten models.
                 </p>
               </figcaption>
               <label class="cohort"
@@ -251,7 +252,8 @@
               <div class="switch" id="metrics">
                 <button data-metric="strict" aria-pressed="true">Strict pass</button
                 ><button data-metric="full" aria-pressed="false">Full solve</button><button data-metric="stages" aria-pressed="false">By stage</button
-                ><button data-metric="first" aria-pressed="false">First failure</button>
+                ><button data-metric="first" aria-pressed="false">First failure</button
+                ><button data-metric="tools" aria-pressed="false">Tool use</button>
               </div>
               <div id="plot" aria-live="polite"></div>
 
@@ -270,10 +272,66 @@
             <div class="label">05 &nbsp; / &nbsp; Error analysis</div>
             <h2>Where investigations fail</h2>
             <p>
-              For each unsuccessful investigation, we identify the first stage with a failed critical criterion in the order triage, investigation,
-              response and detection. This convention counts each case once. The sequence of tool calls may reveal an earlier mistake.
+              Of 293 unsuccessful runs, 34 lacked a required submission. In the remaining 259, the first critical miss occurred in triage (31),
+              investigation (155), response (55) or detection (18). Stage order follows the rubric. It does not establish when the underlying mistake
+              occurred.
             </p>
+            <figure class="diagnostics" id="diagnostics">
+              <figcaption>
+                <span class="label">Figure 4 &nbsp; / &nbsp; From tool use to case outcome</span>
+                <h3>Which failures recur across investigations?</h3>
+                <p>
+                  Select a failure pattern to see the affected runs. Each link opens the corresponding case and investigator. A run can appear under
+                  more than one pattern.
+                </p>
+              </figcaption>
+              <div class="diagnosticFields">
+                <label
+                  >Pattern<select id="pattern">
+                    <option value="rejected">Rejected tool call</option>
+                    <option value="error">Error returned by a tool</option>
+                    <option value="incomplete">Missing submission</option>
+                    <option value="grounding">Unsupported report</option>
+                    <option value="response">Response passed, case failed</option>
+                    <option value="rules">Detection rule failed</option>
+                    <option value="rulepass">Rule passed, case failed</option>
+                  </select></label
+                >
+                <label
+                  >Investigator<select id="investigator">
+                    <option value="">All ten models</option>
+                  </select></label
+                >
+              </div>
+              <div id="breakdown" aria-live="polite"></div>
+            </figure>
             <div class="finding">
+              <div>
+                <h3>Two ways a tool call can fail</h3>
+                <p>
+                  In 27 runs, a tool call failed validation before reaching the environment. Thirteen calls lacked a method, four lacked arguments,
+                  nine report calls contained malformed JSON and one requested an unavailable method. We cannot isolate model generation from provider
+                  formatting. Separately, 37 runs received errors from the environment. Ten of these still passed.
+                </p>
+                <a href="#case/I26/sol6/brief">I26 · A pass after 18 consecutive tool errors →</a>
+              </div>
+              <div>
+                <h3>Equal scores, different paths</h3>
+                <p>
+                  DeepSeek submitted all required outputs in 50 cases. Mistral did so in 43. All seven of its interrupted runs ended with malformed
+                  report calls. Both passed 21 cases. The records cannot tell us how many rejected reports would have passed had they been accepted.
+                </p>
+                <a href="#case/I30/mistral/brief">I30 · A rejected report call →</a>
+              </div>
+              <div>
+                <h3>Evidence and attribution</h3>
+                <p>
+                  Of 470 submitted reports, 138 failed evidence grounding. In 28 completed investigations, this was the only critical failure. Qwen4
+                  accounted for 12 of those 28. The distinction matters when a report accurately describes an event but extends its conclusions beyond
+                  the records the investigator retrieved.
+                </p>
+                <a href="#case/I44/luna/checks/observed_evidence_grounding">I44 · Inspect a grounding decision reversed on review →</a>
+              </div>
               <div>
                 <h3>Successful intervention, incomplete investigation</h3>
                 <p>
@@ -293,11 +351,12 @@
                 <a href="#results" id="seeFirst">Compare first failures by stage →</a>
               </div>
               <div>
-                <h3>A shared blind spot in detection rules</h3>
+                <h3>Detection coverage and incident scope</h3>
                 <p>
-                  In the assessment case shown in Figure 1, each rule detected 640 of 702 unauthorized deliveries. All four missed exactly the same
-                  events. Preview permission was valid, but the service returned the full paper. A detector must distinguish what the user was allowed
-                  to request from what the system actually delivered.
+                  Across 120 detection assignments, nine rules were missing, 25 failed validation, 29 ran but missed the target and 57 passed. Only 27
+                  of those 57 investigations passed overall. No model passed the assessment case in Figure 1. Eight rules ran, and each missed at
+                  least 62 of 702 unauthorized deliveries. The four GPT rules missed the same 62. Qwen4 exhausted its call budget and MiniMax reached
+                  its token limit before submitting a rule.
                 </p>
                 <a href="#case/I37/sol/compare">Compare the submitted rules →</a>
               </div>
@@ -319,9 +378,9 @@
               <section>
                 <h3>Measurement uncertainty</h3>
                 <p>
-                  One scored run per model and case limits what we can infer about repeatability. The investigators and judges belong to the same
-                  model family. Independent review and executable checks address specific sources of error, but we have yet to measure agreement with
-                  human security analysts or sensitivity to the choice of judge.
+                  One scored run per model and case limits what we can infer about repeatability. The four GPT investigators share a model family with
+                  the judge. The other six use different inference providers. Independent review and executable checks address specific sources of
+                  error, but we have yet to measure agreement with human security analysts or sensitivity to the choice of judge.
                 </p>
               </section>
             </div>
@@ -347,6 +406,13 @@
                 >. Figure 3 also reports results excluding the three reviewed cases.
               </p>
               <p>
+                <strong>Tool protocol.</strong> The Hugging Face adapter serialized object-valued arguments as JSON strings without changing their
+                contents. This affected 68 calls from DeepSeek and one from MiniMax. It did not supply missing fields or repair invalid JSON. We
+                restarted the initial six DeepSeek cases under this common protocol and excluded the earlier attempts. We retained scored protocol
+                failures and budget stops. On I47, Qwen4 reached a provider generation limit after submitting its report. The required rule was
+                missing.
+              </p>
+              <p>
                 <strong>Protocol exceptions.</strong> In I25, an infrastructure error prevented GPT-6 Sol from receiving three tool responses. We
                 excluded that attempt before grading and used a fresh attempt under the same conditions. In I33, usage notifications arrived after the
                 judges had submitted their decisions for GPT-6.1 Sol. We retained those decisions despite the reported token overrun. Figure 3
@@ -354,11 +420,11 @@
               </p>
               <p>
                 <strong>Data availability.</strong> The
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/df9f95c94b8bfa3074d02b8751a6b5519301c941/v2"
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/3cf57806769d0111c8a0dfed9afacdd67781d149/v3"
                   >versioned public release</a
                 >
-                includes the 200 outcomes and 20 detailed trajectories across five cases. These examples reveal solutions and should be excluded from
-                future evaluations that require unseen tasks. The remaining trajectories and held-out test records are private.
+                includes all 500 outcomes and 20 detailed GPT trajectories across five cases. These examples reveal solutions and should be excluded
+                from future evaluations that require unseen tasks. The remaining trajectories and held-out test records are private.
               </p>
             </details>
           </section>
@@ -411,8 +477,8 @@
           <div class="label">Appendix A &nbsp; / &nbsp; Interactive data</div>
           <h2>Investigation explorer</h2>
           <p>
-            The grid contains all 50 investigations. Select an outcome to inspect its stage-level results. Five public cases include the complete tool
-            sequence, incident reports and criterion-level judgments for all four models.
+            Select any of the 500 outcomes to inspect stage results, tool errors, submissions and executable checks. Five featured cases also include
+            tool replays, reports and criterion-level judgments for the four GPT investigators.
           </p>
           <div class="examples" id="examples"></div>
           <div class="filters">
@@ -426,6 +492,8 @@
               <option value="queue">Alert queue</option>
               <option value="Response">Simulated response</option>
               <option value="Sigma">Sigma rule</option>
+              <option value="none">No model passed</option>
+              <option value="rejected">Rejected tool call</option>
               <option value="split">Models disagree</option>
             </select>
             <button id="clear">Reset</button>
@@ -451,6 +519,11 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <th scope="row">Reasoning effort</th>
+                <td>GPT medium, open-weight high</td>
+                <td>GPT-6 Sol high</td>
+              </tr>
               <tr>
                 <th scope="row">Case tool calls</th>
                 <td>60</td>
