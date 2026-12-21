@@ -10,9 +10,9 @@
     />
     <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="page.css?v=420" />
+    <link rel="stylesheet" href="page.css?v=421" />
     <script defer src="release.js?v=420"></script>
-    <script defer src="page.js?v=420"></script>
+    <script defer src="page.js?v=421"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -39,36 +39,46 @@
               <div class="actions"><a class="btn" href="#tasks">Explore 50 cases ↓</a><a href="#results">View results ↓</a></div>
             </div>
             <figure class="spot" aria-labelledby="preview-title">
-              <div class="between"><span class="label">Figure 1 &nbsp; / &nbsp; Detection coverage</span><a href="#case/I37/sol/brief">I37 ↗</a></div>
+              <div class="between">
+                <span class="label">Figure 1 &nbsp; / &nbsp; Detection coverage</span><a id="previewCase" href="#case/I37/sol/brief">I37 ↗</a>
+              </div>
               <h2 id="preview-title">A shared gap in detection</h2>
               <p>
-                All four GPT investigators missed the same 62 unauthorized deliveries. In each instance, a learner with permission to preview an
-                assessment received the full exam.
+                All eight submitted rules missed the same 62 deliveries. Learners received the full exam when the policy allowed them to preview only
+                its metadata.
               </p>
-              <div class="dots" role="img" aria-label="Of 702 unauthorized deliveries, each rule caught 640 and missed 62.">
-                <svg viewBox="0 0 432 117" aria-hidden="true">
-                  <defs>
-                    <pattern id="dots" width="8" height="9" patternUnits="userSpaceOnUse">
-                      <circle cx="4" cy="4.5" r="2.6" fill="currentColor" />
-                    </pattern>
-                  </defs>
-                  <rect width="432" height="117" fill="url(#dots)" />
-                  <path d="M368 99h64v18H0v-9h368z" fill="var(--card)" />
-                  <path id="missed" d="M368 99h64v18H0v-9h368z" fill="url(#hot)" />
-                  <defs>
-                    <pattern id="hot" width="8" height="9" patternUnits="userSpaceOnUse">
-                      <circle cx="4" cy="4.5" r="2.6" fill="var(--bad)" />
-                    </pattern>
-                  </defs>
-                </svg>
+              <label class="cohort" id="rulePicker" hidden>Submitted rule<select id="ruleModel"></select></label>
+              <div id="coverage" aria-live="polite" aria-atomic="true">
+                <div class="dots" aria-hidden="true">
+                  <svg viewBox="0 0 432 117">
+                    <defs>
+                      <pattern id="dots" width="8" height="9" patternUnits="userSpaceOnUse">
+                        <rect width="8" height="9" fill="var(--card)" />
+                        <circle cx="4" cy="4.5" r="2.6" fill="currentColor" />
+                      </pattern>
+                      <pattern id="extraDots" width="8" height="9" patternUnits="userSpaceOnUse">
+                        <rect width="8" height="9" fill="var(--card)" />
+                        <circle cx="4" cy="4.5" r="2.6" fill="var(--extra)" />
+                      </pattern>
+                      <pattern id="hot" width="8" height="9" patternUnits="userSpaceOnUse">
+                        <rect width="8" height="9" fill="var(--card)" />
+                        <circle cx="4" cy="4.5" r="2.6" fill="var(--bad)" />
+                      </pattern>
+                    </defs>
+                    <rect width="432" height="117" fill="url(#extraDots)" />
+                    <path id="detected" d="M0 0H432V99H368V108H0Z" fill="url(#dots)" />
+                    <path d="M368 99h64v18H0v-9h368z" fill="url(#hot)" />
+                  </svg>
+                </div>
+                <div class="legend">
+                  <span id="hitCount">● 640 detected</span><span class="extra" id="extraCount" hidden></span
+                  ><span class="bad">● 62 shared misses</span>
+                </div>
               </div>
-              <div class="legend"><span>● 640 detected</span><span class="bad">● 62 missed</span></div>
-
               <figcaption>
-                Each dot represents one of 702 positive events in the held-out test set. Each GPT rule produced zero false alarms on 8,884 negative
-                events.
+                Each dot represents one of 702 unauthorized deliveries, grouped by outcome. All eight rules produced zero false alarms on 8,884
+                negative events. <a class="drill" id="ruleLink" href="#case/I37/sol/checks">Inspect the rule and test results →</a>
               </figcaption>
-              <a class="drill" href="#case/I37/sol/checks">Inspect the submitted rule and test results →</a>
             </figure>
           </section>
           <div class="strip">
@@ -257,7 +267,7 @@
                 <button data-metric="strict" aria-pressed="true">Strict pass</button
                 ><button data-metric="full" aria-pressed="false">Full solve</button><button data-metric="stages" aria-pressed="false">By stage</button
                 ><button data-metric="first" aria-pressed="false">First failure</button
-                ><button data-metric="tools" aria-pressed="false">Tool use</button>
+                ><button data-metric="any" aria-pressed="false">Any failure</button><button data-metric="tools" aria-pressed="false">Tool use</button>
               </div>
               <div id="plot" aria-live="polite"></div>
 
@@ -276,13 +286,38 @@
             <div class="label">05 &nbsp; / &nbsp; Error analysis</div>
             <h2>Where investigations fail</h2>
             <p>
-              Of 293 unsuccessful runs, 34 lacked a required submission. In the remaining 259, the first critical miss occurred in triage (27),
-              investigation (161), response (53) or detection (18). Stage order follows the rubric. It does not establish when the underlying mistake
-              occurred.
+              Of 293 unsuccessful runs, 34 lacked a required submission. Of the 259 runs that submitted all required work but failed,
+              <strong>116 failed at least two stages</strong>. Response was the first failed stage in 53 runs, but 145 failed a response requirement.
+              The order of the rubric determines which failure we count first. It cannot tell us when the agent made a mistake. Compare
+              <a id="seeFirst" href="#results">first failures</a> with <a id="seeAny" href="#results">all failed stages</a> in Figure 3.
             </p>
+            <figure class="diagnostics" id="joint">
+              <figcaption>
+                <span class="label">Figure 4 &nbsp; / &nbsp; Execution and case outcomes</span>
+                <h3>Did agents pass the case when their intervention or rule worked?</h3>
+                <p>
+                  Agents failed 48 of the 104 investigations in which their intervention passed the state check. They also failed 31 of the 57
+                  investigations in which their detection rule passed the held-out tests. Only the upper left cell in each table satisfies every
+                  critical requirement.
+                </p>
+              </figcaption>
+              <div class="jointTables">
+                <div id="responseTable"></div>
+                <div id="detectionTable"></div>
+              </div>
+              <p class="note">
+                Select a count to inspect the runs. Each table covers 111 complete attempts across all models. Nine incomplete attempts per task type
+                count as failures in the overall results. Other checks cover critical findings, evidence retrieval, grounding and queue priority where
+                required.
+              </p>
+              <div id="jointRuns" hidden>
+                <div class="between"><strong id="jointTitle" role="status"></strong><button id="closeRuns">Close</button></div>
+                <div id="jointLinks" class="runLinks"></div>
+              </div>
+            </figure>
             <figure class="diagnostics" id="diagnostics">
               <figcaption>
-                <span class="label">Figure 4 &nbsp; / &nbsp; From tool use to case outcome</span>
+                <span class="label">Figure 5 &nbsp; / &nbsp; From tool use to case outcome</span>
                 <h3>Which failures recur across investigations?</h3>
                 <p>
                   Select a failure pattern to see the affected runs. Each link opens the corresponding case and investigator. A run can appear under
@@ -295,6 +330,7 @@
                     <option value="rejected">Rejected tool call</option>
                     <option value="error">Error returned by a tool</option>
                     <option value="incomplete">Missing submission</option>
+                    <option value="multiple">Multiple failed stages</option>
                     <option value="grounding">Unsupported report</option>
                     <option value="response">Response passed, case failed</option>
                     <option value="rules">Detection rule failed</option>
@@ -349,21 +385,38 @@
               <div>
                 <h3>Similar pass rates, different failure patterns</h3>
                 <p>
-                  Response was the first failed stage in 12 of GPT-6 Sol’s 18 unsuccessful investigations and eight of GPT-6.1 Terra’s 18. This
-                  category includes recommendations and recovery plans. In the 12 cases that required an intervention, the two models passed 11 and 12
-                  execution tests, respectively.
+                  GPT-6 Sol and GPT-6.1 Terra each failed 18 cases. Response was the first failed stage in 12 of Sol’s runs and eight of Terra’s. This
+                  stage includes written advice and recovery plans. On the 12 cases that required an intervention, Sol passed 11 state checks and
+                  Terra passed all 12.
                 </p>
-                <a href="#results" id="seeFirst">Compare first failures by stage →</a>
               </div>
               <div>
-                <h3>Detection coverage and incident scope</h3>
+                <h3>Incomplete verification after credential rotation</h3>
                 <p>
-                  Across 120 detection assignments, nine rules were missing, 25 failed validation, 29 ran but missed the target and 57 passed. Only 26
-                  of those 57 investigations passed overall. No model passed the assessment case in Figure 1. Eight rules ran, and each missed at
-                  least 62 of 702 unauthorized deliveries. The four GPT rules missed the same 62. Qwen4 exhausted its call budget and MiniMax reached
-                  its token limit before submitting a rule.
+                  In I17, all ten agents addressed the retired credential and its successor. None specified how to verify both protected services.
+                  Kimi proposed checking Alder but omitted the workforce service. Five agents passed the separate detection test, yet none passed the
+                  investigation.
                 </p>
-                <a href="#case/I37/sol/compare">Compare the submitted rules →</a>
+                <a href="#case/I17/kimi/brief">I17 · Inspect the credential rotation case →</a>
+              </div>
+              <div>
+                <h3>Containment disrupted an authorized service</h3>
+                <p>
+                  In I45, both Sol models, DeepSeek and Mistral disabled the affected connector M-127 and the authorized standby M-227. The standby
+                  worked before the intervention, failed during it and recovered after rollback. For both Sol models and Mistral, this was the only
+                  failed critical check.
+                </p>
+                <a href="#case/I45/sol/brief">I45 · Inspect the intervention outcome →</a>
+              </div>
+              <div>
+                <h3>A shared omission in eight detection rules</h3>
+                <p>
+                  In I37, six rules missed exactly the 62 prohibited previews in Figure 1. Kimi missed eight additional deliveries and GLM missed 184
+                  more. Qwen4 reached its call limit and MiniMax its token limit before submitting a rule. Across the 120 detection assignments, nine
+                  rules were missing, 25 were invalid, 29 ran but missed the target and 57 passed. Detection was the only obstacle to a strict pass in
+                  18 attempts. Seven of these rules were invalid and eleven missed the target.
+                </p>
+                <a href="#case/I37/sol/compare">I37 · Compare the four public GPT rule submissions →</a>
               </div>
             </div>
           </section>
@@ -411,18 +464,36 @@
                 >.
               </p>
               <p>
-                <strong>Blinded review and adjudication (v4.2).</strong> A second judge (GPT-6.1 Sol, high reasoning) agreed with 88 of 100 sampled
-                strict verdicts. The sample covered all ten investigators and 41 cases. The benchmark owner changed seven of the twelve disputed
-                verdicts. Applying the revised I22 criterion across models changed one additional verdict. Four strict passes were gained and four
-                lost. Full solves fell from 190 to 183. Figure 3 can exclude all 14 cases reviewed by the owner across both versions.
+                <strong>Blinded review before adjudication.</strong> A blinded second judge (GPT-6.1 Sol) agreed with 88 of 100 sampled v4.1 strict
+                verdicts across ten investigators and 41 cases. The original judge (GPT-6 Sol) and the second judge both used high reasoning. In 15
+                runs, a failed prerequisite already determined the outcome. The judges agreed on 73 of the remaining 85 verdicts and on evidence
+                grounding in 80 of all 100 reports. These figures measure consistency within one model family. Agreement with human experts remains
+                untested.
+              </p>
+              <p>
+                <strong>Adjudication (v4.2).</strong> The benchmark owner changed seven of the twelve disputed verdicts. Applying the revised I22
+                criterion across models changed one additional verdict. Four strict passes were gained and four lost. Full solves fell from 190 to
+                183. Figure 3 can exclude all 14 cases reviewed by the owner across both versions.
               </p>
               <p>
                 In <a href="#case/I22/sol6/brief">I22</a>, investigators had to distinguish an access denial from a processing failure. Explaining
                 identical response digests earned supporting credit. In <a href="#case/I46/mistral/brief">I46</a>, advising a repair and checking its
                 configuration satisfied the critical route requirement. Testing actual fallback delivery earned additional credit. We regraded the
-                affected criteria across both cohorts using the archived reports. Select “Changed in v4.2” in <a href="#diagnostics">Figure 4</a> to
+                affected criteria across both cohorts using the archived reports. Select “Changed in v4.2” in <a href="#diagnostics">Figure 5</a> to
                 inspect changes to the earlier
                 <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/3cf57806769d0111c8a0dfed9afacdd67781d149/v3">v4.1 results</a>.
+              </p>
+              <p>
+                <strong>Sensitivity to grounding.</strong> If we waived the grounding requirement and held all other judgments fixed, the agents would
+                still fail 37 of the 104 investigations with successful interventions and 29 of the 57 with successful detection rules. Figure 4 uses
+                the original requirement.
+              </p>
+              <p>
+                <strong>Agreement on failure categories.</strong> In a separate study, two agents independently classified the archived grading
+                explanations for 66 failed runs in the original three-model evaluation (v4). We masked investigator identities. The readers agreed on
+                the dominant failure in 55 of 66 runs (83.3%, Cohen’s κ = 0.779). All eleven disagreements involved a choice between one specific
+                deficiency and several contributing deficiencies. The readers did not regrade reports. Three of those historical failures now pass
+                under v4.2.
               </p>
               <p>
                 <strong>Tool protocol.</strong> The Hugging Face adapter serialized object-valued arguments as JSON strings without changing their
