@@ -90,6 +90,7 @@ a:hover {
   text-underline-offset: 4px;
 }
 nav a {
+  white-space: nowrap;
   color: var(--muted);
 }
 .brand {
@@ -100,6 +101,7 @@ nav a {
   gap: 9px;
   margin-right: auto;
 }
+nav .codeLink,
 nav .hf {
   border: 1px solid var(--line);
   padding: 6px 13px;
@@ -790,6 +792,12 @@ dt {
     font-size: 13px;
     height: 60px;
   }
+  nav .codeLink {
+    color: var(--blue);
+    border: none;
+    padding: 0;
+  }
+  nav .codeLink span,
   nav .hf {
     display: none;
   }
@@ -1255,10 +1263,12 @@ button:focus-visible {
     gap: 12px 24px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 940px) {
   .largeNav {
     display: none;
   }
+}
+@media (max-width: 760px) {
   header nav {
     gap: 12px;
   }
@@ -1332,6 +1342,11 @@ button:focus-visible {
   }
   .cohort select {
     max-width: 100%;
+  }
+}
+@media (max-width: 430px) {
+  .methodLink {
+    display: none;
   }
 }
 @media (max-width: 370px) {
