@@ -1395,7 +1395,7 @@ button:focus-visible {
   grid-template-columns: 206px 1fr 62px 52px;
 }
 .grid {
-  grid-template-columns: minmax(180px, 2.7fr) repeat(10, minmax(0, 1fr));
+  grid-template-columns: minmax(180px, 2.7fr) repeat(var(--models, 10), minmax(0, 1fr));
   gap: 4px;
 }
 .grid.hd {
@@ -1652,6 +1652,47 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
   .jointTables table {
+    font-size: 13px;
+  }
+}
+.panelFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 24px;
+}
+#plot .bar .baseline,
+.resultsGrid .baseline {
+  display: block;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+#plot .bar[data-baseline="OpenHands"] .track > div {
+  background: var(--good);
+}
+#gridBaseline {
+  margin: 22px 0 14px;
+}
+#case .protocol {
+  overflow-wrap: anywhere;
+}
+#case .criterion p {
+  white-space: pre-wrap;
+}
+@media (max-width: 600px) {
+  .panelFilters .cohort {
+    flex: 1 1 180px;
+    gap: 4px;
+  }
+  .panelFilters select {
+    width: 100%;
+    max-width: 100%;
+  }
+  #case .protocol td,
+  #case .protocol th {
+    padding: 8px 4px;
     font-size: 13px;
   }
 }
