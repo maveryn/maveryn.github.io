@@ -3,18 +3,25 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [{
-    id: "nav-about",
-    title: "About",
+    id: "nav-research",
+    title: "Research",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
   },{id: "nav-publications",
           title: "Publications",
-          description: "",
+          description: "Search publications by Tanvirul Alam and coauthors, with summaries, papers, code, datasets and BibTeX citations.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Tanvirul Alam’s research notes and interactive accounts of machine learning experiments.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
           },
         },{id: "nav-repos",
           title: "Repos",
