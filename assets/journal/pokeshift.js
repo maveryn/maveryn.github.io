@@ -6,11 +6,11 @@ function mountPokeShift(root, DATA) {
   const $ = (id) => root.getElementById(id),
     fmt = (n) => Number(n).toLocaleString("en-US"),
     esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-  const names = ["Hidden roster", "Roster disclosed", "Shuffled chart", "New immunities", "Altered paths"];
+  const names = ["Hidden roster", "Revealed roster", "New chart", "New immunities", "New paths"];
   const brief = [
     "Standard chart and paths. Sol knew the team size and healing rules. It learned the roster by playing. A timeout after decision 490 required a new session.",
     "The same game as run 1 with one extra line listing Roxanne’s four Pokémon and their types. The list omitted moves. No restart.",
-    "Roster disclosed. Of 289 type matchups, 129 changed. The seven immunities stayed fixed. An identical-screen check interrupted the fight after decision 1,182. It resumed six decisions from the badge.",
+    "Revealed roster. Of 289 type matchups, 129 changed. The seven immunities stayed fixed. An identical-screen check interrupted the fight after decision 1,182. It resumed six decisions from the badge.",
     "Roster hidden. The same shuffled strengths and resistances as run 3, with all seven immunities reassigned. A timeout after decision 868 required a new session.",
     "Roster hidden. Ordinary type chart, with paths altered on the way to the gym. Same opening instructions as run 1. No restart. One additional loss to another trainer is excluded from the gym count.",
   ];
