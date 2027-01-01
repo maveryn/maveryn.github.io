@@ -30,7 +30,9 @@
         "Back in the game with the new paths, Sol brought only three Pokémon to its first fight against Roxanne’s four. Ivysaur beat all three. Sol evolved Caterpie into Butterfree, which took care of Ivysaur on the next attempt. This time, getting past Swellow cost Sol most of its team.",
         "Only then did Sol go looking for an answer to Swellow. It found Pineco and independently came up with the same Selfdestruct plan. It got to try it three times.",
         "@trade",
-        "After the fourth loss, Sol kept Pineco and trained Grovyle and Diglett to pick up Pursuit and Magnitude. In the final battle, Grovyle survived with one hit point and squeezed in a Quick Attack. Diglett finished the fight with Magnitude.",
+        "After the fourth loss, Sol kept Pineco. Selfdestruct had worked. It was Espeon that had beaten the rest of the team, so Sol trained Grovyle to learn Pursuit and Diglett to learn Magnitude.",
+        "Sol had arrived at the gym with three Pokémon and a starter chosen for its advantage against Rock. On the fifth attempt, Butterfree beat Ivysaur, Pineco took Swellow down with it, and Horsea and Nidoran helped Butterfree wear down Hariyama. That left Grovyle and Diglett fresh for Espeon.",
+        "Grovyle survived with one hit point and squeezed in a Quick Attack. Diglett, the last Pokémon standing, finished Espeon off with Magnitude. All six members of the team had helped earn the badge.",
         "## The rules it could still trust",
         "Two more runs changed which attacks were effective against which Pokémon. In the first, Sol knew Roxanne’s lineup and knew that immunities still worked as usual. That small guarantee was enough to produce the strangest fight of the experiment.",
         "Espeon had a Psychic attack called Confusion and a Normal attack called Quick Attack. Poochyena could ignore the first. Shuppet could ignore the second. Sol worked out that it could predict which move was coming and switch in the right teammate before the attack landed.",
@@ -46,17 +48,23 @@
         ">4.1249",
         "Carvanha won that matchup. Sol had recalled the failed attack 427 decisions after seeing it.",
         "## Which six make the team?",
-        "Sol had also gone looking for a way to beat Swellow. It caught Hoothoot, an owl that could learn Foresight to counter Swellow’s habit of making itself harder to hit. All six party slots were already full.",
+        "In the first fight, Swellow had used Double Team three times, making it harder to hit each time. Sol went looking for a way around that. It caught Hoothoot, an owl that could learn Foresight, a move that lets attacks ignore those evasion boosts. All six party slots were already full.",
         "In Emerald, extra catches go straight to storage. Before the first attempt, Sol had used the Pokémon Center PC to swap Nidoran for Snorunt. This time it stored Slugma and withdrew Hoothoot. Sol had noticed an unused Oran Berry on Slugma. Before logging off, it opened the PC’s Move Items menu to retrieve the berry, which it later gave to Snorunt. Held berries could restore health without using up any of the four heals allowed from the Bag.",
         "@pc",
-        "Sol trained Hoothoot until it learned Foresight. But when Swellow appeared, it hadn’t raised its evasion yet. Sol decided to try Snorunt’s Ice attack while it had a good chance of landing a hit. Powder Snow took off roughly two thirds of Swellow’s health. Swellow hit back for 27 damage, and the berry restored 10 HP.",
+        "Sol trained Hoothoot until it learned Foresight. Then, in the rematch, Roxanne sent out Swellow.",
+        ">4.1296",
+        "Swellow used Double Team before Snorunt could attack. Powder Snow hit anyway, taking off roughly two thirds of Swellow’s health. When Swellow hit back for 27 damage, the berry restored 10 HP.",
+        "Roxanne used her last Super Potion. A few turns later, Snorunt missed and was down to 5 HP. Sol switched to Marshtomp, who missed once too, then finished off Swellow with Water Gun.",
         "Of the two things Sol took out of storage for the rematch, only the berry ever faced Swellow.",
-        "## What changed between the first fight and the last?",
-        "Sol’s first instinct was often to prepare for the game it knew. Even with a warning that trainers’ teams could change, it spent hundreds of decisions preparing for a Rock gym. A single line naming Roxanne’s Pokémon changed both its starter choice and which wild Pokémon it was willing to train.",
-        "Once Sol had seen a plan fail, it was good at deciding which parts to keep. It stuck with Pineco after Selfdestruct missed. When the move worked and the team still lost, Sol trained two other Pokémon for the opponent that had actually ended the fight. Against Hariyama, it remembered an unexpected immunity from the previous attempt and put it to use.",
-        "Five playthroughs on one randomized world leave plenty of room for luck. The clearest change was in the team Sol built over five attempts. It arrived with three Pokémon and a starter chosen for its advantage against Rock. By the last fight it had Butterfree for Ivysaur, a trade for Swellow and two answers to Espeon. All six members of that team helped earn the badge."
+        "## What did we learn from five games of Pokémon?",
+        "I expected scrambling the type chart to give Sol the most trouble. It beat Roxanne on the first try in one of those games and on the second in the other. In the game that took five attempts, every type matchup worked exactly as it does in the original Emerald.",
+        "Across these five games, Sol seemed better at revising a plan once it saw what was wrong than at questioning the assumptions that went into it. Twice, with Roxanne’s team hidden and the usual type chart in place, it chose a starter for a Rock gym. A general warning that trainers’ teams could change left that expectation intact. One line naming her four Pokémon changed how Sol prepared for the entire fight.",
+        "Judging by the list of Pokémon that fought in the rematch, training Hoothoot looks like wasted effort. But Sol had given itself a choice. It could counter Swellow’s evasion if it needed to, or try to knock Swellow out before it became too hard to hit. Sol chose the second option while it still had a chance. The first Powder Snow took some luck, and Hoothoot was still available if the misses started piling up.",
+        "As agents take on longer tasks, more can change between making a plan and acting on it. Imagine a coding agent spending an hour preparing a fix for an outage. In the meantime, someone rolls back the release and service recovers. The patch might still be worth keeping. Whether to deploy it immediately is a different question.",
+        "Sol earned the badge in all five games. In Pokémon, a bad decision can send you back to the Pokémon Center, where you can put together a better team and try again. When mistakes are harder to undo, I’d put more weight on the judgment Sol showed just before sending out Snorunt.",
+        "At decision 1,072, Sol had a good reason to catch Hoothoot. At decision 1,296, it had a good reason to leave it on the bench."
       ],
-      "minutes": 7
+      "minutes": 8
     }
   ],
   "protocol": {
@@ -167,6 +175,7 @@
     "5.1806": "Diglett’s Magnitude 7 knocked out Espeon. Roxanne awarded the Stone Badge and ₽1,600.",
     "5.4": "Treecko is available. Its Grass typing gives us a starting advantage against Rock Pokémon.",
     "5.423": "The scouting attempt ended at Ivysaur. I’ll put Caterpie in the lead to train it toward Butterfree and Confusion.",
-    "5.996": "The team blacked out on Hariyama’s Fake Out after beating Ivysaur and Swellow. I’ll train Butterfree for Hariyama and look for a stronger Swellow matchup on Route 104."
+    "5.996": "The team blacked out on Hariyama’s Fake Out after beating Ivysaur and Swellow. I’ll train Butterfree for Hariyama and look for a stronger Swellow matchup on Route 104.",
+    "4.1296": "Swellow knocked out Paras with Wing Attack. It hasn’t raised its evasion yet, so I’ll send in Snorunt for Powder Snow."
   }
 }
