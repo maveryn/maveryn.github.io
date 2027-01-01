@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% assign article = site.data[page.article].posts.first %}
+    {% assign title = article.title | default: page.title %}
+    {% assign description = article.deck | default: page.description %}
+    {% assign canonical = page.url | absolute_url %}
+    {% assign version = site.time | date: '%s' %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      {{ title | escape }}
+      · Tanvirul Alam
+    </title>
+    <meta name="description" content="{{ description | escape }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:type" content="{% if article %}article{% else %}website{% endif %}">
+    {% for name in site.data.journal.styles %}
+      <link rel="stylesheet" href="/assets/journal/{{ name }}.css?v={{ version }}">
+    {% endfor %}
+  </head>
+  <body>
+    <div id="app" class="v0" data-view="{{ page.view }}">
+      <noscript>
+        <main class="wrap">
+          <nav><a href="/">Research</a> · <a href="/publications/">Publications</a> · <a href="/blog/">Blog</a> · <a href="/cv/">CV</a></nav>
+          <h1>{{ title | escape }}</h1>
+          <p>{{ description | escape }}</p>
+          {% case page.view %}
+            {% when 'publications' %}
+              {% for paper in site.data.journal_publications %}
+                <h2>{{ paper.title | escape }}</h2>
+                <p>{{ paper.abstract | escape }}</p>
+                {% if paper.local_pdf -%}
+                  <a href="{{ paper.local_pdf }}">PDF</a>
+                {%- endif %}
+              {% endfor %}
+            {% when 'article' %}
+              {% for block in article.body %}
+                {% assign marker = block | slice: 0 %}
+                {% if marker == '#' %}
+                  <h2>{{ block | remove_first: '## ' | escape }}</h2>
+                {% elsif marker != '@' and marker != '>' %}
+                  <p>{{ block | remove: '*' | escape }}</p>
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% for post in site.data.journal_posts %}
+                <a href="/blog/{{ post.slug }}/">{{ post.title | escape }}</a>
+              {% endfor %}
+          {% endcase %}
+          <p>Enable JavaScript for the interactive figures, filters and experiment details.</p>
+        </main>
+      </noscript>
+    </div>
+    {% if article %}
+      <script id="article-data" type="application/json">
+        {{ site.data[page.article] | jsonify | replace: '<', '\u003c' }}
+      </script>
+      <template id="reader-style">
+        <style>
+          {% include journal-reader.css %}
+        </style>
+      </template>
+      <script src="/assets/journal/{{ page.article }}.js?v={{ version }}" defer></script>
+    {% else %}
+      <script src="/assets/journal/figures.js?v={{ version }}" defer></script>
+      <script src="/assets/journal/site.js?v={{ version }}" defer></script>
+      {% if page.view == 'publications' %}
+        <script id="publications-data" type="application/json">
+          {{ site.data.journal_publications | jsonify | replace: '<', '\u003c' }}
+        </script>
+        <script src="/assets/journal/publications.js?v={{ version }}" defer></script>
+      {% else %}
+        <script id="posts-data" type="application/json">
+          {{ site.data.journal_posts | jsonify | replace: '<', '\u003c' }}
+        </script>
+        <script src="/assets/journal/blog.js?v={{ version }}" defer></script>
+      {% endif %}
+    {% endif %}
+  </body>
+</html>

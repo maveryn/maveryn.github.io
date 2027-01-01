@@ -1,3 +1,11 @@
+# Tanvirul Alam
+
+[Research](https://maveryn.github.io/) · [Publications](https://maveryn.github.io/publications/) · [Blog](https://maveryn.github.io/blog/) · [PokeShift](https://maveryn.github.io/blog/pokeshift/)
+
+The [maintenance guide](bin/JOURNAL.md) covers page structure, the local build and publishing. The [bibliography](_bibliography/papers.bib) includes the publication summaries. The [paper index](assets/pdf/papers/README.md) records the archived PDFs and their source versions.
+
+The original theme documentation follows.
+
 # al-folio
 
 <div align="center">

@@ -26,7 +26,7 @@ The migrated site is a fresh `al-folio` build centered around:
 - [Repos](/home/jovyan/work/maveryn.github.io/_pages/repositories.md)
 - [CV](/home/jovyan/work/maveryn.github.io/_pages/cv.md)
 - [papers.bib](/home/jovyan/work/maveryn.github.io/_bibliography/papers.bib) for publications
-- [_projects](/home/jovyan/work/maveryn.github.io/_projects) for lightweight repo/project hubs
+- [\_projects](/home/jovyan/work/maveryn.github.io/_projects) for lightweight repo/project hubs
 
 ## Major Content Mappings
 
@@ -54,6 +54,6 @@ To deploy:
 ## Adding Future Content
 
 - Add publications to [papers.bib](/home/jovyan/work/maveryn.github.io/_bibliography/papers.bib).
-- Add or reorder featured repo/project cards in [_projects](/home/jovyan/work/maveryn.github.io/_projects).
+- Add or reorder featured repo/project cards in [\_projects](/home/jovyan/work/maveryn.github.io/_projects).
 - Update profile links in [socials.yml](/home/jovyan/work/maveryn.github.io/_data/socials.yml).
-- Update global site metadata and deployment settings in [_config.yml](/home/jovyan/work/maveryn.github.io/_config.yml).
+- Update global site metadata and deployment settings in [\_config.yml](/home/jovyan/work/maveryn.github.io/_config.yml).

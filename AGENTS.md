@@ -1,3 +1,7 @@
+# Maintaining Tanvirul Alam’s website
+
+Read [the Journal guide](bin/JOURNAL.md) before changing the research homepage, publications, blog or interactive articles. Those four routes use a dedicated Jekyll layout. The al-folio instructions below also apply to the surrounding site. Keep existing project URLs and the CV intact unless asked to change them. Edit sources on `main` and let the deployment workflow generate `gh-pages`.
+
 # Agent Guidelines for al-folio
 
 A simple, clean, and responsive Jekyll theme for academics.

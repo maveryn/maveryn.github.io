@@ -65,10 +65,7 @@ function updateProfileStats() {
 
   (async () => {
     try {
-      const [user, repos] = await Promise.all([
-        fetchJson(`https://api.github.com/users/${username}`),
-        fetchAllOwnedRepos(username),
-      ]);
+      const [user, repos] = await Promise.all([fetchJson(`https://api.github.com/users/${username}`), fetchAllOwnedRepos(username)]);
 
       const totalStars = repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
       starsTarget.textContent = formatCount(totalStars);

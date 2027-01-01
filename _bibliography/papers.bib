@@ -22,6 +22,8 @@
   year        = {2026},
   abstract    = {SPHINX builds a synthetic visual reasoning environment with procedurally generated puzzles and verifiable answers, enabling precise evaluation of multimodal reasoning and showing that RLVR can improve large vision-language models on these tasks.},
   arxiv       = {2511.20814},
+  website     = {https://maveryn.github.io/sphinx/},
+  dataset     = {https://huggingface.co/datasets/maveryn/sphinx},
   code        = {https://github.com/maveryn/sphinx},
   bibtex_show = {true},
   selected    = {true}
@@ -36,18 +38,23 @@
   abstract    = {Trace introduces a taxonomy-guided procedural environment with 1,000 visual reasoning tasks across 277 scene grammars and 11 visual domains, supporting reproducible generation, exact answer checking, and RLVR training.},
   arxiv       = {2607.19790},
   code        = {https://github.com/maveryn/trace},
+  dataset     = {https://huggingface.co/datasets/maveryn/trace},
   website     = {https://maveryn.github.io/trace/},
   bibtex_show = {true},
-  selected    = {true}
+  selected    = {false}
 }
 
 @article{alam2026minerva,
-  abbr        = {arXiv},
+  abbr        = {TMLR},
   title       = {Minerva: Reinforcement Learning with Verifiable Rewards for Cyber Threat Intelligence {LLM}s},
   author      = {Alam, Md Tanvirul and Piplai, Aritran and Cardei, Ionut and Rastogi, Nidhi and Worth Jr, Peter J.},
-  journal     = {arXiv preprint},
+  journal     = {Transactions on Machine Learning Research},
   year        = {2026},
-  abstract    = {Minerva studies RL with verifiable rewards for cyber threat intelligence tasks, using structured CTI outputs and deterministic verifiers to improve model accuracy and robustness beyond supervised fine-tuning.},
+  abstract    = {When every attempt at a task fails, MinervaRL gives the model the correct answer and asks it to generate explanations. It then trains on a verified, quality-filtered explanation using the original prompt. This self-distillation step supplements GRPO for cyber threat intelligence tasks.},
+  code        = {https://github.com/Athena-Software-Group/minerva},
+  website     = {https://maveryn.github.io/minerva-tmlr/},
+  url         = {https://openreview.net/forum?id=w1IMu9exKC},
+  pdf         = {https://maveryn.github.io/minerva-tmlr/assets/pdfs/minerva-camera-ready.pdf},
   arxiv       = {2602.00513},
   bibtex_show = {true},
   selected    = {true}
@@ -157,7 +164,8 @@
   author      = {Alam, Md Tanvirul and Bhusal, Dipkamal and Park, Youngja and Rastogi, Nidhi},
   booktitle   = {International Symposium on Research in Attacks, Intrusions and Defenses},
   year        = {2023},
-  abstract    = {Looking Beyond IoCs introduces LADDER, a framework for extracting text-based attack patterns from CTI reports and mapping them to MITRE ATT&CK so analysts can reason about evolving threats beyond brittle indicators.},
+  abstract    = {LADDER extracts attack patterns from threat reports and maps them to MITRE ATT&CK. The resulting knowledge graph links malware to its targets and techniques, helping analysts predict which other techniques a malware family may use.},
+  doi         = {10.1145/3607199.3607208},
   arxiv       = {2211.01753},
   bibtex_show = {true},
   selected    = {true}
@@ -196,7 +204,7 @@
   booktitle   = {Proceedings of the 6th Workshop on Noisy User-generated Text},
   year        = {2020},
   abstract    = {This paper studies punctuation restoration for both high-resource and low-resource settings, explores transformer-based models for ASR post-processing, and introduces an augmentation strategy that improves robustness while establishing a public baseline for Bangla.},
-  pdf         = {http://noisy-text.github.io/2020/pdf/2020.d200-1.18.pdf},
+  pdf         = {https://aclanthology.org/2020.wnut-1.18.pdf},
   code        = {https://github.com/maveryn/punctuation-restoration},
   bibtex_show = {true},
   selected    = {false}
@@ -208,10 +216,154 @@
   author      = {Alam, Tanvirul and Khan, Akib},
   booktitle   = {International Conference on Speech and Computer},
   pages       = {1--12},
+  doi         = {10.1007/978-3-030-60276-5_1},
   publisher   = {Springer},
   year        = {2020},
   abstract    = {Voice activity detection is a critical preprocessing step for speech systems. This work introduces a lightweight CNN architecture and improves noisy-condition robustness with strong regularization and knowledge distillation, yielding large relative EER gains over a parameter-matched DNN baseline.},
   code        = {https://github.com/maveryn/robust-vad},
   bibtex_show = {true},
+  selected    = {false}
+}
+
+@article{alam2026vlmfix,
+  abbr        = {arXiv},
+  title       = {Beyond Perception Errors: Semantic Fixation in Large Vision-Language Models},
+  author      = {Alam, Md Tanvirul},
+  journal     = {arXiv preprint},
+  year        = {2026},
+  abstract    = {VLM-Fix tests identical board positions under standard and reversed rules across four games. Models often retain a familiar interpretation even after the instructions change. Neutral names for the outcomes narrow this gap.},
+  arxiv       = {2604.12119},
+  code        = {https://github.com/maveryn/vlm-fix},
+  dataset     = {https://huggingface.co/datasets/maveryn/vlm-fix},
+  website     = {https://maveryn.github.io/vlm-fix/},
+  selected    = {false}
+}
+
+@article{bhusal2026saliency,
+  abbr        = {arXiv},
+  title       = {Training for Trustworthy Saliency Maps: Adversarial Training Meets Feature-Map Smoothing},
+  author      = {Bhusal, Dipkamal and Alam, Md Tanvirul and Rastogi, Nidhi},
+  journal     = {arXiv preprint},
+  year        = {2026},
+  abstract    = {How does training affect the stability of visual explanations? This study combines adversarial training with feature-map smoothing and evaluates how saliency maps change when either inputs or predictions vary.},
+  arxiv       = {2603.07302},
+  selected    = {false}
+}
+
+@phdthesis{alam2026dissertation,
+  abbr        = {PhD dissertation},
+  badge_note  = {RIT},
+  title       = {Towards Reliable Large Language Models for Cyber Threat Intelligence},
+  author      = {Alam, Md Tanvirul},
+  school      = {Rochester Institute of Technology},
+  year        = {2026},
+  abstract    = {This dissertation connects knowledge extraction, benchmarking and post-training to study how language models can ground threat intelligence in source reports and security standards.},
+  url         = {https://repository.rit.edu/theses/12773/},
+  link_label  = {RIT repository},
+  selected    = {false}
+}
+
+@article{borah2025rag,
+  abbr        = {arXiv},
+  title       = {Adapting Large Language Models to Emerging Cybersecurity using Retrieval Augmented Generation},
+  author      = {Borah, Arnabh and Alam, Md Tanvirul and Rastogi, Nidhi},
+  journal     = {arXiv preprint},
+  year        = {2025},
+  abstract    = {This study tests how retrieving external evidence helps language models answer cybersecurity questions about both historical incidents and newly emerging threats.},
+  arxiv       = {2510.27080},
+  selected    = {false}
+}
+
+@inproceedings{nguyen2025token,
+  abbr        = {SIGIR},
+  title       = {Assessing Effective Token Length of Multimodal Models for Text-to-Image Retrieval},
+  author      = {Nguyen, Le and Jain, Preet and Panchal, Krutik and Alam, Md Tanvirul and Rastogi, Nidhi},
+  booktitle   = {Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year        = {2025},
+  pages       = {3173--3182},
+  doi         = {10.1145/3726302.3730326},
+  abstract    = {How much of a text query do multimodal models use when retrieving images? This work evaluates the effective token length of models for text-to-image retrieval.},
+  selected    = {false}
+}
+
+@inproceedings{alam2024morph,
+  abbr        = {NDSS},
+  badge_note  = {Poster},
+  title       = {Poster: {MORPH}: Towards Automated Concept Drift Adaptation for Malware Detection},
+  author      = {Alam, Md Tanvirul and Fieblinger, Romy and Mahara, Ashim and Rastogi, Nidhi},
+  booktitle   = {Network and Distributed System Security Symposium},
+  year        = {2024},
+  note        = {Poster abstract},
+  abstract    = {MORPH investigates how malware detectors can use pseudo-labels to adapt to concept drift when human annotations for new samples are scarce.},
+  pdf         = {https://www.ndss-symposium.org/wp-content/uploads/ndss24-posters-39.pdf},
+  arxiv       = {2401.12790},
+  selected    = {false}
+}
+
+@article{alam2024robust,
+  abbr        = {IEEE TCSS},
+  title       = {Robust Training of Social Media Image Classification Models},
+  author      = {Alam, Firoj and Alam, Tanvirul and Ofli, Ferda and Imran, Muhammad},
+  journal     = {IEEE Transactions on Computational Social Systems},
+  year        = {2024},
+  volume      = {11},
+  number      = {1},
+  pages       = {546--565},
+  doi         = {10.1109/TCSS.2022.3230839},
+  preprint    = {2104.04184},
+  keywords    = {rapid disaster response, crisis informatics},
+  abstract    = {The study compares ten neural network architectures across four disaster response tasks and examines how training choices affect classification of social media images.},
+  selected    = {false}
+}
+
+@article{alam2023medic,
+  abbr        = {Neural Computing and Applications},
+  title       = {{MEDIC}: a multi-task learning dataset for disaster image classification},
+  author      = {Alam, Firoj and Alam, Tanvirul and Hasan, Md. Arid and Hasnat, Abul and Imran, Muhammad and Ofli, Ferda},
+  journal     = {Neural Computing and Applications},
+  year        = {2023},
+  volume      = {35},
+  number      = {3},
+  pages       = {2609--2632},
+  doi         = {10.1007/s00521-022-07717-0},
+  arxiv       = {2108.12828},
+  dataset     = {https://crisisnlp.qcri.org/medic/index.html},
+  abstract    = {MEDIC brings together 71,198 social media images for four disaster response tasks. A single image can support questions about the type of disaster, its relevance to responders, humanitarian needs and damage severity.},
+  selected    = {false}
+}
+
+@inproceedings{rastogi2023soc,
+  abbr        = {WoSOC},
+  title       = {Cyber Threat Intelligence for {SOC} Analysts},
+  author      = {Rastogi, Nidhi and Alam, Md Tanvirul},
+  booktitle   = {Workshop on Security Operation Center Operations and Construction},
+  year        = {2023},
+  doi         = {10.14722/wosoc.2023.23014},
+  pdf         = {https://www.ndss-symposium.org/wp-content/uploads/2023/09/wosoc2023-23014-paper.pdf},
+  abstract    = {The paper examines how security operations center analysts can connect information in unstructured threat reports with evidence in internal system logs.},
+  selected    = {false}
+}
+
+@article{alam2021banglanlp,
+  abbr        = {arXiv},
+  title       = {A Review of Bangla Natural Language Processing Tasks and the Utility of Transformer Models},
+  author      = {Alam, Firoj and Hasan, Arid and Alam, Tanvirul and Khan, Akib and Tajrin, Janntatul and Khan, Naira and Chowdhury, Shammur Absar},
+  journal     = {arXiv preprint},
+  year        = {2021},
+  arxiv       = {2107.03844},
+  abstract    = {This review surveys resources and tools for Bangla natural language processing and benchmarks transformer models across nine tasks.},
+  selected    = {false}
+}
+
+@inproceedings{alam2020disaster,
+  abbr        = {ASONAM},
+  title       = {Deep Learning Benchmarks and Datasets for Social Media Image Classification for Disaster Response},
+  author      = {Alam, Firoj and Ofli, Ferda and Imran, Muhammad and Alam, Tanvirul and Qazi, Umair},
+  booktitle   = {2020 IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining},
+  year        = {2020},
+  pages       = {151--158},
+  doi         = {10.1109/ASONAM49781.2020.9381294},
+  arxiv       = {2011.08916},
+  abstract    = {The authors combined disaster image datasets, screened for exact and near duplicates across data splits, and compared image classifiers on tasks such as identifying humanitarian needs and estimating damage severity.},
   selected    = {false}
 }

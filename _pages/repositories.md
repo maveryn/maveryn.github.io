@@ -12,12 +12,14 @@ _styles: |
 ---
 
 {% if site.data.repositories.github_profile %}
+
 <div class="repositories repositories-grid repositories-grid--profile">
   {% include repository/repo_user.liquid profile=site.data.repositories.github_profile %}
 </div>
 {% endif %}
 
 {% if site.data.repositories.github_repos %}
+
 ## Selected Public Repositories
 
 <div class="repositories repositories-grid">

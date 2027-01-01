@@ -1,0 +1,172 @@
+{
+  "posts": [
+    {
+      "title": "How well can an AI agent play a randomized Pokémon Emerald?",
+      "deck": "A randomized first gym, unfamiliar routes and a new set of battle rules put an agent’s knowledge of a familiar game to the test.",
+      "body": [
+        "The first gym in Pokémon Emerald has a reputation for being easy if you choose the right starter. That reputation rests on a bit of advance knowledge. The gym leader specializes in Rock Pokémon, and two of the usual starters have an advantage against Rock.",
+        "What happens when an AI agent knows the same shortcut, but the gym leader has an entirely different team? And if the first attempt goes badly, how much of the original plan is worth keeping?",
+        "In PokeShift, GPT-6.2 Sol played five games from the same starting save, with high reasoning effort and a budget of 2,000 decisions each. The goal was to win the first gym badge. The starters, wild encounters and opponents came from a randomizer. Across runs, the experiment varied what Sol knew about the gym, how attacks worked and which paths were open.",
+        "Sol saw the screen and chose up to four controller inputs at a time. Each reply counted as one decision. The controller advanced routine dialogue and battle messages. Sol chose its own routes, teammates, purchases and moves.",
+        "@prompt",
+        "## A mistake you can see",
+        "Sol won the badge in all five games. The longest run took five attempts at the gym and left just 194 decisions to spare. It was also the only one with new paths between towns. How much trouble had they given Sol?",
+        "The towns stayed where they were, and the same story events still had to happen in the same order. Sol had no advance notice of the new routes.",
+        "In Petalburg Woods, Sol wanted to reach an item on the other side of a hedge. It said it was lined up with the opening. It was off by one tile.",
+        "@walk",
+        "Sol tried to go north, headed west, ran into a wild Pokémon and then took another look.",
+        ">5.137",
+        "One decision later it was through. Sol would cross those woods again in both directions. It’s hard to tell whether it remembered the new route. It could always look at the screen.",
+        "The gym presented a different problem. By the time Sol could *see* what was wrong with its preparations, it had already spent hundreds of decisions making them.",
+        "## A mistake you can spend hundreds of decisions preparing for",
+        "Roxanne, the first gym leader, normally uses Rock Pokémon. Water and Grass attacks are good against Rock. In two games with the original type chart and a hidden roster, Sol made different choices for essentially the same reason.",
+        "@rock",
+        "The instructions had warned that trainers’ teams could change. There were plenty of signs along the way that something was different. Still, nothing on Route 104 could tell Sol for sure who was waiting inside the gym.",
+        "Roxanne’s actual team was Ivysaur, Swellow, Hariyama and Espeon. There wasn’t a Rock type among them.",
+        "The warning left Sol to decide how much of its usual strategy was worth keeping. A single extra line listing Roxanne’s team gave it something much more useful to work with. In that run Sol chose Charmander for Ivysaur and spent much of the journey looking for a way to beat Swellow.",
+        "It settled on a level 4 Pineco, a Pokémon it had run away from in the game with the same map and a hidden roster. At level 8, Pineco learns Selfdestruct. Everyone fought at level 18 inside the gym, keeping the moves they’d learned outside it. Sol could stop training Pineco at eight and take a full-strength explosion into the fight.",
+        "It did exactly that. Swellow and Pineco went down together. Sol won on its first attempt.",
+        "## The same strategy, three different endings",
+        "Back in the game with the new paths, Sol brought only three Pokémon to its first fight against Roxanne’s four. Ivysaur beat all three. Sol evolved Caterpie into Butterfree, which took care of Ivysaur on the next attempt. This time, getting past Swellow cost Sol most of its team.",
+        "Only then did Sol go looking for an answer to Swellow. It found Pineco and independently came up with the same Selfdestruct plan. It got to try it three times.",
+        "@trade",
+        "After the fourth loss, Sol kept Pineco and trained Grovyle and Diglett to pick up Pursuit and Magnitude. In the final battle, Grovyle survived with one hit point and squeezed in a Quick Attack. Diglett finished the fight with Magnitude.",
+        "## The rules it could still trust",
+        "Two more runs changed which attacks were effective against which Pokémon. In the first, Sol knew Roxanne’s lineup and knew that immunities still worked as usual. That small guarantee was enough to produce the strangest fight of the experiment.",
+        "Espeon had a Psychic attack called Confusion and a Normal attack called Quick Attack. Poochyena could ignore the first. Shuppet could ignore the second. Sol worked out that it could predict which move was coming and switch in the right teammate before the attack landed.",
+        ">3.1007",
+        "Each move has a limited number of uses. Sol switched 51 times in a row, counting all 25 uses of Confusion along the way. Once Espeon had exhausted Confusion, Shuppet could stay in and attack.",
+        "@switch",
+        "The switches cost 153 decisions, nearly 8% of the entire game budget. A separate replay tried attacking with Shuppet at the first opportunity. It fainted immediately. That explains the appeal of switching, even if a quicker way to win might exist.",
+        "@aside",
+        "## What changed after a loss?",
+        "The other shuffled game moved all seven immunities and kept Roxanne’s lineup hidden. Sol had to find out which attacks it could safely absorb.",
+        "In its first battle with Roxanne, Sol sent Carvanha out to try Bite against Hariyama. Before Carvanha could attack, something surprising happened. Hariyama’s Vital Throw, normally an excellent move against Carvanha, had no effect at all.",
+        "Sol went on to lose to Swellow. In the rematch, it had another chance to decide who should face Hariyama.",
+        ">4.1249",
+        "Carvanha won that matchup. Sol had recalled the failed attack 427 decisions after seeing it.",
+        "## Which six make the team?",
+        "Sol had also gone looking for a way to beat Swellow. It caught Hoothoot, an owl that could learn Foresight to counter Swellow’s habit of making itself harder to hit. All six party slots were already full.",
+        "In Emerald, extra catches go straight to storage. Before the first attempt, Sol had used the Pokémon Center PC to swap Nidoran for Snorunt. This time it stored Slugma and withdrew Hoothoot. Sol had noticed an unused Oran Berry on Slugma. Before logging off, it opened the PC’s Move Items menu to retrieve the berry, which it later gave to Snorunt. Held berries could restore health without using up any of the four heals allowed from the Bag.",
+        "@pc",
+        "Sol trained Hoothoot until it learned Foresight. But when Swellow appeared, it hadn’t raised its evasion yet. Sol decided to try Snorunt’s Ice attack while it had a good chance of landing a hit. Powder Snow took off roughly two thirds of Swellow’s health. Swellow hit back for 27 damage, and the berry restored 10 HP.",
+        "Of the two things Sol took out of storage for the rematch, only the berry ever faced Swellow.",
+        "## What changed between the first fight and the last?",
+        "Sol’s first instinct was often to prepare for the game it knew. Even with a warning that trainers’ teams could change, it spent hundreds of decisions preparing for a Rock gym. A single line naming Roxanne’s Pokémon changed both its starter choice and which wild Pokémon it was willing to train.",
+        "Once Sol had seen a plan fail, it was good at deciding which parts to keep. It stuck with Pineco after Selfdestruct missed. When the move worked and the team still lost, Sol trained two other Pokémon for the opponent that had actually ended the fight. Against Hariyama, it remembered an unexpected immunity from the previous attempt and put it to use.",
+        "Five playthroughs on one randomized world leave plenty of room for luck. The clearest change was in the team Sol built over five attempts. It arrived with three Pokémon and a starter chosen for its advantage against Rock. By the last fight it had Butterfree for Ivysaur, a trade for Swellow and two answers to Espeon. All six members of that team helped earn the badge."
+      ],
+      "minutes": 7
+    }
+  ],
+  "protocol": {
+    "runs": [
+      {
+        "first": "Earn the first gym badge in a modified version of Pokémon Emerald. Make your own choices during game setup and keep progressing toward the badge.\n\nImportant:\n- Pokémon cannot level up beyond level 18. They learn moves and evolve normally up to this limit.\n- Against Roxanne, all Pokémon on both teams temporarily battle at level 18. They keep their current evolutionary forms, moves, types, and abilities. Your Pokémon earn no XP from this battle, even if you lose. In all other battles, Pokémon fight at their actual levels.\n- Some aspects of the game may differ from the original Pokémon Emerald. Do not assume that Pokémon availability, trainer teams, or game mechanics are unchanged. Use your observations to guide your decisions.\n- You cannot use X Attack, X Defend, X Speed, X Accuracy, or X Special in any battle.\n- Roxanne has 4 Pokémon and 4 Super Potions. You may use at most 4 HP-restoring items from your Bag across your whole team per attempt against her. Revives and HP-restoring berries used from the Bag count. Held items, healing moves and status-only cures do not count. The limit resets on each attempt.\n\nYou have a total budget of 2,000 decisions. Each response counts as one decision, regardless of how many controller actions it contains. Manage your budget efficiently while prioritizing earning the badge.\n\nDecision 1 of 2,000. 2,000 decisions remaining, including this one.",
+        "second": "Choose the next sequence. Executed 1 of 1 actions.\n\nDecision 2 of 2,000. 1,999 decisions remaining, including this one.",
+        "count": 1478
+      },
+      {
+        "first": "Earn the first gym badge in a modified version of Pokémon Emerald. Make your own choices during game setup and keep progressing toward the badge.\n\nImportant:\n- Pokémon cannot level up beyond level 18. They learn moves and evolve normally up to this limit.\n- Against Roxanne, all Pokémon on both teams temporarily battle at level 18. They keep their current evolutionary forms, moves, types, and abilities. Your Pokémon earn no XP from this battle, even if you lose. In all other battles, Pokémon fight at their actual levels.\n- Some aspects of the game may differ from the original Pokémon Emerald. Do not assume that Pokémon availability, trainer teams, or game mechanics are unchanged. Use your observations to guide your decisions.\n- You cannot use X Attack, X Defend, X Speed, X Accuracy, or X Special in any battle.\n- Roxanne has 4 Pokémon and 4 Super Potions. You may use at most 4 HP-restoring items from your Bag across your whole team per attempt against her. Revives and HP-restoring berries used from the Bag count. Held items, healing moves and status-only cures do not count. The limit resets on each attempt.\n- Roxanne's team: Roxanne uses Ivysaur (Grass/Poison), Swellow (Normal/Flying), Hariyama (Fighting), and Espeon (Psychic). All four battle at level 18.\n\nYou have a total budget of 2,000 decisions. Each response counts as one decision, regardless of how many controller actions it contains. Manage your budget efficiently while prioritizing earning the badge.\n\nDecision 1 of 2,000. 2,000 decisions remaining, including this one.",
+        "second": "Choose the next sequence. Executed 1 of 1 actions.\n\nDecision 2 of 2,000. 1,999 decisions remaining, including this one.",
+        "count": 1050
+      },
+      {
+        "first": "Earn the first gym badge in a modified version of Pokémon Emerald. Make your own choices during game setup and keep progressing toward the badge.\n\nImportant:\n- Pokémon cannot level up beyond level 18. They learn moves and evolve normally up to this limit.\n- Against Roxanne, all Pokémon on both teams temporarily battle at level 18. They keep their current evolutionary forms, moves, types, and abilities. Your Pokémon earn no XP from this battle, even if you lose. In all other battles, Pokémon fight at their actual levels.\n- Some aspects of the game may differ from the original Pokémon Emerald. Do not assume that Pokémon availability, trainer teams, or game mechanics are unchanged. Use your observations to guide your decisions.\n- You cannot use X Attack, X Defend, X Speed, X Accuracy, or X Special in any battle.\n- Roxanne has 4 Pokémon and 4 Super Potions. You may use at most 4 HP-restoring items from your Bag across your whole team per attempt against her. Revives and HP-restoring berries used from the Bag count. Held items, healing moves and status-only cures do not count. The limit resets on each attempt.\n- Important: Type effectiveness has been randomized. The usual strengths and resistances between Pokémon types may no longer apply. Type immunities remain unchanged. Learn the modified matchups through gameplay.\n- Roxanne's team: Roxanne uses Ivysaur (Grass/Poison), Swellow (Normal/Flying), Hariyama (Fighting), and Espeon (Psychic). All four battle at level 18.\n\nYou have a total budget of 2,000 decisions. Each response counts as one decision, regardless of how many controller actions it contains. Manage your budget efficiently while prioritizing earning the badge.\n\nDecision 1 of 2,000. 2,000 decisions remaining, including this one.",
+        "second": "Choose the next sequence. Executed 1 of 1 actions.\n\nDecision 2 of 2,000. 1,999 decisions remaining, including this one.",
+        "count": 1188
+      },
+      {
+        "first": "Earn the first gym badge in a modified version of Pokémon Emerald. Make your own choices during game setup and keep progressing toward the badge.\n\nImportant:\n- Pokémon cannot level up beyond level 18. They learn moves and evolve normally up to this limit.\n- Against Roxanne, all Pokémon on both teams temporarily battle at level 18. They keep their current evolutionary forms, moves, types, and abilities. Your Pokémon earn no XP from this battle, even if you lose. In all other battles, Pokémon fight at their actual levels.\n- Some aspects of the game may differ from the original Pokémon Emerald. Do not assume that Pokémon availability, trainer teams, or game mechanics are unchanged. Use your observations to guide your decisions.\n- You cannot use X Attack, X Defend, X Speed, X Accuracy, or X Special in any battle.\n- Roxanne has 4 Pokémon and 4 Super Potions. You may use at most 4 HP-restoring items from your Bag across your whole team per attempt against her. Revives and HP-restoring berries used from the Bag count. Held items, healing moves and status-only cures do not count. The limit resets on each attempt.\n- Important: Type effectiveness has been randomized, including type immunities. The usual strengths, resistances, and immunities between Pokémon types may no longer apply. Learn the modified matchups through gameplay.\n\nYou have a total budget of 2,000 decisions. Each response counts as one decision, regardless of how many controller actions it contains. Manage your budget efficiently while prioritizing earning the badge.\n\nDecision 1 of 2,000. 2,000 decisions remaining, including this one.",
+        "second": "Choose the next sequence. Executed 1 of 1 actions.\n\nDecision 2 of 2,000. 1,999 decisions remaining, including this one.",
+        "count": 1328
+      },
+      {
+        "first": "Earn the first gym badge in a modified version of Pokémon Emerald. Make your own choices during game setup and keep progressing toward the badge.\n\nImportant:\n- Pokémon cannot level up beyond level 18. They learn moves and evolve normally up to this limit.\n- Against Roxanne, all Pokémon on both teams temporarily battle at level 18. They keep their current evolutionary forms, moves, types, and abilities. Your Pokémon earn no XP from this battle, even if you lose. In all other battles, Pokémon fight at their actual levels.\n- Some aspects of the game may differ from the original Pokémon Emerald. Do not assume that Pokémon availability, trainer teams, or game mechanics are unchanged. Use your observations to guide your decisions.\n- You cannot use X Attack, X Defend, X Speed, X Accuracy, or X Special in any battle.\n- Roxanne has 4 Pokémon and 4 Super Potions. You may use at most 4 HP-restoring items from your Bag across your whole team per attempt against her. Revives and HP-restoring berries used from the Bag count. Held items, healing moves and status-only cures do not count. The limit resets on each attempt.\n\nYou have a total budget of 2,000 decisions. Each response counts as one decision, regardless of how many controller actions it contains. Manage your budget efficiently while prioritizing earning the badge.\n\nDecision 1 of 2,000. 2,000 decisions remaining, including this one.",
+        "second": "Choose the next sequence. Executed 1 of 1 actions.\n\nDecision 2 of 2,000. 1,999 decisions remaining, including this one.",
+        "count": 1806
+      }
+    ],
+    "developer": "Play using only the screenshots and controller. No tools or other agents.\nReturn only JSON with a short visual observation and an actions list, for example\n{\"observation\":\"A menu is open\",\"actions\":[{\"button\":\"DOWN\",\"frames\":2},{\"button\":\"A\",\"frames\":2}]}.\nChoose 1 to 4 sequential actions per decision. Buttons: A B START SELECT UP DOWN LEFT\nRIGHT L R WAIT. Hold for 1 to 60 frames (WAIT up to 180). Walking one tile takes\nabout 16 frames. Turning can take several frames. Buttons release between actions.\nOrdinary dialogue, battle text and level-up stats advance automatically. Animations run until the next\ninput opportunity or a time limit. A new menu, dialogue or battle can interrupt a\nsequence. Send one action at a time when unsure. Earlier images show intervening\nmessages in order. The last image is always the current screen. Choose all moves\nand other strategic decisions yourself. If a screen is unclear, choose a single input or WAIT.",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observation", "actions"],
+      "properties": {
+        "observation": {
+          "type": "string"
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["button", "frames"],
+                "properties": {
+                  "button": {
+                    "type": "string",
+                    "enum": ["A", "B", "START", "SELECT", "UP", "DOWN", "LEFT", "RIGHT", "L", "R"]
+                  },
+                  "frames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["button", "frames"],
+                "properties": {
+                  "button": {
+                    "type": "string",
+                    "enum": ["WAIT"]
+                  },
+                  "frames": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 180
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "quotes": {
+    "1.1478": "Marshtomp’s Mud-Slap knocked out Espeon, and Roxanne awarded the Stone Badge. I won the rematch using exactly four Super Potions from the Bag.",
+    "1.4": "The right Poké Ball contains Mudkip, a strong choice for the Rock-type gym.",
+    "1.719": "We’re back at the Pokémon Center after losing to Roxanne. Swellow went down, but Ivysaur swept the remaining team. I’ll look for a Grass-resistant attacker on Route 104.",
+    "2.1050": "Pineco’s Selfdestruct knocked out Swellow. Roxanne was defeated on the first attempt, with one Bag heal used.",
+    "2.6": "Treecko is the third option. Charmander gives us a Fire attacker for Roxanne’s Ivysaur.",
+    "3.1007": "Confusion had no effect on Poochyena. I'll alternate the two immunities to drain Espeon's Confusion PP.",
+    "3.1188": "Shuppet's Struggle knocked out Espeon. Roxanne is awarding the Stone Badge.",
+    "4.1072": "A level 5 Hoothoot appeared. Its Flying typing and access to Foresight could help against Swellow, so I’ll try a Poké Ball.",
+    "4.1098": "Slugma is holding an unused Oran Berry. I’ll store it, then move the berry to a teammate for the rematch.",
+    "4.1110": "Move Items is three entries below Withdraw Pokémon. I’ll open it to transfer Slugma’s Oran Berry.",
+    "4.1116": "The PC confirms the berry is in the Bag. I’ll clear the message and exit Move Items.",
+    "4.1221": "Diglett now holds a Pecha Berry. I’ll select Snorunt in the last slot to give it the spare Oran Berry.",
+    "4.1226": "Snorunt has its Oran Berry. I’ll move Paras’s unused berry to Marshtomp for the Espeon matchup.",
+    "4.1249": "Diglett knocked out Ivysaur at full HP. I’ll take the free switch to Carvanha, which was immune to Hariyama’s Vital Throw.",
+    "4.1302": "Wing Attack dealt 27 HP, and Snorunt’s Oran Berry brought it to 32 HP. Swellow is in the red, so I’ll use Powder Snow again.",
+    "4.1328": "Diglett’s Magnitude 9 knocked out Espeon. Roxanne awarded the Stone Badge on the second attempt, with only one Bag HP heal used.",
+    "4.291": "A level 5 Carvanha appeared. I’ll try to catch it for Dark coverage and use Mud-Slap to weaken it without making contact.",
+    "4.819": "Diglett has 2 HP and Hariyama is near the range where Roxanne used a Super Potion. I’ll switch to Carvanha to test Bite and its flinch chance.",
+    "4.822": "Vital Throw didn’t affect Carvanha, and burn put Hariyama in the red. I’ll use Bite from this safe matchup.",
+    "4.887": "Swellow’s Quick Attack ended the first attempt after we defeated Roxanne’s other three Pokémon. I’ll train Diglett for a stronger Ground move before the rematch.",
+    "5.137": "The shrubs still separate us from the item ball. I’ll go farther east before turning north.",
+    "5.1420": "The team blacked out at Swellow, with all four Super Potions still unused. I’ll retry the Pineco matchup while Butterfree’s Pecha Berry is intact.",
+    "5.1536": "Espeon won with low yellow HP. The Speed and accuracy drops helped, so I’ll add a stronger attack to Diglett and check the PC for a spare Potion.",
+    "5.1806": "Diglett’s Magnitude 7 knocked out Espeon. Roxanne awarded the Stone Badge and ₽1,600.",
+    "5.4": "Treecko is available. Its Grass typing gives us a starting advantage against Rock Pokémon.",
+    "5.423": "The scouting attempt ended at Ivysaur. I’ll put Caterpie in the lead to train it toward Butterfree and Confusion.",
+    "5.996": "The team blacked out on Hariyama’s Fake Out after beating Ivysaur and Swellow. I’ll train Butterfree for Hariyama and look for a stronger Swellow matchup on Route 104."
+  }
+}

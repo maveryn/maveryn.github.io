@@ -1,0 +1,54 @@
+# A = agents, B = benchmarking, P = post-training, C = cyber, L = vision/language/speech
+selected:
+  - alam2026minerva
+  - alam2024ctibench
+  - alam2026sphinx
+  - alam2023ladder
+areas:
+  alam2026minerva: PC
+  alam2024ctibench: BC
+  alam2026sphinx: BAPL
+  alam2023ladder: C
+  alam2026trace: APL
+  alam2026vlmfix: BL
+  alam2025athenabench: BC
+  alam2025rlvrlimits: P
+  smith2025rr: C
+  smith2025adapt: C
+  chae2025selfplay: P
+  bhusal2024secure: BC
+  fieblinger2024actionable: C
+  bhusal2024pasa: CL
+  alam2022cyner: C
+  bhusal2026saliency: L
+  alam2026dissertation: BPC
+  borah2025rag: C
+  nguyen2025token: BL
+  alam2024morph: C
+  alam2024robust: L
+  alam2023medic: BL
+  rastogi2023soc: C
+  alam2021banglanlp: BL
+  alam2020disaster: BL
+  alam2020bangla: L
+  alam2020punctuation: L
+  alam2020robustvad: L
+pdfs:
+  alam2026trace: trace.pdf
+  alam2024ctibench: ctibench.pdf
+  alam2025athenabench: athenabench.pdf
+  bhusal2024secure: secure.pdf
+  alam2026sphinx: sphinx.pdf
+  alam2026vlmfix: vlm-fix.pdf
+  alam2026minerva: minerva.pdf
+  chae2025selfplay: self-play.pdf
+  alam2025rlvrlimits: rlvr-generalization.pdf
+  alam2023ladder: ladder.pdf
+  alam2022cyner: cyner.pdf
+  smith2025adapt: adapt.pdf
+  smith2025rr: r-plus-r.pdf
+posts:
+  - slug: pokeshift
+    label: PokeShift
+    category: Agent evaluation
+styles: [style, publications, blog]
