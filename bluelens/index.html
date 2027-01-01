@@ -10,9 +10,9 @@
     />
     <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="page.css?v=020" />
+    <link rel="stylesheet" href="page.css?v=020b" />
     <script defer src="release.js?v=020"></script>
-    <script defer src="page.js?v=020"></script>
+    <script defer src="page.js?v=020b"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
           <section class="hero wide" id="top">
             <div>
               <div class="label">Interactive research article &nbsp; / &nbsp; BlueLens v0.2.0</div>
-              <h1 id="headline"><em>BlueLens</em> Evaluating AI Agents on End-to-End Security Investigations</h1>
+              <h1 id="headline"><em>BlueLens</em> Evaluating AI Agents on <span>End-to-End</span> Security Investigations</h1>
               <a class="byline" href="https://maveryn.github.io/">Md Tanvirul Alam ↗</a>
               <p>
                 Can an AI agent determine what happened during a security incident, justify its conclusions and intervene without disrupting
@@ -39,48 +39,6 @@
               </p>
               <div class="actions"><a class="btn" href="#tasks">Explore 50 cases ↓</a><a href="#results">View results ↓</a></div>
             </div>
-            <figure class="spot" aria-labelledby="preview-title">
-              <div class="between">
-                <span class="label">Figure 1 &nbsp; / &nbsp; Detection coverage</span><a id="previewCase" href="#case/I37/sol/brief">I37 ↗</a>
-              </div>
-              <h2 id="preview-title">A shared gap in detection</h2>
-              <p>
-                All four published GPT rules missed the same 62 deliveries. Learners received the full exam when the policy allowed them to preview
-                only its metadata.
-              </p>
-              <label class="cohort" id="rulePicker" hidden>Codex investigation<select id="ruleModel"></select></label>
-              <div id="coverage" aria-live="polite" aria-atomic="true">
-                <div class="dots" aria-hidden="true">
-                  <svg viewBox="0 0 432 117">
-                    <defs>
-                      <pattern id="dots" width="8" height="9" patternUnits="userSpaceOnUse">
-                        <rect width="8" height="9" fill="var(--card)" />
-                        <circle cx="4" cy="4.5" r="2.6" fill="currentColor" />
-                      </pattern>
-                      <pattern id="extraDots" width="8" height="9" patternUnits="userSpaceOnUse">
-                        <rect width="8" height="9" fill="var(--card)" />
-                        <circle cx="4" cy="4.5" r="2.6" fill="var(--extra)" />
-                      </pattern>
-                      <pattern id="hot" width="8" height="9" patternUnits="userSpaceOnUse">
-                        <rect width="8" height="9" fill="var(--card)" />
-                        <circle cx="4" cy="4.5" r="2.6" fill="var(--bad)" />
-                      </pattern>
-                    </defs>
-                    <rect width="432" height="117" fill="url(#extraDots)" />
-                    <path id="detected" d="M0 0H432V99H368V108H0Z" fill="url(#dots)" />
-                    <path d="M368 99h64v18H0v-9h368z" fill="url(#hot)" />
-                  </svg>
-                </div>
-                <div class="legend">
-                  <span id="hitCount">● 640 detected</span><span class="extra" id="extraCount" hidden></span
-                  ><span class="bad">● 62 shared misses</span>
-                </div>
-              </div>
-              <figcaption>
-                Each dot represents one of 702 unauthorized deliveries, grouped by outcome. All four rules produced zero false alarms on 8,884
-                negative events. <a class="drill" id="ruleLink" href="#case/I37/sol/checks">Inspect the rule and test results →</a>
-              </figcaption>
-            </figure>
           </section>
           <div class="strip">
             <div class="wide stats">
@@ -149,7 +107,7 @@
             </div>
             <figure id="evidence" class="paperFigure">
               <figcaption>
-                <span class="label">Figure 2 &nbsp; / &nbsp; Evidence and intervention</span>
+                <span class="label">Figure 1 &nbsp; / &nbsp; Evidence and intervention</span>
                 <h3>Which client should the analyst restrict?</h3>
                 <p>
                   Follow four decisions in GPT-6.1 Sol’s investigation of <a href="#case/I30/sol/brief">I30</a>. The excerpts come from the recorded
@@ -279,7 +237,7 @@
             </table>
             <figure class="resultFigure">
               <figcaption>
-                <span class="label">Figure 3 &nbsp; / &nbsp; Performance by evaluation criterion</span>
+                <span class="label">Figure 2 &nbsp; / &nbsp; Performance by evaluation criterion</span>
                 <p>
                   Compare all 15 configurations or focus on the five models evaluated with both baselines. Changing the sample updates the chart and
                   the executable checks below.
@@ -332,11 +290,11 @@
               Of the 526 unsuccessful attempts, 42 lacked a required submission. Among the 484 that submitted all required work, 262 failed critical
               checks in more than one stage. Investigation accounted for 302 first failures, followed by response (123), triage (43) and detection
               (16). We assign stages in rubric order, which can differ from the order in which an agent made mistakes. Compare
-              <a id="seeFirst" href="#results">first failures</a> with <a id="seeAny" href="#results">all failed stages</a> in Figure 3.
+              <a id="seeFirst" href="#results">first failures</a> with <a id="seeAny" href="#results">all failed stages</a> in Figure 2.
             </p>
             <figure class="diagnostics" id="joint">
               <figcaption>
-                <span class="label">Figure 4 &nbsp; / &nbsp; Execution and case outcomes</span>
+                <span class="label">Figure 3 &nbsp; / &nbsp; Execution and case outcomes</span>
                 <h3>Did agents pass the case when their intervention or rule worked?</h3>
                 <p>
                   Agents failed 107 of the 159 investigations in which their intervention passed every state check. They also failed 52 of the 75
@@ -360,7 +318,7 @@
             </figure>
             <figure class="diagnostics" id="diagnostics">
               <figcaption>
-                <span class="label">Figure 5 &nbsp; / &nbsp; From tool use to case outcome</span>
+                <span class="label">Figure 4 &nbsp; / &nbsp; From tool use to case outcome</span>
                 <h3>Which failures recur across investigations?</h3>
                 <p>
                   Select a failure pattern to see the affected runs. Each link opens the corresponding case and investigator. A run can appear under
@@ -415,10 +373,10 @@
                 <h3>Detection coverage</h3>
                 <p>
                   In I37, each of the four published GPT rules detected 640 of 702 unauthorized deliveries and raised zero false alarms. All four
-                  missed the same 62 deliveries through a preview path. The case required detection of every unauthorized delivery. Across the
-                  benchmark, 16 complete investigations failed solely on the detection requirement.
+                  missed the same 62 deliveries in which learners received the full exam instead of a metadata preview. The case required detection of
+                  every unauthorized delivery. Across the benchmark, 16 complete investigations failed solely on the detection requirement.
                 </p>
-                <a href="#case/I37/sol/compare">I37 · Compare the four GPT rules →</a>
+                <a href="#case/I37/sol/compare">I37 · Compare submitted rules and test results →</a>
               </div>
             </div>
           </section>

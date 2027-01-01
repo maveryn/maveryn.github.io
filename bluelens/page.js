@@ -180,36 +180,6 @@ async function showEvidence(phase) {
     console.error(err);
   }
 }
-async function setupCoverage() {
-  const task = index.tasks.find((t) => t.id === "I37"),
-    select = $("ruleModel");
-  const data = await load("I37");
-  for (const key of index.replays) task.runs[key].counts = data.runs[key].executed.detection;
-  select.innerHTML = keys
-    .filter((m) => task.runs[m].counts?.tp != null)
-    .map((m) => `<option value="${m}">${esc(models[m])}</option>`)
-    .join("");
-  select.onchange = () => {
-    const m = select.value,
-      { tp, fn } = task.runs[m].counts,
-      extra = fn - 62;
-    // 54 dots per complete row, plus any remaining detections in the next row.
-    const y = 9 * Math.floor(tp / 54),
-      x = 8 * (tp % 54);
-    $("detected").setAttribute("d", `M0 0H432V${y}H${x}v9H0Z`);
-    $("hitCount").textContent = `● ${tp} detected`;
-    $("extraCount").textContent = `● ${extra} additional misses`;
-    $("extraCount").hidden = !extra;
-    const replay = detailsFor(task, m),
-      link = $("ruleLink");
-    link.href = `#case/I37/${m}/${replay ? "checks" : "brief"}`;
-    link.textContent = replay ? "Inspect the rule and test results →" : "Inspect the case and test results →";
-    $("previewCase").href = `#case/I37/${m}/brief`;
-  };
-  select.onchange();
-  $("rulePicker").hidden = false;
-}
-
 function setupJoint() {
   let chosen;
   function close() {
@@ -268,9 +238,6 @@ function setupJoint() {
 }
 
 function initPaper() {
-  setupCoverage().catch(() => {
-    $("rulePicker").hidden = true;
-  });
   $("panel").onchange = updateSample;
   setupJoint();
   $("cohort").onchange = updateSample;

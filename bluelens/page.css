@@ -7,7 +7,6 @@
   --blue: #105ca8;
   --pale: #eaf3fe;
   --good: #086653;
-  --extra: #926009;
   --mint: #dff4eb;
   --bad: #ad3828;
   --peach: #feeee8;
@@ -25,7 +24,6 @@
     --blue: #84c1ff;
     --pale: #1d3852;
     --good: #7fe1bf;
-    --extra: #ffcf72;
     --mint: #12443e;
     --bad: #ffac94;
     --peach: #492d2c;
@@ -169,11 +167,8 @@ h4 {
   color: var(--muted);
 }
 .hero {
-  display: grid;
-  grid-template-columns: 1.16fr 1fr;
-  align-items: center;
-  gap: 6%;
-  padding: 65px 0;
+  text-align: center;
+  padding: 56px 0;
 }
 .hero > div p,
 .desc,
@@ -182,7 +177,9 @@ h4 {
   max-width: 780px;
 }
 .hero > div p {
-  max-width: 535px;
+  max-width: 700px;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 .hero .byline {
   display: inline-block;
@@ -191,6 +188,7 @@ h4 {
   margin-top: 25px;
 }
 .actions {
+  justify-content: center;
   margin-top: 28px;
   gap: 25px;
 }
@@ -232,7 +230,6 @@ button:disabled {
   border-color: var(--blue);
   padding: 12px 20px;
 }
-.spot,
 .summary,
 .examples a,
 .models a,
@@ -248,48 +245,12 @@ button:disabled {
   padding: 24px;
   min-width: 0;
 }
-.spot {
-  padding: 30px;
-  box-shadow: 0 16px 48px -26px #37669655;
-}
-.spot h2 {
-  font-size: clamp(27px, 2.5vw, 36px);
-  margin-top: 22px;
-}
-.spot p {
-  font-size: 15px;
-}
-.extra {
-  color: var(--extra);
-}
-#rulePicker[hidden] {
-  display: none;
-}
-#ruleModel {
-  flex: 1;
-  max-width: 100%;
-}
-.spot .dots {
-  color: var(--blue);
-  margin: 16px 0 9px;
-}
-.dots svg {
-  width: 100%;
-  display: block;
-}
 .legend {
   flex-wrap: wrap;
   gap: 4px 14px;
   color: var(--blue);
   font-size: 13px;
   font-weight: 600;
-}
-.drill {
-  display: block;
-  border-top: 1px solid var(--line);
-  margin-top: 20px;
-  padding-top: 16px;
-  font-size: 15px;
 }
 .pill,
 code,
@@ -757,13 +718,6 @@ dt {
   margin: 12px 0 32px;
 }
 @media (max-width: 990px) {
-  .hero {
-    gap: 4%;
-    grid-template-columns: 1fr 1fr;
-  }
-  .spot {
-    padding: 22px;
-  }
   .stats > div {
     flex-direction: column;
     gap: 3px;
@@ -808,7 +762,6 @@ dt {
   .brand img {
     width: 26px;
   }
-  .hero,
   .pair,
   .eval,
   .notes,
@@ -819,9 +772,6 @@ dt {
   .hero,
   .block {
     padding: 38px 0;
-  }
-  .hero {
-    gap: 32px;
   }
   h1 {
     font-size: clamp(40px, 10vw, 58px);
@@ -844,7 +794,6 @@ dt {
   .stats b {
     font-size: 30px;
   }
-  .spot,
   #plot,
   #event,
   .summary,
@@ -978,9 +927,6 @@ dt {
   .pill {
     font-size: 11px;
   }
-  .spot .label {
-    font-size: 10px;
-  }
   .label {
     font-size: 11px;
   }
@@ -1018,11 +964,16 @@ blockquote {
 
 /* Research article */
 .hero h1 {
+  max-width: 960px;
+  margin-inline: auto;
   font-size: clamp(38px, 3.95vw, 57px);
   letter-spacing: -0.043em;
   line-height: 1.07;
   margin-bottom: 18px;
-  text-wrap: pretty;
+  text-wrap: balance;
+}
+.hero h1 span {
+  white-space: nowrap;
 }
 .hero h1 em {
   display: block;
@@ -1041,15 +992,11 @@ blockquote {
 figure {
   margin: 0;
 }
-.spot figcaption,
 .fine,
 .resultFigure figcaption p {
   font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
-}
-.spot figcaption {
-  margin-top: 12px;
 }
 #home .block > p.fine {
   font-size: 15px;
