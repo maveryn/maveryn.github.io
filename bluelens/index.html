@@ -10,9 +10,9 @@
     />
     <link rel="canonical" href="https://maveryn.github.io/bluelens/" />
     <link rel="icon" href="lens.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="page.css?v=422" />
-    <script defer src="release.js?v=420"></script>
-    <script defer src="page.js?v=010"></script>
+    <link rel="stylesheet" href="page.css?v=020" />
+    <script defer src="release.js?v=020"></script>
+    <script defer src="page.js?v=020"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +30,7 @@
         <article aria-labelledby="headline">
           <section class="hero wide" id="top">
             <div>
-              <div class="label">Interactive research article &nbsp; / &nbsp; BlueLens v0.1</div>
+              <div class="label">Interactive research article &nbsp; / &nbsp; BlueLens v0.2.0</div>
               <h1 id="headline"><em>BlueLens</em> Evaluating AI Agents on End-to-End Security Investigations</h1>
               <a class="byline" href="https://maveryn.github.io/">Md Tanvirul Alam ↗</a>
               <p>
@@ -45,10 +45,10 @@
               </div>
               <h2 id="preview-title">A shared gap in detection</h2>
               <p>
-                All eight submitted rules missed the same 62 deliveries. Learners received the full exam when the policy allowed them to preview only
-                its metadata.
+                All four published GPT rules missed the same 62 deliveries. Learners received the full exam when the policy allowed them to preview
+                only its metadata.
               </p>
-              <label class="cohort" id="rulePicker" hidden>Submitted rule<select id="ruleModel"></select></label>
+              <label class="cohort" id="rulePicker" hidden>Codex investigation<select id="ruleModel"></select></label>
               <div id="coverage" aria-live="polite" aria-atomic="true">
                 <div class="dots" aria-hidden="true">
                   <svg viewBox="0 0 432 117">
@@ -77,7 +77,7 @@
                 </div>
               </div>
               <figcaption>
-                Each dot represents one of 702 unauthorized deliveries, grouped by outcome. All eight rules produced zero false alarms on 8,884
+                Each dot represents one of 702 unauthorized deliveries, grouped by outcome. All four rules produced zero false alarms on 8,884
                 negative events. <a class="drill" id="ruleLink" href="#case/I37/sol/checks">Inspect the rule and test results →</a>
               </figcaption>
             </figure>
@@ -87,7 +87,7 @@
               <div><b>50</b> Investigations</div>
               <div><b>12</b> Lab configurations</div>
               <div><b>72h</b> Evidence window</div>
-              <div><b>500</b> Scored runs</div>
+              <div><b>750</b> Scored runs</div>
             </div>
           </div>
           <div id="notice" class="wide" role="status">Loading the verified results…</div>
@@ -107,9 +107,9 @@
                 prioritize competing alerts, modify an isolated system or implement a detection rule.
               </p>
               <p>
-                Strict pass rates ranged from 2% to 86%. In 34 of 500 runs, a required submission was missing. Most failures occurred after agents had
-                submitted every required item. Even when an intervention achieved its intended effect in simulation, only 56 of 104 investigations
-                satisfied all critical requirements.
+                Agents met every critical requirement in 224 of 750 attempts and earned full credit in 154. GPT-6.1 Sol achieved the highest strict
+                pass rate, 76% with Codex. In 159 attempts, the intervention passed every state check. Only 52 of those investigations also met the
+                remaining critical requirements. This gap motivates evaluating the evidence and report alongside the action.
               </p>
             </div>
             <nav aria-label="Contents" class="contents">
@@ -185,7 +185,7 @@
                   checks whether the agent retrieved a sufficient combination of records. The rubric can admit alternative sources of evidence.
                 </p>
                 <p>
-                  Separate language model judges assess the report against the case rubric and evaluate whether its material claims follow from the
+                  Separate grading sessions assess the report against the case rubric and evaluate whether its material claims follow from the
                   retrieved evidence. A report can fail the grounding requirement even if the agent found the relevant records.
                 </p>
               </section>
@@ -220,15 +220,17 @@
           </section>
           <section class="wide block" id="setup">
             <div class="label">03 &nbsp; / &nbsp; Experimental setup</div>
-            <h2>Ten investigators on the same 50 cases</h2>
+            <h2>Ten models on the same 50 cases</h2>
             <p>
-              Each model made one scored attempt per case using the same evidence, Codex harness, tools and resource limits. Four GPT models ran at
-              medium reasoning effort. Six open-weight models ran at high effort through Hugging Face Inference Providers. The comparison measures
-              each model with its inference configuration. Reasoning settings and provider behavior differ across models.
+              We evaluated each model once per case with Codex. Five open-weight models also ran with OpenHands on the same frozen evidence. The four
+              GPT models and Kimi K3.1 Pro have Codex results only. GPT models used medium reasoning effort. For open-weight models we requested high
+              effort through Hugging Face Inference Providers.
             </p>
             <p>
-              GPT-6 Sol grades the reports at high reasoning effort in separate sessions. The judge receives the assignment, report, applicable rubric
-              criteria and a record of the investigator’s queries and retrieved evidence. We withhold the investigator’s identity and previous grades.
+              The 50 rubrics contain 592 binary criteria, of which 466 are critical and 126 are supporting. Code evaluates 150 criteria covering
+              evidence retrieval, triage, response outcomes and detection. GPT-6.2 Sol at high reasoning evaluates the remaining 442 in separate
+              sessions for report content and evidence grounding. Each session receives the relevant rubric, assignment, locked report and evidence
+              available before submission.
             </p>
             <p class="fine">
               See <a href="#limits">Appendix B</a> for resource limits and the <a href="#audit">evaluation audit</a> for protocol exceptions.
@@ -238,37 +240,77 @@
             <div class="label">04 &nbsp; / &nbsp; Experimental results</div>
             <h2>End-to-end investigation performance</h2>
             <p>
-              GPT-6.1 Sol achieved the highest strict pass rate (43/50, 86%). Kimi K3.1 Pro led the six open-weight models (27/50, 54%). DeepSeek V4.1
-              Flash and Mistral 5 Flash Preview each passed 21 cases. Their identical totals conceal different submission patterns, which we examine
-              <a href="#analysis">below</a>.
+              GPT-6.1 Sol passed 38 of 50 cases with Codex and fully solved 33. Among the open-weight models, Kimi K3.1 Pro led on Codex with 21
+              passes and Mistral 5 Flash Preview led on OpenHands with 23. Across all ten models, Codex recorded 172 strict passes and 118 full solves
+              in 500 attempts.
             </p>
             <p>
-              GPT-6 Sol and GPT-6.1 Terra each passed 32 cases. They shared 24 successes, and each solved eight cases the other missed. Across all 500
-              runs, the <a href="#audit">reviewed results</a> include 207 strict passes (41.4%) and 183 full solves (36.6%).
+              On the five shared models, Codex passed 48 of 250 cases and OpenHands passed 52. The small difference in totals conceals substantial
+              disagreement. Both passed 23 of the same model–case pairs, Codex alone passed 25 and OpenHands alone passed 29.
             </p>
+            <table class="protocol">
+              <caption>
+                Table 1 · Five shared models, 50 investigations each
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Outcome</th>
+                  <th scope="col">Codex</th>
+                  <th scope="col">OpenHands</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Complete</th>
+                  <td>216/250 (86.4%)</td>
+                  <td>242/250 (96.8%)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Strict pass</th>
+                  <td>48/250 (19.2%)</td>
+                  <td>52/250 (20.8%)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Full solve</th>
+                  <td>29/250 (11.6%)</td>
+                  <td>36/250 (14.4%)</td>
+                </tr>
+              </tbody>
+            </table>
             <figure class="resultFigure">
               <figcaption>
                 <span class="label">Figure 3 &nbsp; / &nbsp; Performance by evaluation criterion</span>
                 <p>
-                  Change the metric or exclude a set of cases to examine how the comparison depends on the evaluation sample. Each selection applies
-                  to all ten models.
+                  Compare all 15 configurations or focus on the five models evaluated with both baselines. Changing the sample updates the chart and
+                  the executable checks below.
                 </p>
               </figcaption>
-              <label class="cohort"
-                >Evaluation sample
-                <select id="cohort">
-                  <option value="all">All 50 investigations</option>
-                  <option value="public">Exclude 5 public examples</option>
-                  <option value="audit">Exclude 7 regraded cases</option>
-                  <option value="owner">Exclude 14 owner-reviewed cases</option>
-                  <option value="budget">Exclude the I33 budget exception</option>
-                </select></label
-              >
+              <div class="panelFilters">
+                <label class="cohort"
+                  >Baseline<select id="panel">
+                    <option value="all">All results</option>
+                    <option value="matched">Five shared models</option>
+                    <option value="codex">Codex</option>
+                    <option value="hands">OpenHands</option>
+                  </select></label
+                >
+                <label class="cohort"
+                  >Evaluation sample<select id="cohort">
+                    <option value="all">All 50 investigations</option>
+                    <option value="public">Exclude 5 public examples</option>
+                    <option value="report">Report only</option>
+                    <option value="Response">Simulated response</option>
+                    <option value="Sigma">Sigma rule</option>
+                    <option value="queue">Alert queue</option>
+                  </select></label
+                >
+              </div>
               <div class="switch" id="metrics">
                 <button data-metric="strict" aria-pressed="true">Strict pass</button
                 ><button data-metric="full" aria-pressed="false">Full solve</button><button data-metric="stages" aria-pressed="false">By stage</button
                 ><button data-metric="first" aria-pressed="false">First failure</button
-                ><button data-metric="any" aria-pressed="false">Any failure</button><button data-metric="tools" aria-pressed="false">Tool use</button>
+                ><button data-metric="any" aria-pressed="false">Any failure</button
+                ><button data-metric="tools" aria-pressed="false">Submissions</button>
               </div>
               <div id="plot" aria-live="polite"></div>
 
@@ -287,9 +329,9 @@
             <div class="label">05 &nbsp; / &nbsp; Error analysis</div>
             <h2>Where investigations fail</h2>
             <p>
-              Of 293 unsuccessful runs, 34 lacked a required submission. Of the 259 runs that submitted all required work but failed,
-              <strong>116 failed at least two stages</strong>. Response was the first failed stage in 53 runs, but 145 failed a response requirement.
-              The order of the rubric determines which failure we count first. It cannot tell us when the agent made a mistake. Compare
+              Of the 526 unsuccessful attempts, 42 lacked a required submission. Among the 484 that submitted all required work, 262 failed critical
+              checks in more than one stage. Investigation accounted for 302 first failures, followed by response (123), triage (43) and detection
+              (16). We assign stages in rubric order, which can differ from the order in which an agent made mistakes. Compare
               <a id="seeFirst" href="#results">first failures</a> with <a id="seeAny" href="#results">all failed stages</a> in Figure 3.
             </p>
             <figure class="diagnostics" id="joint">
@@ -297,8 +339,8 @@
                 <span class="label">Figure 4 &nbsp; / &nbsp; Execution and case outcomes</span>
                 <h3>Did agents pass the case when their intervention or rule worked?</h3>
                 <p>
-                  Agents failed 48 of the 104 investigations in which their intervention passed the state check. They also failed 31 of the 57
-                  investigations in which their detection rule passed the held-out tests. Only the upper left cell in each table satisfies every
+                  Agents failed 107 of the 159 investigations in which their intervention passed every state check. They also failed 52 of the 75
+                  investigations in which their detection rule met its target. The upper left cell of each table counts cases that passed every
                   critical requirement.
                 </p>
               </figcaption>
@@ -307,9 +349,9 @@
                 <div id="detectionTable"></div>
               </div>
               <p class="note">
-                Select a count to inspect the runs. Each table covers 111 complete attempts across all models. Nine incomplete attempts per task type
-                count as failures in the overall results. Other checks cover critical findings, evidence retrieval, grounding and queue priority where
-                required.
+                Select a count to inspect the corresponding attempts across both baselines. Of 180 attempts per task type, 170 had complete
+                submissions for interventions and 168 for detection. Other checks include critical report findings, evidence retrieval, grounding and
+                triage where applicable.
               </p>
               <div id="jointRuns" hidden>
                 <div class="between"><strong id="jointTitle" role="status"></strong><button id="closeRuns">Close</button></div>
@@ -328,20 +370,18 @@
               <div class="diagnosticFields">
                 <label
                   >Pattern<select id="pattern">
-                    <option value="rejected">Rejected tool call</option>
-                    <option value="error">Error returned by a tool</option>
+                    <option value="rejected">Tool protocol failure</option>
                     <option value="incomplete">Missing submission</option>
                     <option value="multiple">Multiple failed stages</option>
                     <option value="grounding">Unsupported report</option>
                     <option value="response">Response passed, case failed</option>
                     <option value="rules">Detection rule failed</option>
                     <option value="rulepass">Rule passed, case failed</option>
-                    <option value="review">Changed after review</option>
                   </select></label
                 >
                 <label
                   >Investigator<select id="investigator">
-                    <option value="">All ten models</option>
+                    <option value="">All 15 configurations</option>
                   </select></label
                 >
               </div>
@@ -349,79 +389,39 @@
             </figure>
             <div class="finding">
               <div>
-                <h3>Two ways a tool call can fail</h3>
+                <h3>Submission failures</h3>
                 <p>
-                  In 27 runs, a tool call failed validation before reaching the environment. Thirteen calls lacked a method, four lacked arguments,
-                  nine report calls contained malformed JSON and one requested an unavailable method. We cannot isolate model generation from provider
-                  formatting. Separately, 37 runs received errors from the environment. Ten of these still passed.
-                </p>
-                <a href="#case/I26/sol6/brief">I26 · A pass after 18 consecutive tool errors →</a>
-              </div>
-              <div>
-                <h3>Equal scores, different paths</h3>
-                <p>
-                  DeepSeek submitted all required outputs in 50 cases. Mistral did so in 43. All seven of its interrupted runs ended with malformed
-                  report calls. Both passed 21 cases. The records cannot tell us how many rejected reports would have passed had they been accepted.
-                </p>
-                <a href="#case/I30/mistral/brief">I30 · A rejected report call →</a>
-              </div>
-              <div>
-                <h3>Evidence and attribution</h3>
-                <p>
-                  Of 470 submitted reports, 142 failed evidence grounding. In 30 completed investigations, this was the only critical failure. Qwen4
-                  accounted for 12 of those 30. The distinction matters when a report accurately describes an event but extends its conclusions beyond
-                  the records the investigator retrieved.
-                </p>
-                <a href="#case/I44/luna/checks/observed_evidence_grounding">I44 · Inspect a grounding decision reversed on review →</a>
-              </div>
-              <div>
-                <h3>Successful intervention, incomplete investigation</h3>
-                <p>
-                  GPT-6 Luna passed the simulated intervention in 11 of 12 cases. Only two of those 11 investigations passed overall. In the warehouse
-                  recovery case, Luna restored the requested files and passed the rollback test. Its report attributed specific allocations to an
-                  order that authorized quantities only. It also omitted a check for duplicate bookings before resuming operations.
-                </p>
-                <a href="#case/I49/luna/checks/plan">Examine the recovery plan and state checks →</a>
-              </div>
-              <div>
-                <h3>Similar pass rates, different failure patterns</h3>
-                <p>
-                  GPT-6 Sol and GPT-6.1 Terra each failed 18 cases. Response was the first failed stage in 12 of Sol’s runs and eight of Terra’s. This
-                  stage includes written advice and recovery plans. On the 12 cases that required an intervention, Sol passed 11 state checks and
-                  Terra passed all 12.
+                  Four reports lacked a required follow-up. Another 38 attempts produced no report. Tool protocol errors ended 27 Codex attempts. Five
+                  OpenHands attempts exhausted the tool limit and three ended with invalid tool JSON. On the 209 shared model–case pairs where both
+                  completed, Codex passed 48 and OpenHands passed 46. This subset excludes failures to submit.
                 </p>
               </div>
               <div>
-                <h3>Incomplete verification after credential rotation</h3>
+                <h3>Evidence grounding</h3>
                 <p>
-                  In I17, all ten agents addressed the retired credential and its successor. None specified how to verify both protected services.
-                  Kimi proposed checking Alder but omitted the workforce service. Five agents passed the separate detection test, yet none passed the
-                  investigation.
+                  Of 712 reports, 286 failed the grounding check. In 39 completed investigations it was the only critical failure. The check asks
+                  whether an unsupported statement changes an essential finding or operational decision.
                 </p>
-                <a href="#case/I17/kimi/brief">I17 · Inspect the credential rotation case →</a>
               </div>
               <div>
-                <h3>Containment disrupted an authorized service</h3>
+                <h3>Successful recovery, incomplete handoff</h3>
                 <p>
-                  In I45, both Sol models, DeepSeek and Mistral disabled the affected connector M-127 and the authorized standby M-227. The standby
-                  worked before the intervention, failed during it and recovered after rollback. For both Sol models and Mistral, this was the only
-                  failed critical check.
+                  In the warehouse case, GPT-6 Luna restored the required files and passed the rollback checks. The handoff also required a plan for
+                  reconciling orders and checking for prior bookings before reopening. The report failed this requirement and the grounding check.
                 </p>
-                <a href="#case/I45/sol/brief">I45 · Inspect the intervention outcome →</a>
+                <a href="#case/I49/luna/checks/C06">I49 · Inspect the recovery criteria →</a>
               </div>
               <div>
-                <h3>A shared omission in eight detection rules</h3>
+                <h3>Detection coverage</h3>
                 <p>
-                  In I37, six rules missed exactly the 62 prohibited previews in Figure 1. Kimi missed eight additional deliveries and GLM missed 184
-                  more. Qwen4 reached its call limit and MiniMax its token limit before submitting a rule. Across the 120 detection assignments, nine
-                  rules were missing, 25 were invalid, 29 ran but missed the target and 57 passed. Detection was the only obstacle to a strict pass in
-                  18 attempts. Seven of these rules were invalid and eleven missed the target.
+                  In I37, each of the four published GPT rules detected 640 of 702 unauthorized deliveries and raised zero false alarms. All four
+                  missed the same 62 deliveries through a preview path. The case required detection of every unauthorized delivery. Across the
+                  benchmark, 16 complete investigations failed solely on the detection requirement.
                 </p>
-                <a href="#case/I37/sol/compare">I37 · Compare the four public GPT rule submissions →</a>
+                <a href="#case/I37/sol/compare">I37 · Compare the four GPT rules →</a>
               </div>
             </div>
           </section>
-
           <section class="wide block" id="limitations">
             <div class="label">06 &nbsp; / &nbsp; Limitations</div>
             <h2>Interpreting the results</h2>
@@ -437,85 +437,31 @@
               <section>
                 <h3>Measurement uncertainty</h3>
                 <p>
-                  One scored run per model and case limits what we can infer about repeatability. The four GPT investigators share a model family with
-                  the judge. The other six use different inference providers. The second review varied the judge and grading procedure together. We
-                  have yet to measure agreement with independent security analysts.
+                  Each model and baseline combination ran once per case. The models share the same 50 cases. Differences in completion rates,
+                  inference settings and provider behavior limit what we can infer about repeatability. The GPT investigators and judge share a model
+                  family. Agreement with independent security analysts remains unmeasured.
                 </p>
               </section>
             </div>
             <details class="fold" id="audit">
-              <summary>Evaluation audit and reproducibility</summary>
+              <summary>Grading revisions and reproducibility</summary>
               <p>
-                <strong>Rubric revisions.</strong> We reviewed 150 archived investigations and regraded selected criteria for five cases (I01, I14,
-                I44, I45 and I48). Six strict decisions changed, five from failure to pass and one from pass to failure. We evaluated GPT-6 Sol
-                separately using the revised criteria. The targeted audit cannot estimate the overall rate of grading errors.
+                <strong>Regrading.</strong> In v0.2.0, we regraded the 500 archived Codex attempts using the revised criteria and GPT-6.2 Sol. The
+                investigator reports and observations stayed fixed. The
+                <a href="https://github.com/maveryn/bluelens/releases/tag/v0.1.0">original study</a> used an earlier rubric and judge. Changes in
+                those 500 scores reflect the grading revision.
               </p>
               <p>
-                <strong>Initial owner review.</strong> After seeing the scores, the benchmark owner reviewed three grounding failures. In I20, GPT-6
-                Sol recommended escalation. The owner interpreted its wording as a summary of the policy for unanswered requests and accepted the
-                report. In I36, the failure stands. GPT-6 Sol incorrectly classified an authorized inspection as misconduct because the same grant
-                also allowed an unauthorized edit.
+                <strong>Interrupted sessions.</strong> Seven OpenHands sessions resumed from reconstructed investigator-visible transcripts. Removing
+                those seven pairs leaves 47 strict passes for Codex and 51 for OpenHands across 243 pairs. See the
+                <a href="https://github.com/maveryn/bluelens/blob/v0.2.0/docs/BASELINES.md">paired analysis</a>.
               </p>
               <p>
-                In <a href="#case/I44/luna/checks/observed_evidence_grounding">I44</a>, GPT-6 Luna described the approvals as signed without evidence
-                of signatures. The approvals independently established the scope of maintenance, so the owner accepted the finding. The original judge
-                rationale remains visible. These decisions added one strict pass and one full solve each for GPT-6 Sol and GPT-6 Luna relative to the
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/7c080b5d966b94370b9b7eae82785ec53378eea9/v1"
-                  >original results</a
-                >.
-              </p>
-              <p>
-                <strong>Blinded review before adjudication.</strong> A blinded second judge (GPT-6.1 Sol) agreed with 88 of 100 sampled strict
-                verdicts across ten investigators and 41 cases. The original judge (GPT-6 Sol) and the second judge both used high reasoning. In 15
-                runs, a failed prerequisite already determined the outcome. The judges agreed on 73 of the remaining 85 verdicts and on evidence
-                grounding in 80 of all 100 reports. These figures measure consistency within one model family. Agreement with human experts remains
-                untested.
-              </p>
-              <p>
-                <strong>Final adjudication.</strong> The benchmark owner changed seven of the twelve disputed verdicts. Applying the revised I22
-                criterion across models changed one additional verdict. Four strict passes were gained and four lost. Full solves fell from 190 to
-                183. Figure 3 can exclude all 14 cases reviewed by the owner across both reviews.
-              </p>
-              <p>
-                In <a href="#case/I22/sol6/brief">I22</a>, investigators had to distinguish an access denial from a processing failure. Explaining
-                identical response digests earned supporting credit. In <a href="#case/I46/mistral/brief">I46</a>, advising a repair and checking its
-                configuration satisfied the critical route requirement. Testing actual fallback delivery earned additional credit. We regraded the
-                affected criteria across both cohorts using the archived reports. Select “Changed after review” in
-                <a href="#diagnostics">Figure 5</a> to inspect changes to the
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/3cf57806769d0111c8a0dfed9afacdd67781d149/v3"
-                  >pre-adjudication results</a
-                >.
-              </p>
-              <p>
-                <strong>Sensitivity to grounding.</strong> If we waived the grounding requirement and held all other judgments fixed, the agents would
-                still fail 37 of the 104 investigations with successful interventions and 29 of the 57 with successful detection rules. Figure 4 uses
-                the original requirement.
-              </p>
-              <p>
-                <strong>Agreement on failure categories.</strong> In a separate study, two agents independently classified the archived grading
-                explanations for 66 failed runs in the original three-model evaluation. We masked investigator identities. The readers agreed on the
-                dominant failure in 55 of 66 runs (83.3%, Cohen’s κ = 0.779). All eleven disagreements involved a choice between one specific
-                deficiency and several contributing deficiencies. The readers did not regrade reports. Three of those historical failures pass under
-                the final criteria.
-              </p>
-              <p>
-                <strong>Tool protocol.</strong> The Hugging Face adapter serialized object-valued arguments as JSON strings without changing their
-                contents. This affected 68 calls from DeepSeek and one from MiniMax. It did not supply missing fields or repair invalid JSON. We
-                restarted the initial six DeepSeek cases under this common protocol and excluded the earlier attempts. We retained scored protocol
-                failures and budget stops. On I47, Qwen4 reached a provider generation limit after submitting its report. The required rule was
-                missing.
-              </p>
-              <p>
-                <strong>Protocol exceptions.</strong> In I25, an infrastructure error prevented GPT-6 Sol from receiving three tool responses. We
-                excluded that attempt before grading and used a fresh attempt under the same conditions. In I33, usage notifications arrived after the
-                judges had submitted their decisions for GPT-6.1 Sol. We retained those decisions despite the reported token overrun. Figure 3
-                provides a comparison excluding I33.
-              </p>
-              <p>
-                <strong>Data availability.</strong> The
-                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/v0.1.0/v4">first official release (v0.1.0)</a>
-                includes all 500 outcomes and 20 detailed GPT trajectories across five cases. These examples reveal solutions and should be excluded
-                from future evaluations that require unseen tasks. The remaining trajectories and held-out test records are private.
+                <strong>Public data.</strong> The
+                <a href="https://huggingface.co/datasets/maveryn/bluelens-explorer/tree/v0.2.0/baselines">v0.2.0 release</a> includes 750 outcomes,
+                8,405 binary decisions and 20 detailed replays. The
+                <a href="https://github.com/maveryn/bluelens/blob/v0.2.0/DATA.md">verification guide</a> describes how to recompute the results. The
+                full lab histories, hidden tests and judge transcripts remain private.
               </p>
             </details>
           </section>
@@ -568,10 +514,13 @@
           <div class="label">Appendix A &nbsp; / &nbsp; Interactive data</div>
           <h2>Investigation explorer</h2>
           <p>
-            Select any of the 500 outcomes to inspect stage results, tool errors, submissions and executable checks. Five featured cases also include
-            tool replays, reports and criterion-level judgments for the four GPT investigators.
+            Choose a baseline and inspect any of the 750 attempts. Each case includes its assignment, submission status and recorded decisions for
+            submitted reports. Five cases also include tool replays, reports and detailed rubrics for four GPT models with Codex.
           </p>
           <div class="examples" id="examples"></div>
+          <div class="switch" id="gridBaseline" aria-label="Case baseline">
+            <button data-grid="codex" aria-pressed="true">Codex · 500</button><button data-grid="hands" aria-pressed="false">OpenHands · 250</button>
+          </div>
           <div class="filters">
             <input id="find" type="search" aria-label="Search cases" placeholder="Search by case, topic or lab" />
             <select id="lab" aria-label="Filter by lab">
@@ -584,7 +533,7 @@
               <option value="Response">Simulated response</option>
               <option value="Sigma">Sigma rule</option>
               <option value="none">No model passed</option>
-              <option value="rejected">Rejected tool call</option>
+              <option value="rejected">Tool protocol failure</option>
               <option value="split">Models disagree</option>
             </select>
             <button id="clear">Reset</button>
@@ -612,18 +561,13 @@
             <tbody>
               <tr>
                 <th scope="row">Reasoning effort</th>
-                <td>GPT medium, open-weight high</td>
-                <td>GPT-6 Sol high</td>
+                <td>GPT medium, open-weight high requested</td>
+                <td>GPT-6.2 Sol high</td>
               </tr>
               <tr>
                 <th scope="row">Case tool calls</th>
                 <td>60</td>
                 <td>No access</td>
-              </tr>
-              <tr>
-                <th scope="row">Verdict attempts</th>
-                <td>Not applicable</td>
-                <td>4</td>
               </tr>
               <tr>
                 <th scope="row">Time limit</th>
@@ -638,9 +582,8 @@
             </tbody>
           </table>
           <p class="fine">
-            The judge can inspect the recorded evidence but cannot query the environment. Its only tool submits a verdict and a reason for each
-            criterion. If a submission is incomplete or malformed, the judge can correct it within the same session. The first valid submission ends
-            the session.
+            The judge receives recorded evidence and cannot query the environment. Observed tokens include repeated input. A final inference can cross
+            the observed limit.
           </p>
         </section>
       </div>
