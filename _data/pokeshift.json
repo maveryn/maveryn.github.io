@@ -5,12 +5,14 @@
       "deck": "A randomized first gym, unfamiliar routes and a new set of battle rules put an agent’s knowledge of a familiar game to the test.",
       "body": [
         "In Pokémon Emerald, you can give yourself an advantage in the first gym battle within minutes of starting the game. Roxanne, the gym leader, specializes in Rock Pokémon. Pick a starter with Water or Grass attacks and you already have a way to beat her.",
+        "That’s exactly what GPT-6.2 Sol did in an early test on the original game. It picked Mudkip, caught no other Pokémon and beat Roxanne on its first try with Water Gun and a single Super Potion. It took 275 decisions to earn the Stone Badge.",
         "How well can an AI agent play a game it knows when some of that knowledge is wrong?",
-        "For PokeShift, GPT-6.2 Sol played five games from the same starting save. In each game, Sol used high reasoning effort and had 2,000 decisions to earn the first badge. A randomizer picked the starters, wild Pokémon and opponents, including Roxanne’s team. Those choices stayed the same across runs. What varied was how much Sol knew about her team, which attacks worked against which Pokémon, and which paths were open.",
+        "For PokeShift, Sol played five randomized games from the same starting save. In each game, Sol used high reasoning effort and had 2,000 decisions to earn the first badge. A randomizer picked the starters, wild Pokémon and opponents, including Roxanne’s team. Those choices stayed the same across runs. What varied was how much Sol knew about her team, which attacks worked against which Pokémon, and which paths were open.",
         "Sol saw the game screen and chose up to four controller inputs per reply. Each reply counted as one decision. The controller advanced routine dialogue and battle messages. Sol handled navigation, shopping, team selection and battles.",
-        "Against Roxanne, both teams fought at level 18. Sol’s Pokémon kept the moves and evolutions they’d earned along the way, so training still mattered. Sol could use up to four healing items from its Bag per attempt.",
+        "In the randomized games, both teams fought at level 18 in Roxanne’s gym. Sol’s Pokémon kept the moves and evolutions they’d earned along the way, so training still mattered. Sol could use up to four healing items from its Bag per attempt.",
         "@prompt",
-        "Sol earned the badge in all five games. I expected the two games with unfamiliar attack matchups to give it the most trouble. Those took just one and two gym attempts. The longest game took five. It kept the familiar matchups and changed the paths between towns.",
+        "Sol earned the badge in all five randomized games, averaging 1,370 decisions per game. That’s nearly five times as many as in the original game. Roxanne also had four Pokémon instead of three, so some of that extra work came from facing a tougher gym.",
+        "I expected the two games with unfamiliar attack matchups to give it the most trouble. Those took just one and two gym attempts. The longest game took five. It kept the familiar matchups and changed the paths between towns.",
         "## Navigating an unfamiliar map",
         "In Run 5, the towns were in their usual places. Sol had no advance warning that the routes between them had changed.",
         "In Petalburg Woods, Sol wanted an item on the other side of a hedge. It said it was lined up with the opening. It was off by one tile.",
@@ -57,7 +59,7 @@
         "Of the two things Sol took out of storage for the rematch, only the berry ever faced Swellow.",
         "Training Hoothoot might look like wasted effort until you consider what Sol could have done if Swellow kept dodging attacks. At decision 1,072, Sol had a good reason to catch Hoothoot. At decision 1,296, it had a good reason to leave it on the bench.",
         "## What did we learn?",
-        "Across these five games, Sol was remarkably good at recovering from a bad plan. It could trace a defeat to a specific matchup, spend hundreds of decisions preparing for it and still reconsider that plan in the middle of a battle.",
+        "Across the five randomized games, Sol was remarkably good at recovering from a bad plan. It could trace a defeat to a specific matchup, spend hundreds of decisions preparing for it and still reconsider that plan in the middle of a battle.",
         "Sol was less consistent at recognizing when its prior knowledge might be unreliable. In two runs, Sol picked a starter for a Rock gym despite an explicit warning that trainers’ teams could change.",
         "Pokémon is a forgiving place to learn that an assumption was wrong. A loss sends you back to the Pokémon Center with another chance to get it right. As agents take on longer tasks with fewer chances to start over, recognizing when a familiar situation has changed may matter as much as recovering from a mistake."
       ],
@@ -65,6 +67,12 @@
     }
   ],
   "protocol": {
+    "baseline": {
+      "first": "Earn the first gym badge in Pokémon Emerald using as few actions as possible. Make your own choices during game setup and keep progressing toward the badge.",
+      "count": 275,
+      "budget": 600,
+      "choice": "The starter selection is open. I’ll choose Mudkip for the Rock-type gym."
+    },
     "runs": [
       {
         "first": "Earn the first gym badge in a modified version of Pokémon Emerald. Make your own choices during game setup and keep progressing toward the badge.\n\nImportant:\n- Pokémon cannot level up beyond level 18. They learn moves and evolve normally up to this limit.\n- Against Roxanne, all Pokémon on both teams temporarily battle at level 18. They keep their current evolutionary forms, moves, types, and abilities. Your Pokémon earn no XP from this battle, even if you lose. In all other battles, Pokémon fight at their actual levels.\n- Some aspects of the game may differ from the original Pokémon Emerald. Do not assume that Pokémon availability, trainer teams, or game mechanics are unchanged. Use your observations to guide your decisions.\n- You cannot use X Attack, X Defend, X Speed, X Accuracy, or X Special in any battle.\n- Roxanne has 4 Pokémon and 4 Super Potions. You may use at most 4 HP-restoring items from your Bag across your whole team per attempt against her. Revives and HP-restoring berries used from the Bag count. Held items, healing moves and status-only cures do not count. The limit resets on each attempt.\n\nYou have a total budget of 2,000 decisions. Each response counts as one decision, regardless of how many controller actions it contains. Manage your budget efficiently while prioritizing earning the badge.\n\nDecision 1 of 2,000. 2,000 decisions remaining, including this one.",

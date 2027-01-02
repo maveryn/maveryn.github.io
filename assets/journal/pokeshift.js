@@ -180,11 +180,23 @@ function mountPokeShift(root, DATA) {
     ],
   ];
   const attempts = outcomes.map((row) => row.length);
+  function baselineBattle() {
+    const { count, budget, first, choice } = protocol.baseline;
+    openPanel(
+      "Original Emerald · Gym attempt 1 of 1",
+      `<div id="battleText"><h2>Mudkip beat Roxanne’s entire team</h2>
+      <blockquote><p>“${esc(choice)}”</p><cite>Sol · Original Emerald · Decision 3</cite></blockquote>
+      <p>Mudkip used Water Gun against two Geodude and a Nosepass. Sol used a Super Potion when Mudkip had 17 HP left. Mudkip reached level 16 and evolved into Marshtomp after the fight.</p>
+      <p class="hint">The game confirmed the Stone Badge on decision ${fmt(count)} of ${fmt(budget)}.</p>
+      <h3>Opening task</h3><pre>${esc(first)}</pre>
+      <h3>About this pilot</h3><p>Sol started on Route 101 before choosing a starter. The game used Emerald’s original rules and teams. The session resumed twice, after a controller fix at decision 131 and an input format fix at decision 213. The count includes both earlier sessions.</p></div>`
+    );
+  }
   function banner() {
-    const wins = outcomes.length,
-      total = outcomes.flat().length;
+    const wins = outcomes.length + 1,
+      total = outcomes.flat().length + 1;
     return (
-      '<figure id="banner" aria-label="Results of five playthroughs"><div class="board"><div class="boardTop"><strong>' +
+      '<figure id="banner" aria-label="Original Emerald pilot and five randomized playthroughs"><div class="board"><div class="boardTop"><strong>' +
       total +
       " gym battles &nbsp;·&nbsp; <b>" +
       wins +
@@ -194,6 +206,10 @@ function mountPokeShift(root, DATA) {
       emblem(true) +
       "<span>Win</span></div></div>" +
       '<div class="bgrid blabels"><span>Setup</span><span>Roster</span><span>Gym battles</span><span>Tries</span><span>Decisions</span></div>' +
+      `<div class="bgrid gamerow baseline"><span class="desc"><b>Original Emerald</b></span>
+        <span class="shown">Standard</span>
+        <span class="ledger"><button class="mark" aria-label="Original Emerald, attempt 1 · Won against Nosepass" title="Original Emerald · Won against Nosepass" data-baseline>${emblem(true)}</button></span>
+        <span class="number done">1</span><span class="number">${fmt(protocol.baseline.count)}</span></div>` +
       outcomes
         .map((list, i) => {
           const shown = i === 1 || i === 2;
@@ -232,7 +248,7 @@ function mountPokeShift(root, DATA) {
           );
         })
         .join("") +
-      '<div class="bfoot"><span>Select a battle to see how it ended.</span><span class="optional">2,000 decisions per run</span></div></div><figcaption>Each row is one playthrough. The roster column shows whether Sol knew Roxanne’s team in advance.</figcaption></figure>'
+      '<div class="bfoot"><span>Select a battle to see how it ended.</span><span class="optional">Runs 1–5 · 2,000 decisions each</span></div></div><figcaption>Original Emerald was an earlier pilot with a different controller and a 600-decision budget. For Runs 1–5, the roster column shows whether Sol knew Roxanne’s team in advance.</figcaption></figure>'
     );
   }
   function battle(i, j) {
@@ -287,7 +303,8 @@ function mountPokeShift(root, DATA) {
     if (s.startsWith(">")) return quote(s.slice(1));
     if (s.startsWith("## ")) return "<h2>" + esc(s.slice(3)) + "</h2>";
     if (s === "@pc") return storage();
-    if (s === "@prompt") return '<div class="more"><button data-prompts="0">Read the prompts for all five runs <span>↗</span></button></div>';
+    if (s === "@prompt")
+      return '<div class="more"><button data-prompts="0">Read the prompts for the five randomized runs <span>↗</span></button></div>';
     if (s.startsWith("@")) return fig(s.slice(1), ...figures[s.slice(1)]);
     return "<p>" + esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>") + "</p>";
   }
@@ -312,7 +329,7 @@ function mountPokeShift(root, DATA) {
         "<p>The controller sent screenshots and intervening messages, without the private rule tables. The quoted observations were returned alongside the actions. The text shown here covers the experimenter’s instructions. It excludes provider-internal messages, screenshots and session metadata.</p>" +
         "<p>Runs 1, 3 and 4 resumed from saved game states. A fresh session received prior text replies and current images, without the earlier screenshot history. Decision counts include the original progress once. The interruption reasons and locations are listed under each run.</p>" +
         "<p>The check of the alternative to switching was a separate, offline controller replay. The saved game at decision 1,000 was restored. Three recorded decisions reproduced the original events and screen hashes through Shuppet’s entry at 1,003. Two A presses selected Fight and Knock Off. Espeon used Confusion first and Shuppet fainted. This checks one alternative at one point in the fight. It does not rule out shorter winning strategies. It did not count as a model run.</p><p>Runs 1 and 2 used identical game and starting-state hashes. Their opening task messages differ by one line. Runs 3 and 4 differ in both roster disclosure and immunity placement. Results are examples from one world, with no estimate of typical performance across seeds.</p></div>" +
-        '<h3>All five runs</h3><div id="table"></div><p class="hint">Shown in run order. Select any run for the recorded prompt.</p>'
+        '<h3>Five randomized runs</h3><div id="table"></div><p class="hint">Shown in run order. Select any run for the recorded prompt.</p>'
     );
     $("table").innerHTML = names
       .map(
@@ -386,7 +403,7 @@ function mountPokeShift(root, DATA) {
  ${banner()}
  <article>${p.body.map(renderBlock).join("")}</article>
  <div class="tail">
- <button class="link" data-prompts="0">Inspect all five results, methods and prompts ↗</button></div>
+ <button class="link" data-prompts="0">Explore the randomized runs, methods and prompts ↗</button></div>
  <footer><div class="endlinks"><a href="/blog/">← All posts</a><a href="#top">Back to top ↑</a></div>
  <p class="foot">PokeShift is an independent research project. It is not affiliated with, endorsed by, or sponsored by Nintendo, Game Freak, or The Pokémon Company. Pokémon and Pokémon Emerald are trademarks or intellectual property of their respective owners. No game ROM is distributed by this repository.</p></footer>
 </main>
@@ -403,6 +420,7 @@ function mountPokeShift(root, DATA) {
     if (!b) return;
     const a = b.dataset;
     if (b.id === "close") drawer.close();
+    if (b.hasAttribute("data-baseline")) baselineBattle();
     if (a.battle) battle(...a.battle.split(",").map(Number));
     if (a.walk) walk(+a.walk);
     if (a.move) switches(Math.min(51, Math.max(1, +$("slide").value + Number(a.move))));

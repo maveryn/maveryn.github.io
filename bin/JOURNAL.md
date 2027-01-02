@@ -30,7 +30,7 @@ The four themes each have three entries. Align each entry with its illustration 
 
 For a new post, add a Markdown page with `layout: journal`, `view: article`, an `article` slug and a matching permalink under `/blog/`. Add the slug, display label and category to `_data/journal.yml`, newest first. The data file `_data/<slug>.json` has a `posts` array whose first entry provides the title, deck, reading time in minutes and body. The layout loads a renderer at `assets/journal/<slug>.js`. Reuse the reader styles, add the new cover to the blog and homepage and confirm deep links work after a reload.
 
-The PokeShift body uses paragraphs, `##` subheads, quote keys beginning with `>` and figure keys beginning with `@`. Keep its heading IDs aligned with the headings. Keep recorded prompts verbatim. The results cover five Sol runs. Use the published data and original schematics only. Never add private logs, screenshots, credentials, save states, sprites or ROM files.
+The PokeShift body uses paragraphs, `##` subheads, quote keys beginning with `>` and figure keys beginning with `@`. Keep its heading IDs aligned with the headings. Keep recorded prompts verbatim. The banner shows an earlier Original Emerald pilot separately from randomized Runs 1–5. Keep the pilot out of the randomized mean and preserve the run numbers used by the quote keys. Use the published data and original schematics only. Never add private logs, screenshots, credentials, save states, sprites or ROM files.
 
 ## Preview and publish
 
